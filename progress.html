@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Badges and Progress | NeuralPath</title>
+  <meta name="description" content="See your NeuralPath progress and the badges you've earned.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="module1.html">1. What Is AI?</a></li>
+          <li><a href="module2.html">2. How AI Learns</a></li>
+          <li><a href="module3.html">3. Using AI Responsibly</a></li>
+          <li><a href="progress.html" aria-current="page">My Badges</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="block">
+      <div class="wrap">
+        <h1>My Badges and Progress</h1>
+        <p class="lead">Your progress is saved in this browser on this device. No account needed. If you clear your browser data or switch devices, it starts over.</p>
+
+        <div class="card progress-wrap" style="margin-bottom:24px">
+          <div class="progress-label"><span>Overall progress</span><span data-overall-pct>0%</span></div>
+          <div class="progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-overall-progress><span data-overall-bar></span></div>
+        </div>
+
+        <h2>Badges</h2>
+        <div class="badge-shelf" data-badges></div>
+
+        <h2 style="margin-top:32px">Module details</h2>
+        <div class="card">
+          <div class="table-scroll"><table class="simple">
+            <caption class="sr-only">Progress for each module</caption>
+            <thead><tr><th scope="col">Module</th><th scope="col">Lessons</th><th scope="col">Activity</th><th scope="col">Best quiz score</th></tr></thead>
+            <tbody data-progress-table></tbody>
+          </table></div>
+        </div>
+
+        <p style="margin-top:24px"><button class="btn secondary" type="button" data-reset>Reset my progress</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
+      <span><a href="about.html">About, sources and credits</a></span>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

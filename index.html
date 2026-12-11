@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuralPath | Learn AI Step by Step</title>
+  <meta name="description" content="NeuralPath is a free, no-login AI learning portal with three interactive modules, quizzes, and badges.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="module1.html">1. What Is AI?</a></li>
+          <li><a href="module2.html">2. How AI Learns</a></li>
+          <li><a href="module3.html">3. Using AI Responsibly</a></li>
+          <li><a href="progress.html">My Badges</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Learn how AI really works, one step at a time.</h1>
+          <p>Three short modules with hands-on activities and quizzes. Earn a badge for each one. No account, no login, and your progress saves automatically on this device.</p>
+          <a class="btn" href="module1.html">Start Module 1</a>
+          <a class="btn light" href="#modules">See all modules</a>
+        </div>
+        <img class="hero-art" src="images/hero.svg" alt="Illustration of a network of connected nodes forming a brain shape">
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Read</h3>
+            <p>Each module has three short lessons. Mark each one complete when you finish it.</p>
+          </div>
+          <div class="card">
+            <h3>2. Try it</h3>
+            <p>Every module has an interactive activity, like training your own mini AI model.</p>
+          </div>
+          <div class="card">
+            <h3>3. Earn a badge</h3>
+            <p>Score 4 out of 5 on the module quiz to earn its badge. Collect all three to become an AI Explorer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="modules">
+      <div class="wrap">
+        <h2>Your learning path</h2>
+        <div class="card progress-wrap" style="margin-bottom:20px">
+          <div class="progress-label"><span>Overall progress</span><span data-overall-pct>0%</span></div>
+          <div class="progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-overall-progress><span data-overall-bar></span></div>
+        </div>
+        <div class="grid-3">
+          <article class="card module-card">
+            <span class="tag">Module 1</span>
+            <h3>What Is AI?</h3>
+            <p>Learn what artificial intelligence is (and isn't), the main types of AI, and where you already use it every day.</p>
+            <div class="status" data-module-status="m1">Not started</div>
+            <a class="btn" href="module1.html" data-module-btn="m1">Start module</a>
+          </article>
+          <article class="card module-card m2">
+            <span class="tag">Module 2</span>
+            <h3>How AI Learns</h3>
+            <p>See how data, training, and testing turn examples into predictions. Then train your own classifier.</p>
+            <div class="status" data-module-status="m2">Not started</div>
+            <a class="btn" href="module2.html" data-module-btn="m2">Start module</a>
+          </article>
+          <article class="card module-card m3">
+            <span class="tag">Module 3</span>
+            <h3>Using AI Responsibly</h3>
+            <p>Explore bias, made-up answers, privacy, and how to use AI honestly at school and online.</p>
+            <div class="status" data-module-status="m3">Not started</div>
+            <a class="btn" href="module3.html" data-module-btn="m3">Start module</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Badges to earn</h2>
+        <p class="lead">Badges unlock as you pass each quiz. They're saved in your browser, so no sign-up is needed.</p>
+        <div class="badge-shelf" data-badges></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
+      <span><a href="about.html">About, sources and credits</a></span>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 1: What Is AI? | NeuralPath</title>
+  <meta name="description" content="Module 1: learn what artificial intelligence is, the types of AI, and where you use it every day.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-module="m1">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="module1.html" aria-current="page">1. What Is AI?</a></li>
+          <li><a href="module2.html">2. How AI Learns</a></li>
+          <li><a href="module3.html">3. Using AI Responsibly</a></li>
+          <li><a href="progress.html">My Badges</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="module-hero">
+      <div class="wrap">
+        <p>Module 1 of 3</p>
+        <h1>What Is AI?</h1>
+        <p>About 15 minutes. Finish all 5 steps to earn the <strong>AI Spotter</strong> badge.</p>
+      </div>
+    </section>
+
+    <div class="wrap module-layout">
+      <aside class="steps card" aria-label="Module steps">
+        <ol>
+          <li data-step="m1-l1"><a href="#m1-l1"><span class="dot"></span>Defining AI</a></li>
+          <li data-step="m1-l2"><a href="#m1-l2"><span class="dot"></span>Types of AI</a></li>
+          <li data-step="m1-l3"><a href="#m1-l3"><span class="dot"></span>AI in your day</a></li>
+          <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: AI or Not?</a></li>
+          <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
+        </ol>
+      </aside>
+
+      <div>
+        <article class="card lesson" id="m1-l1">
+          <h2>Lesson 1: Defining AI</h2>
+          <p><strong>Artificial intelligence (AI)</strong> is technology that lets computers do tasks that normally need human thinking, like recognizing faces, understanding speech, making predictions, or writing text.</p>
+          <p>The key difference between AI and a regular program is <em>how it gets its rules</em>:</p>
+          <ul>
+            <li><strong>Regular program:</strong> a person writes every rule. "If the temperature is over 75, turn on the AC."</li>
+            <li><strong>AI (machine learning):</strong> the computer finds its own patterns from lots of examples. Show it 10,000 photos labeled "cat" or "dog," and it figures out how to tell them apart.</li>
+          </ul>
+          <div class="callout"><strong>Remember:</strong> AI doesn't "think" or "understand" like a person. It finds patterns in data and uses them to make its best guess.</div>
+          <button class="btn mark-done" data-mark="m1-l1">Mark section complete</button>
+        </article>
+
+        <article class="card lesson" id="m1-l2">
+          <h2>Lesson 2: Types of AI</h2>
+          <div class="table-scroll"><table class="simple">
+            <thead><tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Narrow AI</strong></td><td>Very good at one specific task. All AI that exists today is narrow AI.</td><td>Spam filters, face unlock, chess engines</td></tr>
+              <tr><td><strong>Generative AI</strong></td><td>Creates new content like text, images, music, or code, based on patterns it learned.</td><td>Chatbots, image generators</td></tr>
+              <tr><td><strong>Predictive AI</strong></td><td>Uses past data to predict what will happen next.</td><td>Weather forecasts, "you might also like" suggestions</td></tr>
+              <tr><td><strong>General AI (AGI)</strong></td><td>A hypothetical AI that could learn any task a human can. It does not exist yet.</td><td>Science fiction robots</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout"><strong>Fun fact:</strong> The term "artificial intelligence" was first used in 1956 at a summer workshop at Dartmouth College.</div>
+          <button class="btn mark-done" data-mark="m1-l2">Mark section complete</button>
+        </article>
+
+        <article class="card lesson" id="m1-l3">
+          <h2>Lesson 3: AI in Your Day</h2>
+          <p>You probably use AI dozens of times a day without noticing:</p>
+          <div class="grid-2">
+            <div><h3>On your phone</h3><p>Face unlock, autocorrect, voice assistants, and photo apps that group pictures by person.</p></div>
+            <div><h3>Online</h3><p>Video and music recommendations, search results, and the order of posts in your feed.</p></div>
+            <div><h3>At school</h3><p>Translation tools, grammar checkers, and chatbots that can explain topics.</p></div>
+            <div><h3>In the world</h3><p>Navigation apps that predict traffic, bank fraud alerts, and medical image scans.</p></div>
+          </div>
+          <div class="callout"><strong>Think about it:</strong> Which of these did you use today? What data do you think each one learned from?</div>
+          <button class="btn mark-done" data-mark="m1-l3">Mark section complete</button>
+        </article>
+
+        <article class="card lesson" id="demo">
+          <h2>Activity: AI or Not?</h2>
+          <p>Decide whether each technology uses AI or just follows fixed rules a person wrote. Get all 8 right to complete the activity.</p>
+          <div id="sorter"></div>
+          <p class="feedback" id="sortScore" aria-live="polite"></p>
+        </article>
+
+        <article class="card lesson" id="quiz">
+          <h2>Module 1 Quiz</h2>
+          <p>Score at least 4 out of 5 to earn the <strong>AI Spotter</strong> badge. You can retry as many times as you want.</p>
+          <form class="quiz"></form>
+        </article>
+
+        <nav class="next-prev" aria-label="Module navigation">
+          <a class="btn secondary" href="index.html">&larr; Home</a>
+          <a class="btn" href="module2.html">Next: How AI Learns &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
+      <span><a href="about.html">About, sources and credits</a></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+  (function () {
+    var items = [
+      { t: "A phone that unlocks by recognizing your face", ai: true, why: "It learned the patterns of your face from many images." },
+      { t: "A calculator adding 24 + 18", ai: false, why: "It follows fixed math rules. Nothing is learned." },
+      { t: "A streaming app suggesting a show you might like", ai: true, why: "It predicts what you'll like from your history and millions of other users." },
+      { t: "A microwave timer counting down from 2:00", ai: false, why: "It just counts down. A person programmed every step." },
+      { t: "An email filter that catches new kinds of spam", ai: true, why: "It learned what spam looks like from examples, so it can catch messages it has never seen." },
+      { t: "A traffic light that changes every 60 seconds", ai: false, why: "It runs on a fixed timer, no learning involved." },
+      { t: "A chatbot that writes a poem about your dog", ai: true, why: "Generative AI creates new text from patterns it learned." },
+      { t: "A spreadsheet adding up a column with =SUM()", ai: false, why: "A formula follows exact rules a person wrote." }
+    ];
+    var box = document.getElementById("sorter");
+    var correct = new Set();
+    items.forEach(function (it, i) {
+      var row = document.createElement("div");
+      row.className = "sort-item";
+      row.innerHTML = "<span>" + it.t + "</span><span class=\"choices\" role=\"group\" aria-label=\"AI or not for: " + it.t + "\">" +
+        "<button type=\"button\" data-v=\"1\">AI</button><button type=\"button\" data-v=\"0\">Not AI</button></span>" +
+        "<p class=\"why\" hidden></p>";
+      row.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ok = (b.getAttribute("data-v") === "1") === it.ai;
+          row.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); });
+          b.classList.add(ok ? "right" : "wrong");
+          var why = row.querySelector(".why");
+          why.hidden = false;
+          why.textContent = (ok ? "Correct! " : "Try again. ") + (ok ? it.why : "");
+          if (ok) correct.add(i); else correct.delete(i);
+          var s = document.getElementById("sortScore");
+          s.textContent = correct.size + " of " + items.length + " correct";
+          s.className = "feedback " + (correct.size === items.length ? "good" : "");
+          if (correct.size === items.length) { s.textContent += ". Activity complete!"; NP.completeDemo("m1"); }
+        });
+      });
+      box.appendChild(row);
+    });
+
+    NP.initQuiz("m1", [
+      { q: "What makes machine learning different from a regular program?", options: ["It runs faster", "It finds its own patterns from examples", "It never makes mistakes", "It doesn't need electricity"], answer: 1, why: "Machine learning learns rules from data instead of having every rule written by a person." },
+      { q: "Which type of AI exists today?", options: ["General AI (AGI)", "Narrow AI", "Conscious AI", "None of these"], answer: 1, why: "All current AI is narrow: it's built for specific tasks." },
+      { q: "A tool that creates a brand-new image from a text description is an example of...", options: ["Generative AI", "A calculator", "Predictive AI only", "A regular program"], answer: 0, why: "Generative AI creates new content like images and text." },
+      { q: "Which of these is NOT AI?", options: ["Face unlock", "Spam filter", "A microwave timer", "Music recommendations"], answer: 2, why: "A timer follows fixed rules and doesn't learn from data." },
+      { q: "Does AI understand things the way people do?", options: ["Yes, exactly like people", "No, it finds patterns in data to make its best guess", "Only on weekends", "Yes, but only chatbots"], answer: 1, why: "AI recognizes patterns. It doesn't have human understanding." }
+    ]);
+  })();
+  </script>
+</body>
+</html>

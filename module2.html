@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 2: How AI Learns | NeuralPath</title>
+  <meta name="description" content="Module 2: learn how data, training, and testing work, then train your own AI classifier.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-module="m2">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="module1.html">1. What Is AI?</a></li>
+          <li><a href="module2.html" aria-current="page">2. How AI Learns</a></li>
+          <li><a href="module3.html">3. Using AI Responsibly</a></li>
+          <li><a href="progress.html">My Badges</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="module-hero m2">
+      <div class="wrap">
+        <p>Module 2 of 3</p>
+        <h1>How AI Learns</h1>
+        <p>About 20 minutes. Finish all 5 steps to earn the <strong>Model Trainer</strong> badge.</p>
+      </div>
+    </section>
+
+    <div class="wrap module-layout">
+      <aside class="steps card" aria-label="Module steps">
+        <ol>
+          <li data-step="m2-l1"><a href="#m2-l1"><span class="dot"></span>Data is the fuel</a></li>
+          <li data-step="m2-l2"><a href="#m2-l2"><span class="dot"></span>Training a model</a></li>
+          <li data-step="m2-l3"><a href="#m2-l3"><span class="dot"></span>Testing and mistakes</a></li>
+          <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: Train an AI</a></li>
+          <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
+        </ol>
+      </aside>
+
+      <div>
+        <article class="card lesson" id="m2-l1">
+          <h2>Lesson 1: Data Is the Fuel</h2>
+          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Data can be photos, text, sounds, numbers, or clicks.</p>
+          <p>Most AI learns from <strong>labeled data</strong>, meaning each example comes with the right answer. A photo plus the label "dog" teaches the AI what a dog looks like.</p>
+          <p>Each example is described by <strong>features</strong>, the measurable details the AI pays attention to. For a piece of fruit, features might be its size, color, and sweetness.</p>
+          <div class="callout"><strong>Garbage in, garbage out:</strong> If the data is wrong, messy, or missing important examples, the AI will learn the wrong patterns.</div>
+          <button class="btn mark-done" data-mark="m2-l1">Mark section complete</button>
+        </article>
+
+        <article class="card lesson" id="m2-l2">
+          <h2>Lesson 2: Training a Model</h2>
+          <p><strong>Training</strong> is when the AI studies the examples and adjusts itself to find patterns. The result is called a <strong>model</strong>, a set of learned rules it uses to make predictions.</p>
+          <ol>
+            <li><strong>Guess:</strong> The model makes a prediction for an example.</li>
+            <li><strong>Check:</strong> It compares its guess to the correct label.</li>
+            <li><strong>Adjust:</strong> It changes its internal settings a tiny bit to be less wrong next time.</li>
+            <li><strong>Repeat:</strong> It does this thousands or millions of times.</li>
+          </ol>
+          <p>One simple method is <strong>nearest neighbors</strong>: to classify something new, the AI finds the most similar examples it has seen and goes with the majority. You'll use this method in the activity.</p>
+          <button class="btn mark-done" data-mark="m2-l2">Mark section complete</button>
+        </article>
+
+        <article class="card lesson" id="m2-l3">
+          <h2>Lesson 3: Testing and Mistakes</h2>
+          <p>After training, we <strong>test</strong> the model on examples it has never seen. This shows whether it really learned the pattern or just memorized the answers.</p>
+          <ul>
+            <li><strong>Accuracy</strong> is the percent of test examples it gets right.</li>
+            <li><strong>Overfitting</strong> is when a model memorizes its training data so closely that it does badly on new data, like memorizing a practice test instead of learning the material.</li>
+            <li><strong>Not enough variety</strong> in the training data means the model fails on cases it never saw.</li>
+          </ul>
+          <div class="callout"><strong>Key idea:</strong> No model is 100% accurate. Good AI developers measure mistakes and keep improving the data and model.</div>
+          <button class="btn mark-done" data-mark="m2-l3">Mark section complete</button>
+        </article>
+
+        <article class="card lesson" id="demo">
+          <h2>Activity: Train an AI Fruit Sorter</h2>
+          <p>Teach an AI to tell <strong style="color:#0891b2">blueberries</strong> from <strong style="color:#db2777">strawberries</strong>. Pick a fruit, then click the chart to add examples. Left to right is <em>size</em>, bottom to top is <em>sweetness</em>. Add at least 4 of each, then press <strong>Train</strong> to see what your AI learned.</p>
+          <div class="trainer">
+            <canvas id="trainCanvas" width="480" height="480" aria-label="Training chart. Click to add fruit examples. Size increases to the right and sweetness increases upward."></canvas>
+            <div class="controls">
+              <div class="class-pick" role="group" aria-label="Choose fruit to add">
+                <button type="button" class="a" aria-pressed="true" data-class="0">Blueberry</button>
+                <button type="button" class="b" aria-pressed="false" data-class="1">Strawberry</button>
+              </div>
+              <button type="button" class="btn" id="trainBtn" disabled>Train</button>
+              <button type="button" class="btn secondary" id="testBtn" disabled>Test a mystery fruit</button>
+              <button type="button" class="btn secondary" id="sampleBtn">Load example data</button>
+              <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+              <p class="stat" id="counts">Blueberries: 0 | Strawberries: 0</p>
+              <p class="stat" id="acc" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="feedback" id="trainMsg" aria-live="polite"></p>
+          <div class="callout"><strong>Try this:</strong> After training, add a few strawberries in the "wrong" spot. Watch how bad or unusual data changes what the AI learns.</div>
+        </article>
+
+        <article class="card lesson" id="quiz">
+          <h2>Module 2 Quiz</h2>
+          <p>Score at least 4 out of 5 to earn the <strong>Model Trainer</strong> badge.</p>
+          <form class="quiz"></form>
+        </article>
+
+        <nav class="next-prev" aria-label="Module navigation">
+          <a class="btn secondary" href="module1.html">&larr; What Is AI?</a>
+          <a class="btn" href="module3.html">Next: Using AI Responsibly &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
+      <span><a href="about.html">About, sources and credits</a></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/trainer.js"></script>
+  <script>
+    NP.initQuiz("m2", [
+      { q: "What is labeled data?", options: ["Data with stickers on it", "Examples that come with the correct answer", "Data that has been deleted", "Any data from the internet"], answer: 1, why: "Labels are the right answers the AI learns from, like a photo tagged \"dog.\"" },
+      { q: "During training, what does a model do after it checks its guess?", options: ["Shuts down", "Adjusts itself to be less wrong next time", "Deletes the data", "Asks a human every time"], answer: 1, why: "Training is a loop of guess, check, adjust, and repeat." },
+      { q: "Why do we test a model on data it has never seen?", options: ["To make it faster", "To see if it really learned the pattern instead of memorizing", "Because testing is required by law", "To make the data bigger"], answer: 1, why: "New data shows whether the model can generalize." },
+      { q: "A model scores 99% on its training data but 55% on new data. This is called...", options: ["Overfitting", "Perfect learning", "Labeling", "Generative AI"], answer: 0, why: "It memorized the training data instead of learning the general pattern." },
+      { q: "How does a nearest-neighbors model classify something new?", options: ["It picks randomly", "It looks at the most similar examples and goes with the majority", "It always picks the first class", "It asks the internet"], answer: 1, why: "It compares the new item to its closest training examples." }
+    ]);
+  </script>
+</body>
+</html>

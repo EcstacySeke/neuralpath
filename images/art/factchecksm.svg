@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 332" role="img" aria-labelledby="fcs-title fcs-desc" class="fcs-art art-sm">
+<title id="fcs-title">Four steps to fact-check an AI answer</title>
+<desc id="fcs-desc">Four steps to fact-check an AI answer: 1. Spot the claims. 2. Find a trusted source. 3. Compare the details. 4. Keep, fix, or drop it.</desc>
+<style>
+.fcs-box{fill:var(--claret-t,#f6d3de);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fcs-key{fill:var(--claret,#990f3d);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fcs-deep{fill:var(--claret-d,#5e0a26)}
+.fcs-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fcs-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+
+.fcs-badge{fill:var(--paper,#fff);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fcs-num,.fcs-t{fill:var(--ink,#1a1817);font-style:normal;font-weight:700;dominant-baseline:central}
+.fcs-num{font-size:18px;text-anchor:middle}
+.fcs-t{font-size:18px}
+.fcs-w{fill:var(--paper,#fff)}
+</style>
+<rect class="fcs-box" x="2" y="2" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="31" r="18"/>
+<text class="fcs-num" x="34" y="31">1</text>
+<text class="fcs-t" x="66" y="31">Spot the claims</text>
+<path class="fcs-ln" d="M179 64V78"/>
+<path class="fcs-hd" d="M179 86.5L186 73.5L179 77.5L172 73.5Z"/>
+<rect class="fcs-box" x="2" y="90" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="119" r="18"/>
+<text class="fcs-num" x="34" y="119">2</text>
+<text class="fcs-t" x="66" y="119">Find a trusted source</text>
+<path class="fcs-ln" d="M179 152V166"/>
+<path class="fcs-hd" d="M179 174.5L186 161.5L179 165.5L172 161.5Z"/>
+<rect class="fcs-box" x="2" y="178" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="207" r="18"/>
+<text class="fcs-num" x="34" y="207">3</text>
+<text class="fcs-t" x="66" y="207">Compare the details</text>
+<path class="fcs-ln" d="M179 240V254"/>
+<path class="fcs-hd" d="M179 262.5L186 249.5L179 253.5L172 249.5Z"/>
+<rect class="fcs-deep" x="0.75" y="268.75" width="356.5" height="60.5" rx="9.25"/>
+<rect class="fcs-key" x="2" y="266" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="295" r="18"/>
+<text class="fcs-num" x="34" y="295">4</text>
+<text class="fcs-t fcs-w" x="66" y="295">Keep, fix, or drop it</text>
+</svg>

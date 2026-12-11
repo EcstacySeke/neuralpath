@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="art-m1-title art-m1-desc" class="m1-art">
+<title id="art-m1-title">More examples, a better learned pattern</title>
+<desc id="art-m1-desc">Illustration of learning from examples. A stack of example cards, each showing a fruit with a label tag such as Blueberry, feeds into a board. On the board, a curved boundary line separates blueberries, drawn as teal circles, from strawberries, drawn as red diamonds, with faint dashed traces of the model&#8217;s earlier, worse attempts. Below, three snapshots show training progress: a rough guess, a boundary getting closer, and a solid pattern.</desc>
+<style>
+.m1-o{stroke:var(--ink,#1a1817);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.m1-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.m1-ink{fill:var(--ink,#1a1817)}
+.m1-pap{fill:var(--paper,#fff)}
+.m1-tl{fill:#0d7680}
+.m1-tl2{fill:#7cc3c8}
+.m1-tl3{fill:#d6ecee}
+.m1-cl{fill:#990f3d}
+.m1-cl3{fill:#f6d3de}
+.m1-or{fill:#b85c00}
+.m1-or2{fill:#f2a65a}
+.m1-gh{fill:none;stroke:#7cc3c8;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round;stroke-linejoin:round}
+.m1-cap,.m1-tag{fill:var(--ink,#1a1817);font-size:23px;font-style:normal}
+.m1-cap{font-weight:600}
+.m1-tag{font-weight:700}
+.m1-fly{animation:m1-bob 3s ease-in-out infinite}
+@keyframes m1-bob{50%{transform:translate(3px,-5px)}}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+<g id="m1-bb"><circle class="m1-tl m1-o" r="13"/><ellipse class="m1-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="m1-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g>
+<g id="m1-sb"><path class="m1-cl m1-o" d="M0 -9C5 -15 14 -13 14 -5C14 4 6 12 0 17C-6 12 -14 4 -14 -5C-14 -13 -5 -15 0 -9Z"/><path class="m1-tl" d="M-10 -12L-4 -10L0 -16L4 -10L10 -12L6 -6L0 -8L-6 -6Z"/><ellipse class="m1-cl3" cx="-6" cy="0" rx="1.3" ry="2"/><ellipse class="m1-cl3" cx="5" cy="-1" rx="1.3" ry="2"/><ellipse class="m1-cl3" cx="-1" cy="6" rx="1.3" ry="2"/><ellipse class="m1-cl3" cx="5" cy="7" rx="1.3" ry="2" transform="rotate(-20 5 7)"/></g>
+<clipPath id="m1-scr"><rect x="228" y="32" width="302" height="188" rx="6"/></clipPath>
+</defs>
+<path class="m1-ln" d="M262 0L274 18M498 0L486 18"/>
+<rect class="m1-or2 m1-o" x="214" y="18" width="330" height="216" rx="10"/>
+<g clip-path="url(#m1-scr)">
+<rect class="m1-tl3" x="228" y="32" width="302" height="188"/>
+<path class="m1-cl3" d="M330 32C334 112 400 156 530 164V32Z"/>
+<path class="m1-gh" d="M298 32L356 126L530 198M318 32L330 84L370 122L424 146L530 150"/>
+<g class="m1-tl"><circle cx="256" cy="196" r="7"/><circle cx="290" cy="164" r="7"/><circle cx="258" cy="118" r="7"/><circle cx="304" cy="202" r="7"/><circle cx="340" cy="182" r="7"/><circle cx="372" cy="204" r="7"/><circle cx="292" cy="80" r="7"/><circle cx="440" cy="198" r="7"/><circle cx="262" cy="60" r="7"/></g>
+<path class="m1-cl" d="M384 52l8 8-8 8-8-8zM432 84l8 8-8 8-8-8zM476 48l8 8-8 8-8-8zM506 112l8 8-8 8-8-8zM452 122l8 8-8 8-8-8zM410 104l8 8-8 8-8-8zM500 66l8 8-8 8-8-8z"/>
+<path class="m1-ln" d="M330 32C334 112 400 156 530 164"/>
+</g>
+<rect class="m1-o" fill="none" x="228" y="32" width="302" height="188" rx="6"/>
+<path d="M118 196C112 124 140 80 192 64" fill="none" stroke="#d6ecee" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
+<g class="m1-fly">
+<g transform="translate(-8 4) rotate(-12 140 132)"><rect class="m1-pap m1-o" x="108" y="104" width="64" height="56" rx="6"/><use href="#m1-sb" transform="translate(130 132)"/><rect class="m1-cl3" x="150" y="126" width="14" height="10" rx="3"/></g>
+<g transform="translate(-20 4) rotate(-22 186 74)"><rect class="m1-pap m1-o" x="154" y="46" width="64" height="56" rx="6"/><use href="#m1-bb" transform="translate(176 75)"/><rect class="m1-tl3" x="196" y="69" width="14" height="10" rx="3"/></g>
+</g>
+<rect class="m1-or m1-o" x="18" y="362" width="524" height="30" rx="6"/>
+<rect class="m1-or2 m1-o" x="8" y="350" width="544" height="16" rx="6"/>
+<rect class="m1-pap m1-o" x="24" y="204" width="164" height="144" rx="8" transform="rotate(-7 106 276)"/>
+<rect class="m1-pap m1-o" x="24" y="204" width="164" height="144" rx="8" transform="rotate(4 106 276)"/>
+<rect class="m1-pap m1-o" x="22" y="202" width="168" height="148" rx="8"/>
+<g transform="translate(106 246)"><circle class="m1-tl m1-o" r="26"/><g transform="scale(1.9)"><ellipse class="m1-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="m1-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g></g>
+<path class="m1-tl3 m1-o" d="M50 292H176a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H50L34 310Z"/>
+<circle class="m1-ink" cx="47" cy="310" r="3.5"/>
+<text class="m1-tag" x="120" y="318" text-anchor="middle">Blueberry</text>
+<g transform="rotate(-3 278 308)"><rect class="m1-pap m1-o" x="232" y="264" width="92" height="88" rx="6"/><g transform="translate(238 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0L52 52V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0L52 52" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="278" y="342" text-anchor="middle">rough</text></g>
+<g transform="rotate(2 388 308)"><rect class="m1-pap m1-o" x="342" y="264" width="92" height="88" rx="6"/><g transform="translate(348 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M28 0L34 20L30 32L50 42L80 44V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M28 0L34 20L30 32L50 42L80 44" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="388" y="342" text-anchor="middle">closer</text></g>
+<g transform="rotate(-2 498 308)"><rect class="m1-pap m1-o" x="452" y="264" width="92" height="88" rx="6"/><g transform="translate(458 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0C32 26 50 40 80 42V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0C32 26 50 40 80 42" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="498" y="342" text-anchor="middle">solid</text><circle class="m1-tl m1-o" cx="540" cy="268" r="13"/><path d="M534 268l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

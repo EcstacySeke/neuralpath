@@ -11,8 +11,9 @@
   canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.scale(dpr, dpr);
 
-  const COLORS = ["#0e7490", "#be185d"];
-  const FILL = ["rgba(14,116,144,0.16)", "rgba(190,24,93,0.16)"];
+  const COLORS = ["#0d7680", "#990f3d"];
+  const FILL = ["rgba(0,134,158,0.15)", "rgba(153,15,61,0.13)"];
+  const FONT = '"Libre Franklin", Arial, sans-serif';
   const NAMES = ["blueberry", "strawberry"];
   const PLURAL = ["blueberries", "strawberries"];
   const K = 3;
@@ -35,7 +36,18 @@
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function level10(v) { return Math.min(10, Math.max(1, Math.ceil(v * 10))); }
-  function say(text, cls) { msg.className = "feedback" + (cls ? " " + cls : ""); msg.textContent = text; }
+  function say(text, cls) {
+    msg.className = "feedback" + (cls ? " " + cls : "");
+    msg.textContent = text;
+    // On a phone the message can sit below the fold; bring it into view without jumping the page.
+    if (text) {
+      const r = msg.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        msg.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+  }
 
   function neighbors(x, y, list) {
     return (list || points).map(function (p) {
@@ -70,20 +82,20 @@
         }
       }
     }
-    ctx.strokeStyle = "#e6e9f2"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "#f1e4e0"; ctx.lineWidth = 1;
     for (let i = 1; i < 6; i++) {
       ctx.beginPath(); ctx.moveTo(i * W / 6, 0); ctx.lineTo(i * W / 6, H); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i * H / 6); ctx.lineTo(W, i * H / 6); ctx.stroke();
     }
     const fs = Math.round(13 * s);
-    ctx.fillStyle = "#3f4a63"; ctx.font = "600 " + fs + "px system-ui, sans-serif";
+    ctx.fillStyle = "#574b47"; ctx.font = "600 " + fs + "px " + FONT;
     ctx.textAlign = "right"; ctx.fillText("Bigger size →", W - 10, H - 10);
     ctx.save(); ctx.translate(10 + fs, 10); ctx.rotate(-Math.PI / 2); ctx.fillText("Sweeter →", 0, 0); ctx.restore();
     ctx.textAlign = "left";
 
     if (!points.length) {
       ctx.textAlign = "center"; ctx.fillStyle = COLORS[current];
-      ctx.font = "700 " + Math.round(17 * s) + "px system-ui, sans-serif";
+      ctx.font = "700 " + Math.round(17 * s) + "px " + FONT;
       ctx.fillText("Click or tap to add a " + NAMES[current], W / 2, H / 2);
       ctx.textAlign = "left";
     }
@@ -109,7 +121,7 @@
       marker(mx, my, mystery.c, r * 1.6);
       ctx.fillStyle = "#fff"; ctx.fill();
       ctx.lineWidth = 4; ctx.strokeStyle = COLORS[mystery.c]; ctx.stroke();
-      ctx.fillStyle = "#14213d"; ctx.textAlign = "center"; ctx.font = "800 " + Math.round(15 * s) + "px system-ui, sans-serif";
+      ctx.fillStyle = "#1a1817"; ctx.textAlign = "center"; ctx.font = "800 " + Math.round(15 * s) + "px " + FONT;
       ctx.fillText("?", mx, my + 5 * s); ctx.textAlign = "left";
     }
 
@@ -129,7 +141,7 @@
   function refresh() {
     const n0 = points.filter(function (p) { return p.c === 0; }).length;
     const n1 = points.length - n0;
-    counts.textContent = "Blueberries: " + n0 + " | Strawberries: " + n1;
+    counts.textContent = "Blueberries: " + n0 + ", strawberries: " + n1;
     setEnabled(trainBtn, n0 >= MIN_EACH && n1 >= MIN_EACH);
     setEnabled(testBtn, trained);
     trainBtn.textContent = everTrained ? "Retrain" : "Train";
@@ -154,7 +166,7 @@
     points.push({ x: x, y: y, c: current });
     mystery = null;
     say("Added a " + NAMES[current] + " at size " + level10(x) + ", sweetness " + level10(y) + "." +
-      (trained ? " The AI retrained itself instantly. Notice how the shaded regions changed." : ""));
+      (trained ? " The AI retrained. Look at how the shaded areas changed." : ""));
     refresh();
   }
 
@@ -162,6 +174,7 @@
     const r = canvas.getBoundingClientRect();
     showCursor = false;
     addPoint((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+    if (window.NP && NP.sfx) NP.sfx("tap");
   });
   canvas.addEventListener("focus", function () { showCursor = true; draw(); });
   canvas.addEventListener("blur", function () { showCursor = false; draw(); });

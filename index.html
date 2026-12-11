@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeuralPath | Learn AI, One Step at a Time</title>
+  <title>NeuralPath | Learn how AI works and how to use it well</title>
   <meta name="description" content="NeuralPath is a free, interactive AI learning portal for high school students. Three hands-on modules on AI fundamentals, practical tools and prompting, and ethical AI use, with XP, levels, and badges. No login.">
   <!--HEAD:start-->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#312e81">
+  <meta name="theme-color" content="#ffe3dc">
   <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuralPath">
-  <meta property="og:title" content="NeuralPath | Learn AI, One Step at a Time">
+  <meta property="og:title" content="NeuralPath | Learn how AI works and how to use it well">
   <meta property="og:description" content="NeuralPath is a free, interactive AI learning portal for high school students. Three hands-on modules on AI fundamentals, practical tools and prompting, and ethical AI use, with XP, levels, and badges. No login.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <!--HEAD:end-->
 </head>
@@ -26,19 +27,22 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34">NeuralPath</a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="module1.html">1. AI Fundamentals</a></li>
-          <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
-          <li><a href="module3.html">3. Ethical AI Use</a></li>
+          <li><a href="module1.html">AI Fundamentals</a></li>
+          <li><a href="module2.html">Tools &amp; Techniques</a></li>
+          <li><a href="module3.html">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">About &amp; sources</a></li>
         </ul>
       </nav>
+      <div class="header-tools">
+        <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
     </div>
   </header>
   <!--HEADER:end-->
@@ -46,128 +50,212 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <div>
-          <p class="eyebrow">Free AI learning portal for grades 9&ndash;12</p>
-          <h1>Learn how AI really works, and how to use it well.</h1>
-          <p>Three short, hands-on modules: what AI is, how to use AI tools and write great prompts, and how to use AI ethically at school. Earn XP, level up, and collect badges. No account needed.</p>
-          <div class="hero-actions">
+        <div class="hero-copy">
+          <h1>Learn how AI works and how to use it well.</h1>
+          <p class="dek">Three short, hands-on modules for high school students: AI fundamentals, practical AI tools and techniques, and ethical AI use. Train a model, write better prompts, and learn where the lines are.</p>
+          <div class="actions-row">
             <a class="btn" href="module1.html" data-continue>Start Module 1</a>
-            <a class="btn light" href="#modules">See all modules</a>
+            <a class="btn secondary" href="#course">See the course</a>
           </div>
-          <ul class="hero-stats">
-            <li><strong>3</strong>modules</li>
-            <li><strong>3</strong>interactive activities</li>
-            <li><strong>6</strong>badges</li>
-            <li><strong>630</strong>XP to earn</li>
-          </ul>
+          <p class="facts">Each module takes 20 to 25 minutes. There is no account: your XP and badges save in this browser.</p>
         </div>
-        <img class="hero-art" src="images/hero.svg" width="380" height="380" fetchpriority="high" alt="Illustration of a glowing network of connected nodes, like the neurons in a neural network">
+        <figure class="hero-art">
+          <!--ART:home:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="art-home-title art-home-desc" class="home-art">
+<title id="art-home-title">How a model sorts new fruit</title>
+<desc id="art-home-desc">Illustration of a fruit-sorting lab. A hopper drops mixed blueberries and strawberries onto a conveyor belt that runs into a sorting machine. The machine&#8217;s screen shows a small scatter plot split by a curved boundary it learned from labeled examples, with blueberries on one side and strawberries on the other. A new fruit marked with a question mark is about to go in. Using that boundary, the machine sends blueberries down a chute into the left crate and strawberries into the right crate.</desc>
+<style>
+.home-o{stroke:var(--ink,#1a1817);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.home-ink{fill:var(--ink,#1a1817)}
+.home-pap{fill:var(--paper,#fff)}
+.home-tl{fill:#0d7680}
+.home-tl2{fill:#7cc3c8}
+.home-tl3{fill:#d6ecee}
+.home-cl{fill:#990f3d}
+.home-cl2{fill:#e47b9c}
+.home-cl3{fill:#f6d3de}
+.home-or{fill:#b85c00}
+.home-or2{fill:#f2a65a}
+.home-dp{fill:#ffc9bb}
+.home-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.home-seam{fill:none;stroke:#b85c00;stroke-width:3;stroke-linecap:round}
+.home-qm{fill:var(--ink,#1a1817);font-size:28px;font-weight:800;font-style:normal}
+.home-q{animation:home-bob 2.8s ease-in-out infinite}
+@keyframes home-bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+<g id="home-bb"><circle class="home-tl home-o" r="13"/><ellipse class="home-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="home-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g>
+<g id="home-sb"><path class="home-cl home-o" d="M0 -9C5 -15 14 -13 14 -5C14 4 6 12 0 17C-6 12 -14 4 -14 -5C-14 -13 -5 -15 0 -9Z"/><path class="home-tl" d="M-10 -12L-4 -10L0 -16L4 -10L10 -12L6 -6L0 -8L-6 -6Z"/><ellipse class="home-cl3" cx="-6" cy="0" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="5" cy="-1" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="-1" cy="6" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="5" cy="7" rx="1.3" ry="2" transform="rotate(-20 5 7)"/></g>
+<clipPath id="home-scr"><rect x="284" y="120" width="144" height="102" rx="8"/></clipPath>
+</defs>
+<rect class="home-dp home-o" x="18" y="436" width="604" height="20" rx="10"/>
+<path class="home-ln" d="M52 64V432" style="stroke-width:5"/>
+<rect class="home-ink" x="36" y="428" width="32" height="10" rx="3"/>
+<path class="home-ln" d="M52 76H80"/>
+<use href="#home-bb" transform="translate(92 40)"/><use href="#home-sb" transform="translate(124 36) rotate(-10)"/><use href="#home-bb" transform="translate(158 41)"/>
+<rect class="home-or2 home-o" x="60" y="42" width="136" height="16" rx="6"/>
+<path class="home-or2 home-o" d="M68 58H188L142 128H114Z"/>
+<path class="home-or" d="M166 59.5H186L140 126.5H134Z"/>
+<rect class="home-or home-o" x="112" y="128" width="32" height="18" rx="4"/>
+<use href="#home-bb" transform="translate(128 188)"/>
+<rect class="home-tl2 home-o" x="262" y="320" width="20" height="118" rx="4"/>
+<rect class="home-tl2 home-o" x="398" y="320" width="20" height="118" rx="4"/>
+<path class="home-tl2 home-o" d="M242 290V314L198 340V316Z"/>
+<path class="home-cl2 home-o" d="M438 290V314L482 340V316Z"/>
+<use href="#home-bb" transform="translate(118 304)"/><use href="#home-bb" transform="translate(104 326)"/><use href="#home-bb" transform="translate(132 324)"/><use href="#home-bb" transform="translate(160 327)"/><use href="#home-bb" transform="translate(90 345)"/><use href="#home-bb" transform="translate(118 346)"/><use href="#home-bb" transform="translate(146 345)"/><use href="#home-bb" transform="translate(174 347)"/>
+<rect class="home-or2 home-o" x="64" y="352" width="164" height="86" rx="6"/>
+<path class="home-or" d="M66 354H82V436H66ZM210 354H226V436H210Z"/>
+<path class="home-seam" d="M84 381H208M84 409H208"/>
+<rect class="home-o" fill="none" x="64" y="352" width="164" height="86" rx="6"/>
+<use href="#home-sb" transform="translate(562 300) rotate(-8)"/><use href="#home-sb" transform="translate(520 322) rotate(6)"/><use href="#home-sb" transform="translate(548 320)"/><use href="#home-sb" transform="translate(576 322) rotate(-6)"/><use href="#home-sb" transform="translate(506 342) rotate(-5)"/><use href="#home-sb" transform="translate(534 342) rotate(4)"/><use href="#home-sb" transform="translate(562 344)"/><use href="#home-sb" transform="translate(590 342) rotate(-6)"/>
+<rect class="home-or2 home-o" x="452" y="352" width="164" height="86" rx="6"/>
+<path class="home-or" d="M454 354H470V436H454ZM598 354H614V436H598Z"/>
+<path class="home-seam" d="M472 381H596M472 409H596"/>
+<rect class="home-o" fill="none" x="452" y="352" width="164" height="86" rx="6"/>
+<rect class="home-pap" x="240" y="100" width="200" height="236" rx="10"/>
+<path class="home-tl2" d="M416 101.5H430A8.5 8.5 0 0 1 438.5 110V326A8.5 8.5 0 0 1 430 334.5H416Z"/>
+<rect class="home-o" fill="none" x="240" y="100" width="200" height="236" rx="10"/>
+<rect class="home-tl2 home-o" x="400" y="66" width="30" height="24" rx="5"/>
+<rect class="home-tl home-o" x="228" y="84" width="224" height="26" rx="8"/>
+<g clip-path="url(#home-scr)">
+<rect class="home-tl3" x="284" y="120" width="144" height="102"/>
+<path class="home-cl3" d="M350 120C350 170 380 196 428 200V120Z"/>
+<circle class="home-tl" cx="300" cy="206" r="5"/><circle class="home-tl" cx="318" cy="182" r="5"/><circle class="home-tl" cx="330" cy="208" r="5"/><circle class="home-tl" cx="304" cy="150" r="5"/><circle class="home-tl" cx="372" cy="210" r="5"/>
+<path class="home-cl" d="M378 132l6 6-6 6-6-6zM406 144l6 6-6 6-6-6zM388 160l6 6-6 6-6-6zM414 172l6 6-6 6-6-6z"/>
+<path class="home-ln" d="M350 120C350 170 380 196 428 200" style="stroke-width:2.5"/>
+<circle cx="346" cy="196" r="5" fill="none" stroke="#1a1817" stroke-width="2.5"/>
+</g>
+<rect class="home-o" fill="none" x="284" y="120" width="144" height="102" rx="8"/>
+<circle class="home-tl" cx="372" cy="252" r="6"/><circle class="home-cl" cx="392" cy="252" r="6"/>
+<rect class="home-tl3 home-o" x="298" y="284" width="104" height="34" rx="6"/>
+<rect class="home-ink" x="334" y="297" width="32" height="8" rx="4"/>
+<rect class="home-ink" x="232" y="234" width="48" height="42" rx="6"/>
+<rect class="home-ink" x="28" y="254" width="218" height="14" rx="7"/>
+<path class="home-pap" d="M38 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="home-tl2" d="M240 238h7v18h-7zM252 238h7v18h-7zM264 238h7v18h-7z"/>
+<use href="#home-sb" transform="translate(86 237)"/>
+<use href="#home-bb" transform="translate(150 241)"/>
+<g class="home-q">
+<circle class="home-pap home-o" cx="212" cy="235" r="19"/>
+<text class="home-qm" x="212" y="245" text-anchor="middle">?</text>
+</g>
+</svg><!--ART:home:end-->
+        </figure>
       </div>
     </section>
 
-    <section class="block">
+    <section class="band tight" id="course" aria-labelledby="course-h">
       <div class="wrap">
-        <div class="section-head">
-          <h2>How it works</h2>
-          <p class="lead">Each module takes about 20 minutes. Go in order or jump around.</p>
+        <div class="band-head">
+          <h2 id="course-h">The course</h2>
+          <p>Go in order or jump around. Each module has three lessons, one activity and a five-question quiz.</p>
         </div>
-        <div class="grid-3">
-          <div class="card feature">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <div><h3>1. Learn</h3><p>Three short lessons per module, with diagrams and real examples. Each finished lesson earns 20 XP.</p></div>
-          </div>
-          <div class="card feature">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L16 20l-3 1.5-3-6.5L5 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <div><h3>2. Try it</h3><p>Train your own AI model, build a strong prompt, and make tough ethical calls. Each activity earns 50 XP.</p></div>
-          </div>
-          <div class="card feature">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><h3>3. Earn badges</h3><p>Pass each module quiz (4 of 5) to earn its badge. Earn all three to unlock your printable certificate.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block alt" id="modules">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Your learning path</h2>
-          <p class="lead">Your progress saves automatically in this browser.</p>
-        </div>
-        <div class="card level-strip">
-          <div class="level-badge" aria-hidden="true"><span>Lv</span><strong data-level-num>1</strong></div>
-          <div>
-            <h3>Level <span data-level-num>1</span>: <span data-level-name>Newcomer</span> &middot; <span data-xp>0</span> XP</h3>
-            <div class="progress xp" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-xp-progress><span data-xp-bar></span></div>
-            <p class="muted" data-xp-next>100 XP to Level 2</p>
-          </div>
-          <a class="btn secondary" href="progress.html">Open dashboard</a>
-        </div>
-        <div class="grid-3">
-          <article class="card module-card m1">
-            <div class="mc-top">
-              <div><span class="tag">Module 1</span><h3 id="m1-title">AI Fundamentals</h3></div>
-              <img src="images/module1.svg" alt="" width="64" height="64">
+        <ol class="course">
+          <li class="course-row m1">
+            <span class="course-num" aria-hidden="true"><span>1</span></span>
+            <div>
+              <h3 id="m1-title">AI Fundamentals</h3>
+              <p>What AI is and isn’t, how machines learn from labeled examples, and how chatbots write one token at a time.</p>
+              <ul class="course-lessons" aria-label="Module 1 lessons">
+                <li>What AI is (and isn’t)</li><li>How AI learns</li><li>Testing and chatbots</li><li>Activity: train a fruit sorter</li>
+              </ul>
             </div>
-            <div class="mc-body">
-              <p>What AI is (and isn't), how machines learn from data, and how chatbots write answers one token at a time.</p>
-              <ul class="mc-list"><li>Activity: train an AI fruit sorter</li><li>Badge: Model Trainer</li></ul>
-              <div class="progress thin" role="progressbar" aria-label="Module 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m1"><span data-module-bar="m1"></span></div>
-              <div class="status" data-module-status="m1">Not started</div>
+            <div class="course-side">
+              <div class="progress" role="progressbar" aria-label="Module 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m1"><span data-module-bar="m1"></span></div>
+              <span class="status" data-module-status="m1">Not started</span>
               <a class="btn" href="module1.html" data-module-btn="m1" aria-describedby="m1-title">Start module</a>
             </div>
-          </article>
-          <article class="card module-card m2">
-            <div class="mc-top">
-              <div><span class="tag">Module 2</span><h3 id="m2-title">Tools &amp; Techniques</h3></div>
-              <img src="images/module2.svg" alt="" width="64" height="64">
+          </li>
+          <li class="course-row m2">
+            <span class="course-num" aria-hidden="true"><span>2</span></span>
+            <div>
+              <h3 id="m2-title">Tools &amp; Techniques</h3>
+              <p>Pick the right AI tool for the job, write clear prompts with the CRISP method, and use AI to learn instead of to cheat.</p>
+              <ul class="course-lessons" aria-label="Module 2 lessons">
+                <li>Your AI toolbox</li><li>Prompting techniques</li><li>Using AI to learn</li><li>Activity: Prompt Builder</li>
+              </ul>
             </div>
-            <div class="mc-body">
-              <p>Pick the right AI tool for each job, write clear prompts with the CRISP method, and use AI to learn instead of to cheat.</p>
-              <ul class="mc-list"><li>Activity: Prompt Builder</li><li>Badge: Prompt Pro</li></ul>
-              <div class="progress thin" role="progressbar" aria-label="Module 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m2"><span data-module-bar="m2"></span></div>
-              <div class="status" data-module-status="m2">Not started</div>
+            <div class="course-side">
+              <div class="progress" role="progressbar" aria-label="Module 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m2"><span data-module-bar="m2"></span></div>
+              <span class="status" data-module-status="m2">Not started</span>
               <a class="btn" href="module2.html" data-module-btn="m2" aria-describedby="m2-title">Start module</a>
             </div>
-          </article>
-          <article class="card module-card m3">
-            <div class="mc-top">
-              <div><span class="tag">Module 3</span><h3 id="m3-title">Ethical AI Use</h3></div>
-              <img src="images/module3.svg" alt="" width="64" height="64">
+          </li>
+          <li class="course-row m3">
+            <span class="course-num" aria-hidden="true"><span>3</span></span>
+            <div>
+              <h3 id="m3-title">Ethical AI Use</h3>
+              <p>Spot bias, catch made-up answers, cite AI honestly, protect your privacy and recognize deepfakes.</p>
+              <ul class="course-lessons" aria-label="Module 3 lessons">
+                <li>Bias and fairness</li><li>Hallucinations and fact-checking</li><li>Honesty, privacy and deepfakes</li><li>Activity: What would you do?</li>
+              </ul>
             </div>
-            <div class="mc-body">
-              <p>Spot bias, catch made-up answers, cite AI honestly, protect your privacy, and recognize deepfakes.</p>
-              <ul class="mc-list"><li>Activity: What would you do?</li><li>Badge: Ethics Guardian</li></ul>
-              <div class="progress thin" role="progressbar" aria-label="Module 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m3"><span data-module-bar="m3"></span></div>
-              <div class="status" data-module-status="m3">Not started</div>
+            <div class="course-side">
+              <div class="progress" role="progressbar" aria-label="Module 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m3"><span data-module-bar="m3"></span></div>
+              <span class="status" data-module-status="m3">Not started</span>
               <a class="btn" href="module3.html" data-module-btn="m3" aria-describedby="m3-title">Start module</a>
             </div>
-          </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="earn-h">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="earn-h">How XP and levels work</h2>
+          <p>Every step you finish earns XP. There are 630 XP in the course and five levels to reach.</p>
+        </div>
+        <div class="earn">
+          <div class="sheet">
+            <h3>Where the 630 XP come from</h3>
+            <ul class="bars">
+              <li><span>Quiz answers<br><span class="muted small">15 answers, 15 XP each</span></span><span class="bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="fig">225 XP</span></li>
+              <li><span>Lessons<br><span class="muted small">9 lessons, 20 XP each</span></span><span class="bar" aria-hidden="true"><i style="--w:80%"></i></span><span class="fig">180 XP</span></li>
+              <li><span>Activities<br><span class="muted small">3 activities, 50 XP each</span></span><span class="bar" aria-hidden="true"><i style="--w:66.7%"></i></span><span class="fig">150 XP</span></li>
+              <li><span>Quiz passes<br><span class="muted small">4 of 5 or better, 25 XP each</span></span><span class="bar" aria-hidden="true"><i style="--w:33.3%"></i></span><span class="fig">75 XP</span></li>
+            </ul>
+          </div>
+          <div class="sheet">
+            <h3>Your level: <span data-level-name>Newcomer</span></h3>
+            <p class="muted">You have <strong data-xp>0</strong> XP. <span data-xp-next>100 XP to Level 2</span></p>
+            <div class="track-wrap" data-level-track>
+              <div class="track" role="img" aria-label="Level track: 0 of 630 XP">
+                <span class="fill"></span>
+                <span class="tick" style="--x:0%"></span><span class="tick" style="--x:15.9%"></span><span class="tick" style="--x:39.7%"></span><span class="tick" style="--x:63.5%"></span><span class="tick" style="--x:87.3%"></span>
+                <span class="you" aria-hidden="true">You</span>
+              </div>
+              <div class="track-labels">
+                <span style="--x:0%"><b>Newcomer</b>0 XP</span><span style="--x:15.9%"><b>Learner</b>100 XP</span><span style="--x:39.7%"><b>Builder</b>250 XP</span><span style="--x:63.5%"><b>Practitioner</b>400 XP</span><span style="--x:87.3%"><b>AI Pro</b>550 XP</span>
+              </div>
+            </div>
+            <a class="btn secondary" href="progress.html">Open your dashboard</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="block">
+    <section class="band white" aria-labelledby="badges-h">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Badges to earn <span class="count" data-badge-count>0 of 6</span></h2>
-          <p class="lead">Badges unlock as you learn. They're saved in your browser, so no sign-up is needed.</p>
+        <div class="band-head">
+          <h2 id="badges-h">Badges <span class="count" data-badge-count>0 of 6</span></h2>
+          <p>Pass a module quiz to earn its badge. Earn all three module badges to unlock a printable certificate.</p>
         </div>
         <div class="badge-shelf" data-badges></div>
       </div>
     </section>
 
-    <section class="block alt">
+    <section class="band" aria-label="More to explore">
       <div class="wrap grid-2">
-        <div>
-          <h2>New to AI words?</h2>
-          <p class="lead">Tokens, training data, hallucinations... Our glossary explains 27 key terms in plain language, and you can search it.</p>
+        <div class="sheet">
+          <h2>Look up AI words</h2>
+          <p class="muted">Tokens, training data, hallucinations. The glossary explains 27 key terms in plain language, and you can search it or filter by module.</p>
           <a class="btn secondary" href="glossary.html">Open the glossary</a>
         </div>
-        <div>
+        <div class="sheet">
           <h2>Why we built NeuralPath</h2>
-          <p class="lead">AI is already part of school. We want every student to understand how it works, use it to learn, and know where the lines are.</p>
-          <a class="btn secondary" href="about.html">About the project</a>
+          <p class="muted">AI is already part of school. We want every student to understand how it works, use it to learn, and know where the lines are. Lesson facts link to their sources.</p>
+          <a class="btn secondary" href="about.html">About, sources and credits</a>
         </div>
       </div>
     </section>
@@ -178,7 +266,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="30" height="30">NeuralPath</div>
           <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
         </div>
         <nav aria-label="Modules">
@@ -199,12 +287,13 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
-        <span>Hand-coded HTML, CSS and JavaScript</span>
+        <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
+        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>
   <!--FOOTER:end-->
+  <script src="js/sfx.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

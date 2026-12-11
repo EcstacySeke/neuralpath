@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="art-headabout-title art-headabout-desc" class="headabout-art">
+<title id="art-headabout-title">Our notes and sources</title>
+<desc id="art-headabout-desc">Illustration: a teal clipboard holds a checklist with three teal check marks, with a pencil tucked under its clip. Next to it stand three books. A note card with a blueberry and a strawberry sketch sticks out of one book, like a source we kept for later.</desc>
+<style>
+.headabout-rock{transform-box:view-box;transform-origin:230px 150px;animation:headabout-rock 4.2s ease-in-out infinite}
+@keyframes headabout-rock{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.headabout-rock{animation:none}}
+</style>
+<circle cx="232" cy="128" r="94" fill="#ffc9bb"/>
+<rect x="14" y="222" width="332" height="18" rx="9" fill="#ffc9bb" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<g transform="rotate(-4 108 230)">
+<rect x="42" y="38" width="132" height="192" rx="10" fill="#0d7680"/>
+<path d="M158 39.5H164a8.5 8.5 0 0 1 8.5 8.5V220a8.5 8.5 0 0 1 -8.5 8.5H158Z" fill="#08535a"/>
+<rect x="42" y="38" width="132" height="192" rx="10" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="56" y="54" width="94" height="160" rx="5" fill="#ffffff" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M70 86H110" fill="none" stroke="#1a1817" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69 118l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 118H134" fill="none" stroke="#e47b9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69 148l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 148H124" fill="none" stroke="#e47b9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69 178l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 178H130" fill="none" stroke="#e47b9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(66 52) rotate(-8)"><path d="M3.15 -7H114.2L138 0L114.2 7H3.15a3.15 3.15 0 0 1 -3.15 -3.15V-3.85a3.15 3.15 0 0 1 3.15 -3.15Z" fill="#f2a65a"/><path d="M11.9 -7H3.15a3.15 3.15 0 0 0 -3.15 3.15V3.85a3.15 3.15 0 0 0 3.15 3.15H11.9Z" fill="#e47b9c"/><path d="M11.9 -7H16.45V7H11.9Z" fill="#d6ecee"/><path d="M16.45 2.52H114.2V7H16.45Z" fill="#b85c00"/><path d="M114.2 -7L138 0L114.2 7Z" fill="#f7e3cf"/><path d="M129.91 -2.45L138 0L129.91 2.45Z" fill="#1a1817"/><path d="M11.9 -7V7M16.45 -7V7" fill="none" stroke="#1a1817" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.15 -7H114.2L138 0L114.2 7H3.15a3.15 3.15 0 0 1 -3.15 -3.15V-3.85a3.15 3.15 0 0 1 3.15 -3.15Z" fill="none" stroke="#1a1817" stroke-width="2.6" stroke-linejoin="round"/></g>
+<path d="M96 42V32a12 12 0 0 1 24 0V42" fill="none" stroke="#1a1817" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="82" y="36" width="52" height="22" rx="6" fill="#ffffff"/>
+<path d="M82 49H134V52a6 6 0 0 1 -6 6H88a6 6 0 0 1 -6 -6Z" fill="#d6ecee"/>
+<rect x="82" y="36" width="52" height="22" rx="6" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g class="headabout-rock">
+<g transform="rotate(-7 230 150)">
+<rect x="200" y="74" width="62" height="84" rx="6" fill="#ffffff" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="216" cy="96" r="10" fill="#0d7680" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="211" cy="97.54" rx="1.69" ry="3.08" transform="rotate(20 211 97.54)" fill="#7cc3c8"/><path d="M216 88.62L216.92 90.92L219.38 91.08L217.46 92.62L218.08 95L216 93.69L213.92 95L214.54 92.62L212.62 91.08L215.08 90.92Z" fill="#1a1817"/>
+<g transform="translate(244 97) rotate(6)"><path d="M0 -7.45C3.19 -10.29 11 -8.87 11 -2.13C11 4.26 4.26 9.94 0 13.13C-4.26 9.94 -11 4.26 -11 -2.13C-11 -8.87 -3.19 -10.29 0 -7.45Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-4.97" cy="-2.13" rx="0.98" ry="1.62" transform="rotate(-20 -4.97 -2.13)" fill="#ffe3dc"/><ellipse cx="2.84" cy="-3.55" rx="0.98" ry="1.62" transform="rotate(15 2.84 -3.55)" fill="#ffe3dc"/><ellipse cx="-1.42" cy="2.84" rx="0.98" ry="1.62" transform="rotate(-5 -1.42 2.84)" fill="#ffe3dc"/><ellipse cx="5.32" cy="2.48" rx="0.98" ry="1.62" transform="rotate(25 5.32 2.48)" fill="#ffe3dc"/><ellipse cx="-5.68" cy="4.26" rx="0.98" ry="1.62" transform="rotate(-30 -5.68 4.26)" fill="#ffe3dc"/><path d="M0 -7.45L-6.74 -8.52L-3.19 -10.29L-4.61 -13.84L-0.35 -11L2.84 -14.19L2.84 -10.65L7.1 -9.58Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -11.35L0.71 -14.9" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M210 120H250" fill="none" stroke="#7cc3c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<g transform="rotate(-15 281 230)">
+<rect x="281" y="118" width="26" height="112" rx="5" fill="#0d7680"/>
+<path d="M281 134H307M281 214H307" fill="none" stroke="#7cc3c8" stroke-width="5"/>
+<rect x="281" y="118" width="26" height="112" rx="5" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<rect x="198" y="116" width="32" height="114" rx="5" fill="#990f3d"/>
+<path d="M198 132H230M198 212H230" fill="none" stroke="#e47b9c" stroke-width="6"/>
+<rect x="204" y="152" width="20" height="34" rx="3" fill="#ffffff" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="198" y="116" width="32" height="114" rx="5" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="230" y="134" width="28" height="96" rx="5" fill="#f2a65a"/>
+<path d="M230 148H258M230 214H258" fill="none" stroke="#b85c00" stroke-width="5"/>
+<rect x="230" y="134" width="28" height="96" rx="5" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+</svg>

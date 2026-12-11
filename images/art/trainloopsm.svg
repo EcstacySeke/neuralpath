@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 402" role="img" aria-labelledby="tls-title tls-desc" class="tls-art art-sm">
+<title id="tls-title">The training loop</title>
+<desc id="tls-desc">The training loop, a cycle of four steps. 1. Guess: make a prediction. 2. Check the guess against the right answer. 3. Adjust to be less wrong. 4. Repeat millions of times, going back to step 1 each time. The finished pattern is called a model.</desc>
+<style>
+.tls-box{fill:var(--teal-t,#d6ecee);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.tls-key{fill:var(--m1,#0d7680);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.tls-deep{fill:var(--teal-d,#08535a)}
+.tls-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tls-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+
+.tls-t,.tls-s,.tls-c,.tls-w{font-style:normal;dominant-baseline:central}
+.tls-t,.tls-s{fill:var(--ink,#1a1817)}
+.tls-t{font-size:18px;font-weight:700}
+.tls-s{font-size:16px;font-weight:400}
+.tls-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
+.tls-c{font-size:16px;fill:var(--ink-2,#574b47);dominant-baseline:auto}
+</style>
+<rect class="tls-box" x="48" y="2" width="310" height="66" rx="8"/>
+<text class="tls-t" x="66" y="24">1. Guess</text>
+<text class="tls-s" x="66" y="48">make a prediction</text>
+<path class="tls-ln" d="M203 72V86"/>
+<path class="tls-hd" d="M203 94.5L210 81.5L203 85.5L196 81.5Z"/>
+<rect class="tls-box" x="48" y="98" width="310" height="66" rx="8"/>
+<text class="tls-t" x="66" y="120">2. Check</text>
+<text class="tls-s" x="66" y="144">against the right answer</text>
+<path class="tls-ln" d="M203 168V182"/>
+<path class="tls-hd" d="M203 190.5L210 177.5L203 181.5L196 177.5Z"/>
+<rect class="tls-box" x="48" y="194" width="310" height="66" rx="8"/>
+<text class="tls-t" x="66" y="216">3. Adjust</text>
+<text class="tls-s" x="66" y="240">to be less wrong</text>
+<path class="tls-ln" d="M203 264V278"/>
+<path class="tls-hd" d="M203 286.5L210 273.5L203 277.5L196 273.5Z"/>
+<rect class="tls-deep" x="46.75" y="292.75" width="312.5" height="68.5" rx="9.25"/>
+<rect class="tls-key" x="48" y="290" width="310" height="66" rx="8"/>
+<text class="tls-w" x="66" y="312">4. Repeat</text>
+<text class="tls-w" x="66" y="336">millions of times</text>
+<path class="tls-ln" d="M44 323H25a9 9 0 0 1-9-9V44a9 9 0 0 1 9-9H36"/>
+<path class="tls-hd" d="M45.5 35L32.5 28L36.5 35L32.5 42Z"/>
+<text class="tls-c" x="2" y="390">The finished pattern is called a model.</text>
+</svg>

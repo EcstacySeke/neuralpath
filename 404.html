@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Not Found | NeuralPath</title>
+  <title>Page not found | NeuralPath</title>
   <meta name="description" content="This page does not exist. Head back to the NeuralPath home page.">
   <meta name="robots" content="noindex">
   <!--HEAD:start-->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#312e81">
+  <meta name="theme-color" content="#ffe3dc">
   <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/404.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuralPath">
-  <meta property="og:title" content="Page Not Found | NeuralPath">
+  <meta property="og:title" content="Page not found | NeuralPath">
   <meta property="og:description" content="This page does not exist. Head back to the NeuralPath home page.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/404.html">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="/neuralpath/images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/neuralpath/fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/neuralpath/css/style.css">
   <!--HEAD:end-->
 </head>
 <body>
@@ -27,38 +28,77 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="/neuralpath/index.html"><img src="/neuralpath/images/logo.svg" alt="" width="34" height="34">NeuralPath</a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html">1. AI Fundamentals</a></li>
-          <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
-          <li><a href="module3.html">3. Ethical AI Use</a></li>
-          <li><a href="progress.html">Dashboard</a></li>
-          <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="/neuralpath/index.html">Home</a></li>
+          <li><a href="/neuralpath/module1.html">AI Fundamentals</a></li>
+          <li><a href="/neuralpath/module2.html">Tools &amp; Techniques</a></li>
+          <li><a href="/neuralpath/module3.html">Ethical AI Use</a></li>
+          <li><a href="/neuralpath/progress.html">Dashboard</a></li>
+          <li><a href="/neuralpath/glossary.html">Glossary</a></li>
+          <li><a href="/neuralpath/about.html">About &amp; sources</a></li>
         </ul>
       </nav>
+      <div class="header-tools">
+        <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
     </div>
   </header>
   <!--HEADER:end-->
 
   <main id="main">
-    <section class="page-head">
-      <div class="wrap">
-        <h1>Page not found</h1>
-        <p class="lead">Even the best models make a wrong prediction sometimes. This page doesn't exist.</p>
+    <section class="lost">
+      <div class="wrap lost-grid">
+        <div class="lost-text">
+          <h1>Page not found</h1>
+          <p class="lead">This page isn’t here. Like a strawberry in the blueberry crate, the link may be in the wrong place. Your XP and badges are still saved in this browser.</p>
+          <div class="actions-row">
+            <a class="btn" href="/neuralpath/index.html" data-continue>Go to the home page</a>
+            <a class="btn secondary" href="/neuralpath/glossary.html">Search the glossary</a>
+            <a href="/neuralpath/progress.html">Open your dashboard</a>
+          </div>
+        </div>
+        <figure class="lost-art">
+          <!--ART:lost:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="art-lost-title art-lost-desc" class="lost-art">
+<title id="art-lost-title">A strawberry in the wrong crate</title>
+<desc id="art-lost-desc">Decorative scene: two fruit crates labeled Blueberries and Strawberries. One strawberry sits on top of the blueberries, leaning toward its own crate, next to a small tag with a question mark. Like this page, it ended up in the wrong place.</desc>
+<style>
+.lost-t{font-size:20.5px;font-weight:700;fill:#1a1817}
+.lost-q{font-size:30px;font-weight:800;fill:#1a1817}
+.lost-wob{transform-box:fill-box;transform-origin:50% 100%;animation:lost-wob 3.6s ease-in-out infinite}
+@keyframes lost-wob{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.lost-wob{animation:none}}
+</style>
+<rect x="38" y="176" width="200" height="108" rx="7" fill="#ffc9bb"/>
+<rect x="266" y="176" width="200" height="108" rx="7" fill="#ffc9bb"/>
+<rect x="12" y="274" width="456" height="20" rx="10" fill="#ffc9bb" stroke="#1a1817" stroke-width="3"/>
+<path d="M32 144H220V174H32Z" fill="#b85c00" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M260 144H448V174H260Z" fill="#b85c00" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="52" cy="158" r="20" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M54.64 141.69L55.41 145.85L59.54 146.76L55.83 148.78L56.23 152.99L53.16 150.08L49.28 151.77L51.1 147.95L48.3 144.78L52.5 145.34Z" fill="#1a1817"/><ellipse cx="42" cy="157" rx="2.6" ry="5.2" transform="rotate(20 42 157)" fill="#d6ecee"/>
+<circle cx="94" cy="151" r="21" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M95.02 133.81L97 137.79L101.44 137.52L98.27 140.63L99.9 144.76L95.96 142.71L92.53 145.54L93.26 141.16L89.52 138.77L93.91 138.11Z" fill="#1a1817"/><ellipse cx="83.5" cy="149.95" rx="2.73" ry="5.46" transform="rotate(20 83.5 149.95)" fill="#d6ecee"/>
+<circle cx="137" cy="155" r="20" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M140.05 138.78L140.53 142.98L144.59 144.18L140.74 145.94L140.85 150.16L137.99 147.05L134 148.46L136.09 144.78L133.51 141.42L137.66 142.26Z" fill="#1a1817"/><ellipse cx="127" cy="154" rx="2.6" ry="5.2" transform="rotate(20 127 154)" fill="#d6ecee"/>
+<circle cx="178" cy="151" r="21" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M178.37 133.92L180.76 137.66L185.14 136.93L182.31 140.36L184.36 144.3L180.23 142.67L177.12 145.84L177.39 141.4L173.41 139.42L177.71 138.31Z" fill="#1a1817"/><ellipse cx="167.5" cy="149.95" rx="2.73" ry="5.46" transform="rotate(20 167.5 149.95)" fill="#d6ecee"/>
+<circle cx="210" cy="160" r="19" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M211.92 144.43L213.06 148.29L217.05 148.74L213.74 151.02L214.54 154.95L211.35 152.51L207.86 154.49L209.2 150.7L206.24 147.98L210.25 148.09Z" fill="#1a1817"/><ellipse cx="200.5" cy="159.05" rx="2.47" ry="4.94" transform="rotate(20 200.5 159.05)" fill="#d6ecee"/>
+<circle cx="72" cy="172" r="20" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M72.56 155.69L74.7 159.34L78.9 158.78L76.1 161.95L77.92 165.77L74.04 164.08L70.97 166.99L71.37 162.78L67.66 160.76L71.79 159.85Z" fill="#1a1817"/><ellipse cx="62" cy="171" rx="2.6" ry="5.2" transform="rotate(20 62 171)" fill="#d6ecee"/>
+<circle cx="116" cy="172" r="20" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M118.23 155.63L119.29 159.73L123.47 160.35L119.9 162.62L120.6 166.8L117.34 164.11L113.59 166.06L115.14 162.12L112.12 159.16L116.34 159.42Z" fill="#1a1817"/><ellipse cx="106" cy="171" rx="2.6" ry="5.2" transform="rotate(20 106 171)" fill="#d6ecee"/>
+<circle cx="158" cy="172" r="20" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M161.45 155.89L161.64 160.12L165.6 161.6L161.64 163.08L161.45 167.31L158.82 164L154.75 165.13L157.08 161.6L154.75 158.07L158.82 159.2Z" fill="#1a1817"/><ellipse cx="148" cy="171" rx="2.6" ry="5.2" transform="rotate(20 148 171)" fill="#d6ecee"/>
+<circle cx="196" cy="173" r="20" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M197.6 156.6L199.08 160.56L203.31 160.75L200 163.38L201.13 167.45L197.6 165.12L194.07 167.45L195.2 163.38L191.89 160.75L196.12 160.56Z" fill="#1a1817"/><ellipse cx="186" cy="172" rx="2.6" ry="5.2" transform="rotate(20 186 172)" fill="#d6ecee"/>
+<g class="lost-wob"><g transform="translate(136 124) rotate(14)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-10.08" cy="-4.32" rx="1.22" ry="2.02" transform="rotate(-20 -10.08 -4.32)" fill="#ffe3dc"/><ellipse cx="5.76" cy="-7.2" rx="1.22" ry="2.02" transform="rotate(15 5.76 -7.2)" fill="#ffe3dc"/><ellipse cx="-2.88" cy="5.76" rx="1.22" ry="2.02" transform="rotate(-5 -2.88 5.76)" fill="#ffe3dc"/><ellipse cx="10.8" cy="5.04" rx="1.22" ry="2.02" transform="rotate(25 10.8 5.04)" fill="#ffe3dc"/><ellipse cx="-11.52" cy="8.64" rx="1.22" ry="2.02" transform="rotate(-30 -11.52 8.64)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g></g>
+<g transform="translate(284 152) rotate(-10)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-8.64" cy="-2.88" rx="1.22" ry="2.02" transform="rotate(-20 -8.64 -2.88)" fill="#ffe3dc"/><ellipse cx="5.76" cy="-6.48" rx="1.22" ry="2.02" transform="rotate(15 5.76 -6.48)" fill="#ffe3dc"/><ellipse cx="-1.44" cy="6.48" rx="1.22" ry="2.02" transform="rotate(-5 -1.44 6.48)" fill="#ffe3dc"/><ellipse cx="9.36" cy="4.32" rx="1.22" ry="2.02" transform="rotate(25 9.36 4.32)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(328 146) rotate(6)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-9.36" cy="-5.76" rx="1.22" ry="2.02" transform="rotate(-15 -9.36 -5.76)" fill="#ffe3dc"/><ellipse cx="6.48" cy="-2.88" rx="1.22" ry="2.02" transform="rotate(20 6.48 -2.88)" fill="#ffe3dc"/><ellipse cx="-2.88" cy="5.76" rx="1.22" ry="2.02" transform="rotate(0 -2.88 5.76)" fill="#ffe3dc"/><ellipse cx="7.2" cy="8.64" rx="1.22" ry="2.02" transform="rotate(25 7.2 8.64)" fill="#ffe3dc"/><ellipse cx="-10.08" cy="7.2" rx="1.22" ry="2.02" transform="rotate(-30 -10.08 7.2)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(426 152) rotate(10)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-7.2" cy="-7.2" rx="1.22" ry="2.02" transform="rotate(-20 -7.2 -7.2)" fill="#ffe3dc"/><ellipse cx="8.64" cy="-4.32" rx="1.22" ry="2.02" transform="rotate(15 8.64 -4.32)" fill="#ffe3dc"/><ellipse cx="0" cy="4.32" rx="1.22" ry="2.02" transform="rotate(0 0 4.32)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(304 168) rotate(4)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-10.08" cy="-1.44" rx="1.22" ry="2.02" transform="rotate(-25 -10.08 -1.44)" fill="#ffe3dc"/><ellipse cx="4.32" cy="-7.2" rx="1.22" ry="2.02" transform="rotate(10 4.32 -7.2)" fill="#ffe3dc"/><ellipse cx="-2.16" cy="7.2" rx="1.22" ry="2.02" transform="rotate(-5 -2.16 7.2)" fill="#ffe3dc"/><ellipse cx="10.08" cy="5.76" rx="1.22" ry="2.02" transform="rotate(30 10.08 5.76)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(352 170) rotate(-8)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-8.64" cy="-2.88" rx="1.22" ry="2.02" transform="rotate(-20 -8.64 -2.88)" fill="#ffe3dc"/><ellipse cx="5.76" cy="-6.48" rx="1.22" ry="2.02" transform="rotate(15 5.76 -6.48)" fill="#ffe3dc"/><ellipse cx="-1.44" cy="6.48" rx="1.22" ry="2.02" transform="rotate(-5 -1.44 6.48)" fill="#ffe3dc"/><ellipse cx="9.36" cy="4.32" rx="1.22" ry="2.02" transform="rotate(25 9.36 4.32)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(402 170) rotate(-4)"><path d="M0 -15.12C6.48 -20.88 22.32 -18 22.32 -4.32C22.32 8.64 8.64 20.16 0 26.64C-8.64 20.16 -22.32 8.64 -22.32 -4.32C-22.32 -18 -6.48 -20.88 0 -15.12Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-9.36" cy="-5.76" rx="1.22" ry="2.02" transform="rotate(-15 -9.36 -5.76)" fill="#ffe3dc"/><ellipse cx="6.48" cy="-2.88" rx="1.22" ry="2.02" transform="rotate(20 6.48 -2.88)" fill="#ffe3dc"/><ellipse cx="-2.88" cy="5.76" rx="1.22" ry="2.02" transform="rotate(0 -2.88 5.76)" fill="#ffe3dc"/><ellipse cx="7.2" cy="8.64" rx="1.22" ry="2.02" transform="rotate(25 7.2 8.64)" fill="#ffe3dc"/><ellipse cx="-10.08" cy="7.2" rx="1.22" ry="2.02" transform="rotate(-30 -10.08 7.2)" fill="#ffe3dc"/><path d="M0 -15.12L-13.68 -17.28L-6.48 -20.88L-9.36 -28.08L-0.72 -22.32L5.76 -28.8L5.76 -21.6L14.4 -19.44Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -23.04L1.44 -30.24" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g transform="rotate(8 196 184)"><path d="M196 184V94" stroke="#1a1817" stroke-width="3" stroke-linecap="round"/><rect x="176" y="52" width="40" height="44" rx="6" fill="#ffffff" stroke="#1a1817" stroke-width="3"/><text class="lost-q" x="196" y="84" text-anchor="middle">?</text></g>
+<rect x="26" y="164" width="200" height="120" rx="7" fill="#f2a65a"/><rect x="26" y="194" width="200" height="5" fill="#b85c00"/><rect x="26" y="256" width="200" height="5" fill="#b85c00"/><path d="M33 164H40V284H33a7 7 0 0 1 -7 -7V171a7 7 0 0 1 7 -7Z" fill="#b85c00"/><path d="M212 164H219a7 7 0 0 1 7 7V277a7 7 0 0 1 -7 7H212Z" fill="#b85c00"/><path d="M40 164V284M212 164V284" stroke="#1a1817" stroke-width="2.5"/><rect x="26" y="164" width="200" height="120" rx="7" fill="none" stroke="#1a1817" stroke-width="3"/><rect x="53" y="209.5" width="146" height="36" rx="5" fill="#ffffff" stroke="#1a1817" stroke-width="3"/><text class="lost-t" x="126" y="234.5" text-anchor="middle">Blueberries</text>
+<rect x="254" y="164" width="200" height="120" rx="7" fill="#f2a65a"/><rect x="254" y="194" width="200" height="5" fill="#b85c00"/><rect x="254" y="256" width="200" height="5" fill="#b85c00"/><path d="M261 164H268V284H261a7 7 0 0 1 -7 -7V171a7 7 0 0 1 7 -7Z" fill="#b85c00"/><path d="M440 164H447a7 7 0 0 1 7 7V277a7 7 0 0 1 -7 7H440Z" fill="#b85c00"/><path d="M268 164V284M440 164V284" stroke="#1a1817" stroke-width="2.5"/><rect x="254" y="164" width="200" height="120" rx="7" fill="none" stroke="#1a1817" stroke-width="3"/><rect x="281" y="209.5" width="146" height="36" rx="5" fill="#ffffff" stroke="#1a1817" stroke-width="3"/><text class="lost-t" x="354" y="234.5" text-anchor="middle">Strawberries</text>
+</svg><!--ART:lost:end-->
+        </figure>
       </div>
     </section>
-    <div class="wrap">
-      <div class="card empty-state">
-        <h2>Where to next?</h2>
-        <p class="muted">Your progress is safe. Pick up where you left off.</p>
-        <p><a class="btn" href="index.html" data-continue>Go to the home page</a></p>
-        <p><a href="glossary.html">Search the glossary</a> &middot; <a href="progress.html">Open your dashboard</a></p>
-      </div>
-    </div>
   </main>
 
   <!--FOOTER:start-->
@@ -66,33 +106,34 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <div class="footer-brand"><img src="/neuralpath/images/logo.svg" alt="" width="30" height="30">NeuralPath</div>
           <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
         </div>
         <nav aria-label="Modules">
           <h2>Learn</h2>
           <ul>
-            <li><a href="module1.html">1. AI Fundamentals</a></li>
-            <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
-            <li><a href="module3.html">3. Ethical AI Use</a></li>
+            <li><a href="/neuralpath/module1.html">1. AI Fundamentals</a></li>
+            <li><a href="/neuralpath/module2.html">2. Tools &amp; Techniques</a></li>
+            <li><a href="/neuralpath/module3.html">3. Ethical AI Use</a></li>
           </ul>
         </nav>
         <nav aria-label="More">
           <h2>More</h2>
           <ul>
-            <li><a href="progress.html">Dashboard</a></li>
-            <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, sources and credits</a></li>
+            <li><a href="/neuralpath/progress.html">Dashboard</a></li>
+            <li><a href="/neuralpath/glossary.html">Glossary</a></li>
+            <li><a href="/neuralpath/about.html">About, sources and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
-        <span>Hand-coded HTML, CSS and JavaScript</span>
+        <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
+        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="/neuralpath/about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>
   <!--FOOTER:end-->
-  <script src="js/app.js"></script>
+  <script src="/neuralpath/js/sfx.js"></script>
+  <script src="/neuralpath/js/app.js"></script>
 </body>
 </html>

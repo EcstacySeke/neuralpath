@@ -1,0 +1,190 @@
+/* NeuralPath - Module 3, Lesson 2 activity: "Spot the hallucination" (js/spot.js).
+   Loaded after style.css and uses only its tokens. The transcript is a loose printed sheet: white
+   paper, a 2px ink border, square corners, on a flat offset plane of the module's ink, like the
+   takeaways box. Flags are claret pen marks.
+   Results: teal means you were right, claret means you were wrong; solid tags mark the planted
+   mistakes, outlined tags mark true items. Every state also has its own icon and words. */
+
+.spot {
+  --spot-pad: 10px;      /* side padding inside each row */
+  --spot-box: 22px;      /* the mark box in each row's margin */
+  --spot-gap: 12px;
+  --spot-indent: calc(var(--spot-pad) + 2px + var(--spot-box) + var(--spot-gap));
+  margin: 36px 0 34px; max-width: 46rem;
+}
+.spot [hidden] { display: none !important; }
+
+/* ---------- Heading and instructions ---------- */
+.spot-kicker {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 8px;
+  font-weight: 700; font-size: .98rem; color: var(--ink-2);
+}
+.spot-kicker::before {
+  content: ""; width: 10px; height: 10px; flex-shrink: 0; transform: rotate(45deg); background: var(--m3);
+}
+.spot .spot-title { margin: 0 0 .4em; font-size: 1.4rem; }
+.spot-intro { margin: 0 0 18px; max-width: 62ch; }
+
+/* ---------- The printed sheet ---------- */
+.spot-sheet {
+  position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 0;
+  box-shadow: 6px 6px 0 var(--m3); margin: 0 6px 26px 0;
+}
+.spot-sheet-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0;
+  padding: 9px 16px; border-bottom: 2px solid var(--ink);
+  font-size: .86rem; font-weight: 700; color: var(--ink-2); line-height: 1.4;
+}
+.spot-sheet-head span:first-child { color: var(--ink); }
+.spot-body { padding: 18px clamp(10px, 2.4vw, 20px) 10px; }
+.spot-sheet-foot {
+  margin: 0; padding: 10px 16px 12px; border-top: 2px dashed var(--rule-2);
+  font-size: .86rem; color: var(--ink-2); line-height: 1.45;
+}
+
+/* Speakers */
+.spot-who { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 800; font-size: .92rem; line-height: 1.3; }
+.spot-av { flex-shrink: 0; }
+.spot-av-user { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--ink); background: var(--tint); }
+.spot-av-ai {
+  width: 12px; height: 12px; margin: 0 2px; transform: rotate(45deg); background: var(--m3);
+}
+.spot-msg-user { display: flex; flex-direction: column; align-items: flex-end; margin: 0 0 22px; }
+.spot-bubble {
+  margin: 0; max-width: 32rem; padding: 10px 14px; line-height: 1.5;
+  background: var(--tint); border: 2px solid var(--ink); border-radius: 0;
+}
+.spot-msg-ai .spot-who { padding-left: var(--spot-pad); }
+
+/* ---------- Claims and sources: each one is a toggle button ---------- */
+.spot .spot-list { list-style: none; margin: 0; padding: 0; }
+.spot .spot-row { margin: 0 0 2px; padding: 0; }
+.spot-item {
+  display: grid; grid-template-columns: var(--spot-box) minmax(0, 1fr); gap: var(--spot-gap); align-items: start;
+  width: 100%; min-height: 44px; margin: 0; padding: 8px var(--spot-pad);
+  background: transparent; border: 2px solid transparent; border-radius: 0;
+  color: var(--ink); text-align: left; font-size: 1rem; line-height: 1.5; cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.spot-item:hover { background: var(--tint); }
+.spot-item:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 0; }
+.spot-box {
+  display: grid; place-items: center; width: var(--spot-box); height: var(--spot-box); margin-top: 1px;
+  background: var(--paper); border: 2px solid var(--ink); color: var(--paper);
+}
+.spot-box svg { width: 16px; height: 16px; }
+.spot-text { min-width: 0; overflow-wrap: anywhere; }
+.spot-cite { font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.spot-cites .spot-item { font-size: .95rem; }
+
+/* Flagged: a claret tint, a wavy pen mark under the words, a filled box and the word "Flagged" */
+.spot-flagtag {
+  display: none; align-items: center; gap: 4px; margin-left: 8px; padding: 0 7px 0 5px; vertical-align: 1px;
+  border: 1.5px solid var(--claret); color: var(--claret); background: var(--paper);
+  font-size: .8rem; font-weight: 800; line-height: 1.5; white-space: nowrap;
+}
+.spot-flagtag svg { width: 13px; height: 13px; }
+.spot-item[aria-pressed="true"] { background: var(--claret-t); }
+.spot-item[aria-pressed="true"] .spot-box { background: var(--claret); border-color: var(--claret); }
+.spot-item[aria-pressed="true"] .spot-claim {
+  text-decoration: underline wavy var(--claret); text-decoration-thickness: 1px;
+  text-underline-offset: .28em; text-decoration-skip-ink: none;
+}
+.spot-item[aria-pressed="true"] .spot-flagtag { display: inline-flex; }
+
+/* After checking: answers are locked, and each row shows its result */
+.spot-item[aria-disabled="true"] { cursor: default; }
+.spot-item[aria-disabled="true"]:hover { background: transparent; }
+.spot-row[class*="is-"] .spot-flagtag { display: none; }
+.spot-row[class*="is-"] .spot-claim { text-decoration: none; }
+.spot-row.is-found .spot-item, .spot-row.is-found .spot-item:hover { background: var(--teal-t); }
+.spot-row.is-found .spot-box { background: var(--teal); border-color: var(--teal); color: var(--paper); }
+.spot-row.is-missed .spot-item, .spot-row.is-missed .spot-item:hover { background: var(--claret-t); }
+.spot-row.is-missed .spot-box { background: var(--claret); border-color: var(--claret); color: var(--paper); }
+.spot-row.is-wrong .spot-item, .spot-row.is-wrong .spot-item:hover { background: var(--paper); border: 2px dashed var(--claret); }
+.spot-row.is-wrong .spot-box { background: var(--paper); border-color: var(--claret); color: var(--claret); }
+.spot-row.is-ok .spot-box { background: var(--paper); border-color: var(--teal); color: var(--teal); }
+
+.spot-note { margin: 6px 0 14px var(--spot-indent); font-size: .95rem; line-height: 1.5; max-width: 60ch; }
+.spot-how { display: block; margin-top: 3px; color: var(--ink-2); }
+.spot-how b { color: var(--ink); }
+.spot-tag {
+  display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; padding: 0 8px 0 5px; vertical-align: 1px;
+  border: 2px solid; font-size: .82rem; font-weight: 800; line-height: 1.45; white-space: nowrap;
+}
+.spot-tag svg { width: 14px; height: 14px; }
+.is-found .spot-tag { background: var(--teal); border-color: var(--teal); color: var(--paper); }
+.is-missed .spot-tag { background: var(--claret); border-color: var(--claret); color: var(--paper); }
+.is-wrong .spot-tag { background: var(--paper); border-color: var(--claret); color: var(--claret); }
+.is-ok .spot-tag { background: var(--paper); border-color: var(--teal); color: var(--teal); }
+
+.spot-sub {
+  margin: 14px 0 4px; padding: 12px 0 0 var(--spot-pad); border-top: 1.5px solid var(--rule);
+  font-weight: 800; font-size: .92rem;
+}
+
+/* ---------- Check, score, try again ---------- */
+.spot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.spot-count { margin: 0; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.spot-score {
+  margin: 14px 6px 0 0; padding: 14px 18px 16px; border-radius: 0;
+  background: var(--paper); border: 2px solid var(--ink);
+}
+.spot-score.is-perfect { background: var(--teal-t); }
+.spot-score-h {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 6px;
+  font-weight: 800; font-size: 1.3rem; line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.spot-tally { display: inline-flex; gap: 6px; }
+.spot-tally-box { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid; color: var(--paper); }
+.spot-tally-box svg { width: 17px; height: 17px; }
+.spot-tally-box.is-found { background: var(--teal); border-color: var(--teal); }
+.spot-tally-box.is-missed { background: var(--claret); border-color: var(--claret); }
+.spot-score-d { margin: 0; max-width: 60ch; }
+
+/* ---------- Sources you can check: loose index cards ---------- */
+.spot-panel { margin: 28px 0 0; padding: 16px 0 0; border-top: 2px solid var(--ink); }
+.spot-panel h4 { margin: 0 0 4px; font-size: 1.08rem; }
+.spot-panel > p { margin: 0 0 14px; font-size: .95rem; color: var(--ink-2); max-width: 60ch; }
+.spot .spot-cards {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+}
+.spot .spot-card {
+  margin: 0; padding: 10px 14px 8px; border: 2px solid var(--ink); border-radius: 0;
+  background: var(--paper);
+}
+.spot-card-t { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--claret); font-weight: 800; line-height: 1.3; }
+.spot-card-p {
+  margin: 0; font-size: .92rem; color: var(--ink-2); line-height: 26px;
+  background: repeating-linear-gradient(transparent 0 25px, var(--rule) 25px 26px);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+  .spot { --spot-pad: 6px; --spot-gap: 10px; }
+  .spot-sheet { box-shadow: 4px 4px 0 var(--m3); margin-right: 4px; }
+  .spot-sheet-head { padding: 7px 12px; }
+  .spot-sheet-foot { padding: 10px 12px 12px; }
+  .spot-bubble { max-width: 92%; }
+  .spot-note { margin-left: calc(var(--spot-pad) + 2px); }
+  .spot-actions .btn { flex: 1 1 auto; }
+}
+
+/* ---------- Motion: marks stamp onto the paper (off when reduced motion is on) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .spot-item[aria-pressed="true"] .spot-box svg { animation: spot-stamp .32s var(--spring); }
+  .spot-note .spot-tag, .spot-tally-box { animation: spot-stamp .45s var(--spring) both; }
+  .spot-tally-box:nth-child(2) { animation-delay: .08s; }
+  .spot-tally-box:nth-child(3) { animation-delay: .16s; }
+}
+@keyframes spot-stamp {
+  0% { opacity: 0; transform: scale(1.6) rotate(-10deg); }
+  60% { opacity: 1; transform: scale(.94) rotate(2deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media print {
+  .spot-sheet { box-shadow: none; }
+  .spot-actions, .spot-result { display: none; }
+}

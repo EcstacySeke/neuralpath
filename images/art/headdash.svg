@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="art-headdash-title art-headdash-desc" class="headdash-art">
+<title id="art-headdash-title">Badges pinned to a board</title>
+<desc id="art-headdash-desc">Illustration: a cork board on legs with three round badge patches pinned to it, in teal, claret and orange, showing a blueberry, a strawberry and a check mark. Below them, a meter card with a lightning bolt is partly filled with XP. On the floor beside the board lies a rolled certificate tied with a claret bow.</desc>
+<style>
+.headdash-sway{transform-box:view-box;transform-origin:148px 60px;animation:headdash-sway 4s ease-in-out infinite}
+@keyframes headdash-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.headdash-sway{animation:none}}
+</style>
+<circle cx="236" cy="120" r="92" fill="#ffc9bb"/>
+<rect x="14" y="222" width="332" height="18" rx="9" fill="#ffc9bb" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="70" y="180" width="14" height="50" rx="4" fill="#b85c00" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="212" y="180" width="14" height="50" rx="4" fill="#b85c00" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="38" y="26" width="220" height="162" rx="10" fill="#b85c00" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="50" y="38" width="196" height="138" rx="5" fill="#f7e3cf"/>
+<path d="M51.5 47V44.5a5 5 0 0 1 5 -5H244.5V47H59V174.5H51.5Z" fill="#f2a65a"/>
+<rect x="50" y="38" width="196" height="138" rx="5" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="88" cy="84" r="25" fill="#0d7680"/><path d="M65.55 95H110.45A25 25 0 0 1 65.55 95Z" fill="#08535a"/><circle cx="88" cy="84" r="20" fill="none" stroke="#ffe3dc" stroke-width="1.6" stroke-dasharray="3 2.2"/><circle cx="88" cy="84" r="25" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><circle cx="88" cy="86" r="10" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="83" cy="87.54" rx="1.69" ry="3.08" transform="rotate(20 83 87.54)" fill="#d6ecee"/><path d="M88 78.62L88.92 80.92L91.38 81.08L89.46 82.62L90.08 85L88 83.69L85.92 85L86.54 82.62L84.62 81.08L87.08 80.92Z" fill="#1a1817"/>
+<circle cx="88" cy="66" r="5" fill="#e47b9c" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><circle cx="86.4" cy="64.4" r="1.6" fill="#ffffff"/>
+<g class="headdash-sway">
+<circle cx="148" cy="78" r="25" fill="#990f3d"/><path d="M125.55 89H170.45A25 25 0 0 1 125.55 89Z" fill="#6d0b2b"/><circle cx="148" cy="78" r="20" fill="none" stroke="#ffe3dc" stroke-width="1.6" stroke-dasharray="3 2.2"/><circle cx="148" cy="78" r="25" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><path d="M148 68l10 10-10 10-10-10z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="148" cy="60" r="5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><circle cx="146.4" cy="58.4" r="1.6" fill="#ffffff"/>
+</g>
+<circle cx="208" cy="88" r="25" fill="#f2a65a"/><path d="M185.55 99H230.45A25 25 0 0 1 185.55 99Z" fill="#dc8a3c"/><circle cx="208" cy="88" r="20" fill="none" stroke="#ffe3dc" stroke-width="1.6" stroke-dasharray="3 2.2"/><circle cx="208" cy="88" r="25" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><path d="M198 88l7 7 13-14" fill="none" stroke="#1a1817" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 88l7 7 13-14" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="208" cy="70" r="5" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><circle cx="206.4" cy="68.4" r="1.6" fill="#ffffff"/>
+<rect x="70" y="128" width="156" height="34" rx="6" fill="#ffffff" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M92 133L82 147h7l-1.5 9 10.5 -14h-7z" fill="#f2a65a" stroke="#1a1817" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="108" y="138" width="106" height="14" rx="7" fill="#f6d3de"/>
+<rect x="108" y="138" width="70" height="14" rx="7" fill="#0d7680"/>
+<rect x="108" y="138" width="106" height="14" rx="7" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="244" y="196" width="92" height="32" rx="5" fill="#ffffff"/>
+<path d="M246 218H331a3.5 3.5 0 0 0 3.5 -3.5V223a3.5 3.5 0 0 1 -3.5 3.5H246Z" fill="#f7e3cf"/>
+<rect x="244" y="196" width="92" height="32" rx="5" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="244" cy="212" rx="8" ry="16" fill="#f7e3cf" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M244 205a3 7 0 1 1 0 14" fill="none" stroke="#b85c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286 196H296V228H286Z" fill="#990f3d"/>
+<path d="M286 196V228M296 196V228" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 194L278 220l6 -2 2 7 8 -28Z" fill="#990f3d" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M291 194L305 219l-6 -1 -2 7 -9 -28Z" fill="#990f3d" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M291 194C279 178 262 180 265 191C267 199 282 199 291 194Z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M291 194C303 178 320 180 317 191C315 199 300 199 291 194Z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="284.5" y="187.5" width="13" height="13" rx="4" fill="#990f3d" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

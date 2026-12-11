@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" role="img" aria-labelledby="bd-title bd-desc" class="bd-art art-lg">
+<title id="bd-title">Example: unbalanced training data leads to uneven accuracy</title>
+<desc id="bd-desc">Illustrated example, not real data. Training data, shown as 20 dots: 17 dots, or 85 percent, are Group A, and 3 dots, or 15 percent, are Group B. Accuracy when the model is tested: 97 percent for Group A but only 68 percent for Group B. Why? The model saw far fewer examples of Group B. Fix it: collect balanced data, test every group separately, and keep a human in charge of high-stakes decisions.</desc>
+<style>
+.bd-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round}
+.bd-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+.bd-box{fill:var(--claret-t,#f6d3de);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.bd-a,.bd-ba{fill:#b9a7a2}
+.bd-b,.bd-bb{fill:var(--claret,#990f3d)}
+.bd-bdeep{fill:var(--claret-d,#5e0a26)}
+.bd-trk{fill:var(--tint,#fff3ef);stroke:var(--rule-2,#1a18174d);stroke-width:2.5}
+.bd-h,.bd-l,.bd-v,.bd-n,.bd-p{fill:var(--ink,#1a1817);font-style:normal}
+.bd-h{font-size:17px;font-weight:700}
+.bd-l{font-size:16px;font-weight:600;dominant-baseline:central}
+.bd-v{font-size:17px;font-weight:700;dominant-baseline:central;text-anchor:end}
+.bd-n{font-size:14px;font-weight:400;fill:var(--ink-2,#574b47)}
+.bd-p{font-size:16px;font-weight:400}
+.bd-pb{font-weight:700}
+
+.bd-n{text-anchor:end}
+@media (max-width:600px){.bd-h,.bd-v{font-size:26px}.bd-l{font-size:24px}.bd-n{font-size:23px}}
+</style>
+<text class="bd-h" x="2" y="27">Training data</text>
+<circle class="bd-a" cx="13" cy="56" r="11"/>
+<circle class="bd-a" cx="42" cy="56" r="11"/>
+<circle class="bd-a" cx="71" cy="56" r="11"/>
+<circle class="bd-a" cx="100" cy="56" r="11"/>
+<circle class="bd-a" cx="129" cy="56" r="11"/>
+<circle class="bd-a" cx="158" cy="56" r="11"/>
+<circle class="bd-a" cx="187" cy="56" r="11"/>
+<circle class="bd-a" cx="216" cy="56" r="11"/>
+<circle class="bd-a" cx="245" cy="56" r="11"/>
+<circle class="bd-a" cx="274" cy="56" r="11"/>
+<circle class="bd-a" cx="13" cy="86" r="11"/>
+<circle class="bd-a" cx="42" cy="86" r="11"/>
+<circle class="bd-a" cx="71" cy="86" r="11"/>
+<circle class="bd-a" cx="100" cy="86" r="11"/>
+<circle class="bd-a" cx="129" cy="86" r="11"/>
+<circle class="bd-a" cx="158" cy="86" r="11"/>
+<circle class="bd-a" cx="187" cy="86" r="11"/>
+<circle class="bd-b" cx="216" cy="86" r="11"/>
+<circle class="bd-b" cx="245" cy="86" r="11"/>
+<circle class="bd-b" cx="274" cy="86" r="11"/>
+<circle class="bd-a" cx="13" cy="130" r="9"/>
+<text class="bd-l" x="30" y="130">Group A: 85%</text>
+<circle class="bd-b" cx="13" cy="162" r="9"/>
+<text class="bd-l" x="30" y="162">Group B: 15%</text>
+<path class="bd-ln" d="M298 92H322"/>
+<path class="bd-hd" d="M331 92L318 85L322 92L318 99Z"/>
+<text class="bd-h" x="342" y="27">Accuracy when tested</text>
+<text class="bd-l" x="342" y="56">Group A</text>
+<rect class="bd-trk" x="342" y="72" width="232" height="30" rx="15"/>
+<rect class="bd-ba" x="346" y="76" width="217.28" height="18" rx="9"/>
+<text class="bd-v" x="638" y="87">97%</text>
+<text class="bd-l" x="342" y="122">Group B</text>
+<rect class="bd-trk" x="342" y="138" width="232" height="30" rx="15"/>
+<rect class="bd-bdeep" x="346" y="146" width="152.32" height="18" rx="9"/>
+<rect class="bd-bb" x="346" y="142" width="152.32" height="18" rx="9"/>
+<text class="bd-v" x="638" y="153">68%</text>
+<rect class="bd-box" x="2" y="196" width="636" height="106" rx="8"/>
+<text class="bd-p" x="22" y="228"><tspan class="bd-pb">Why?</tspan> The model saw far fewer examples of Group B.<tspan x="22" y="256"><tspan class="bd-pb">Fix it:</tspan> collect balanced data, test every group separately, and keep a human</tspan><tspan x="22" y="278">in charge of high-stakes decisions.</tspan></text>
+<text class="bd-n" x="638" y="330">Illustrated example, not real data</text>
+</svg>

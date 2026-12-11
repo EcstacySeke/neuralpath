@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="rm-title rm-desc" class="rm-art art-lg">
+<title id="rm-title">Regular programming versus machine learning</title>
+<desc id="rm-desc">Two flows compared. Regular program: a person gives the computer rules plus data, and the computer produces answers. Machine learning: you give the computer data plus the right answers, and training produces the rules, called a model.</desc>
+<style>
+.rm-box{fill:var(--teal-t,#d6ecee);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.rm-key{fill:var(--m1,#0d7680);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.rm-deep{fill:var(--teal-d,#08535a)}
+.rm-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+
+.rm-rule{fill:none;stroke:var(--rule-2,#1a18174d);stroke-width:1.5}
+.rm-h,.rm-t,.rm-s,.rm-plus{fill:var(--ink,#1a1817);font-style:normal}
+.rm-h{font-size:17px;font-weight:700}
+.rm-t,.rm-s,.rm-w,.rm-plus{text-anchor:middle;dominant-baseline:central}
+.rm-t{font-size:17px;font-weight:600}
+.rm-tb{font-weight:700}
+.rm-s{font-size:15px;font-weight:400}
+.rm-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
+.rm-plus{font-size:20px;font-weight:700;fill:var(--ink-2,#574b47)}
+@media (max-width:600px){.rm-h,.rm-t{font-size:26px}.rm-s{font-size:25px}.rm-w{font-size:27px}.rm-plus{font-size:26px}}
+</style>
+<text class="rm-h" x="2" y="27">Regular program</text>
+<rect class="rm-box" x="2" y="40" width="168" height="42" rx="8"/>
+<text class="rm-t" x="86" y="61">Rules</text>
+<rect class="rm-box" x="2" y="106" width="168" height="42" rx="8"/>
+<text class="rm-t" x="86" y="127">Data</text>
+<text class="rm-plus" x="86" y="94">+</text>
+<path class="rm-ln" d="M172 61C198 61 198 94 216 94H230M172 127C198 127 198 94 216 94"/>
+<path class="rm-hd" d="M240 94L227 87L231 94L227 101Z"/>
+<rect class="rm-box" x="244" y="68" width="150" height="52" rx="8"/>
+<text class="rm-t" x="319" y="94">Computer</text>
+<path class="rm-ln" d="M398 94H443"/>
+<path class="rm-hd" d="M453 94L440 87L444 94L440 101Z"/>
+<rect class="rm-box" x="456" y="68" width="182" height="52" rx="8"/>
+<text class="rm-t" x="547" y="94">Answers</text>
+<path class="rm-rule" d="M2 172H638"/>
+<text class="rm-h" x="2" y="203">Machine learning</text>
+<rect class="rm-box" x="2" y="216" width="168" height="42" rx="8"/>
+<text class="rm-t" x="86" y="237">Data</text>
+<rect class="rm-box" x="2" y="282" width="168" height="42" rx="8"/>
+<text class="rm-t" x="86" y="303">Answers</text>
+<text class="rm-plus" x="86" y="270">+</text>
+<path class="rm-ln" d="M172 237C198 237 198 270 216 270H230M172 303C198 303 198 270 216 270"/>
+<path class="rm-hd" d="M240 270L227 263L231 270L227 277Z"/>
+<rect class="rm-deep" x="242.75" y="246.75" width="152.5" height="54.5" rx="9.25"/>
+<rect class="rm-key" x="244" y="244" width="150" height="52" rx="8"/>
+<text class="rm-w" x="319" y="270">Training</text>
+<path class="rm-ln" d="M398 270H443"/>
+<path class="rm-hd" d="M453 270L440 263L444 270L440 277Z"/>
+<rect class="rm-box" x="456" y="232" width="182" height="76" rx="8"/>
+<text class="rm-t rm-tb" x="547" y="255">Rules,</text>
+<text class="rm-s" x="547" y="285">called a model</text>
+</svg>

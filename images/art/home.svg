@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="art-home-title art-home-desc" class="home-art">
+<title id="art-home-title">How a model sorts new fruit</title>
+<desc id="art-home-desc">Illustration of a fruit-sorting lab. A hopper drops mixed blueberries and strawberries onto a conveyor belt that runs into a sorting machine. The machine&#8217;s screen shows a small scatter plot split by a curved boundary it learned from labeled examples, with blueberries on one side and strawberries on the other. A new fruit marked with a question mark is about to go in. Using that boundary, the machine sends blueberries down a chute into the left crate and strawberries into the right crate.</desc>
+<style>
+.home-o{stroke:var(--ink,#1a1817);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.home-ink{fill:var(--ink,#1a1817)}
+.home-pap{fill:var(--paper,#fff)}
+.home-tl{fill:#0d7680}
+.home-tl2{fill:#7cc3c8}
+.home-tl3{fill:#d6ecee}
+.home-cl{fill:#990f3d}
+.home-cl2{fill:#e47b9c}
+.home-cl3{fill:#f6d3de}
+.home-or{fill:#b85c00}
+.home-or2{fill:#f2a65a}
+.home-dp{fill:#ffc9bb}
+.home-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.home-seam{fill:none;stroke:#b85c00;stroke-width:3;stroke-linecap:round}
+.home-qm{fill:var(--ink,#1a1817);font-size:28px;font-weight:800;font-style:normal}
+.home-q{animation:home-bob 2.8s ease-in-out infinite}
+@keyframes home-bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+<g id="home-bb"><circle class="home-tl home-o" r="13"/><ellipse class="home-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="home-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g>
+<g id="home-sb"><path class="home-cl home-o" d="M0 -9C5 -15 14 -13 14 -5C14 4 6 12 0 17C-6 12 -14 4 -14 -5C-14 -13 -5 -15 0 -9Z"/><path class="home-tl" d="M-10 -12L-4 -10L0 -16L4 -10L10 -12L6 -6L0 -8L-6 -6Z"/><ellipse class="home-cl3" cx="-6" cy="0" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="5" cy="-1" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="-1" cy="6" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="5" cy="7" rx="1.3" ry="2" transform="rotate(-20 5 7)"/></g>
+<clipPath id="home-scr"><rect x="284" y="120" width="144" height="102" rx="8"/></clipPath>
+</defs>
+<rect class="home-dp home-o" x="18" y="436" width="604" height="20" rx="10"/>
+<path class="home-ln" d="M52 64V432" style="stroke-width:5"/>
+<rect class="home-ink" x="36" y="428" width="32" height="10" rx="3"/>
+<path class="home-ln" d="M52 76H80"/>
+<use href="#home-bb" transform="translate(92 40)"/><use href="#home-sb" transform="translate(124 36) rotate(-10)"/><use href="#home-bb" transform="translate(158 41)"/>
+<rect class="home-or2 home-o" x="60" y="42" width="136" height="16" rx="6"/>
+<path class="home-or2 home-o" d="M68 58H188L142 128H114Z"/>
+<path class="home-or" d="M166 59.5H186L140 126.5H134Z"/>
+<rect class="home-or home-o" x="112" y="128" width="32" height="18" rx="4"/>
+<use href="#home-bb" transform="translate(128 188)"/>
+<rect class="home-tl2 home-o" x="262" y="320" width="20" height="118" rx="4"/>
+<rect class="home-tl2 home-o" x="398" y="320" width="20" height="118" rx="4"/>
+<path class="home-tl2 home-o" d="M242 290V314L198 340V316Z"/>
+<path class="home-cl2 home-o" d="M438 290V314L482 340V316Z"/>
+<use href="#home-bb" transform="translate(118 304)"/><use href="#home-bb" transform="translate(104 326)"/><use href="#home-bb" transform="translate(132 324)"/><use href="#home-bb" transform="translate(160 327)"/><use href="#home-bb" transform="translate(90 345)"/><use href="#home-bb" transform="translate(118 346)"/><use href="#home-bb" transform="translate(146 345)"/><use href="#home-bb" transform="translate(174 347)"/>
+<rect class="home-or2 home-o" x="64" y="352" width="164" height="86" rx="6"/>
+<path class="home-or" d="M66 354H82V436H66ZM210 354H226V436H210Z"/>
+<path class="home-seam" d="M84 381H208M84 409H208"/>
+<rect class="home-o" fill="none" x="64" y="352" width="164" height="86" rx="6"/>
+<use href="#home-sb" transform="translate(562 300) rotate(-8)"/><use href="#home-sb" transform="translate(520 322) rotate(6)"/><use href="#home-sb" transform="translate(548 320)"/><use href="#home-sb" transform="translate(576 322) rotate(-6)"/><use href="#home-sb" transform="translate(506 342) rotate(-5)"/><use href="#home-sb" transform="translate(534 342) rotate(4)"/><use href="#home-sb" transform="translate(562 344)"/><use href="#home-sb" transform="translate(590 342) rotate(-6)"/>
+<rect class="home-or2 home-o" x="452" y="352" width="164" height="86" rx="6"/>
+<path class="home-or" d="M454 354H470V436H454ZM598 354H614V436H598Z"/>
+<path class="home-seam" d="M472 381H596M472 409H596"/>
+<rect class="home-o" fill="none" x="452" y="352" width="164" height="86" rx="6"/>
+<rect class="home-pap" x="240" y="100" width="200" height="236" rx="10"/>
+<path class="home-tl2" d="M416 101.5H430A8.5 8.5 0 0 1 438.5 110V326A8.5 8.5 0 0 1 430 334.5H416Z"/>
+<rect class="home-o" fill="none" x="240" y="100" width="200" height="236" rx="10"/>
+<rect class="home-tl2 home-o" x="400" y="66" width="30" height="24" rx="5"/>
+<rect class="home-tl home-o" x="228" y="84" width="224" height="26" rx="8"/>
+<g clip-path="url(#home-scr)">
+<rect class="home-tl3" x="284" y="120" width="144" height="102"/>
+<path class="home-cl3" d="M350 120C350 170 380 196 428 200V120Z"/>
+<circle class="home-tl" cx="300" cy="206" r="5"/><circle class="home-tl" cx="318" cy="182" r="5"/><circle class="home-tl" cx="330" cy="208" r="5"/><circle class="home-tl" cx="304" cy="150" r="5"/><circle class="home-tl" cx="372" cy="210" r="5"/>
+<path class="home-cl" d="M378 132l6 6-6 6-6-6zM406 144l6 6-6 6-6-6zM388 160l6 6-6 6-6-6zM414 172l6 6-6 6-6-6z"/>
+<path class="home-ln" d="M350 120C350 170 380 196 428 200" style="stroke-width:2.5"/>
+<circle cx="346" cy="196" r="5" fill="none" stroke="#1a1817" stroke-width="2.5"/>
+</g>
+<rect class="home-o" fill="none" x="284" y="120" width="144" height="102" rx="8"/>
+<circle class="home-tl" cx="372" cy="252" r="6"/><circle class="home-cl" cx="392" cy="252" r="6"/>
+<rect class="home-tl3 home-o" x="298" y="284" width="104" height="34" rx="6"/>
+<rect class="home-ink" x="334" y="297" width="32" height="8" rx="4"/>
+<rect class="home-ink" x="232" y="234" width="48" height="42" rx="6"/>
+<rect class="home-ink" x="28" y="254" width="218" height="14" rx="7"/>
+<path class="home-pap" d="M38 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="home-tl2" d="M240 238h7v18h-7zM252 238h7v18h-7zM264 238h7v18h-7z"/>
+<use href="#home-sb" transform="translate(86 237)"/>
+<use href="#home-bb" transform="translate(150 241)"/>
+<g class="home-q">
+<circle class="home-pap home-o" cx="212" cy="235" r="19"/>
+<text class="home-qm" x="212" y="245" text-anchor="middle">?</text>
+</g>
+</svg>

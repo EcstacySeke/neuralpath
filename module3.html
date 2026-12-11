@@ -7,7 +7,7 @@
   <meta name="description" content="Module 3: AI bias, hallucinations and fact-checking, citing AI honestly, privacy, and deepfakes. Practice making responsible choices.">
   <!--HEAD:start-->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#312e81">
+  <meta name="theme-color" content="#ffe3dc">
   <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/module3.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuralPath">
@@ -18,27 +18,32 @@
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <!--HEAD:end-->
+  <link rel="stylesheet" href="css/spot.css">
 </head>
 <body data-module="m3">
   <!--HEADER:start-->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34">NeuralPath</a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html">1. AI Fundamentals</a></li>
-          <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
-          <li><a href="module3.html" aria-current="page">3. Ethical AI Use</a></li>
+          <li><a href="module1.html">AI Fundamentals</a></li>
+          <li><a href="module2.html">Tools &amp; Techniques</a></li>
+          <li><a href="module3.html" aria-current="page">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">About &amp; sources</a></li>
         </ul>
       </nav>
+      <div class="header-tools">
+        <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
     </div>
   </header>
   <!--HEADER:end-->
@@ -48,25 +53,70 @@
       <div class="wrap module-hero-inner">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Module 3</nav>
-          <p class="eyebrow">Module 3 of 3 &middot; About 20 minutes</p>
           <h1>Ethical AI Use</h1>
-          <p>Spot bias, catch made-up answers, cite AI honestly, and protect yourself and others. Earn XP for every step, then pass the quiz to unlock the <strong>Ethics Guardian</strong> badge.</p>
+          <p class="dek">Spot bias, catch made-up answers, cite AI honestly, and protect yourself and others.</p>
+          <p class="module-meta">Module 3 of 3, about 20 minutes. Pass the quiz to earn the Ethics Guardian badge.</p>
           <div class="hero-progress">
-            <div class="progress on-dark thin" role="progressbar" aria-label="Module 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m3"><span data-module-bar="m3"></span></div>
+            <div class="progress" role="progressbar" aria-label="Module 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m3"><span data-module-bar="m3"></span></div>
             <span data-module-status="m3">Not started</span>
           </div>
         </div>
-        <img class="module-art" src="images/module3.svg" alt="" width="170" height="170">
+        <figure class="module-art">
+          <!--ART:m3:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="art-m3-title art-m3-desc" class="m3-art">
+<title id="art-m3-title">Fair, fact-checked and honest</title>
+<desc id="art-m3-desc">Illustration of ethical AI use. In the center, a balance scale holds a blueberry and a strawberry perfectly level, which stands for fairness. On the right, a large magnifying glass leans on a document full of check marks, which stands for fact-checking. On the left, a small tag that reads cited stands for honesty about where words and ideas come from.</desc>
+<style>
+.m3-t{font-size:24px;font-weight:700;fill:#1a1817}
+</style>
+<path d="M147.78 358A162 162 0 1 1 296.22 358Z" fill="#e47b9c"/>
+<rect x="18" y="362" width="524" height="30" rx="6" fill="#e47b9c" stroke="#1a1817" stroke-width="3"/>
+<rect x="8" y="350" width="544" height="16" rx="6" fill="#f6d3de" stroke="#1a1817" stroke-width="3"/>
+<path d="M186 330H258L276 358H168Z" fill="#ffffff"/>
+<path d="M236 330H258L276 358H244Z" fill="#f6d3de"/>
+<path d="M186 330H258L276 358H168Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="214" y="108" width="16" height="222" fill="#ffffff" stroke="#1a1817" stroke-width="3"/>
+<rect x="223" y="110" width="5.5" height="218" fill="#f6d3de"/>
+<rect x="198" y="318" width="48" height="12" rx="3" fill="#ffffff" stroke="#1a1817" stroke-width="3"/>
+<path d="M102 110L50.0 236M102 110L154.0 236" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round"/><circle cx="102" cy="212" r="29" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M105.53 188.3L106.86 194.29L112.89 195.41L107.6 198.52L108.4 204.6L103.81 200.54L98.28 203.18L100.72 197.55L96.5 193.11L102.6 193.69Z" fill="#1a1817"/><ellipse cx="87.5" cy="210.55" rx="3.77" ry="7.54" transform="rotate(20 87.5 210.55)" fill="#d6ecee"/><path d="M46.0 236H158.0A56.0 28 0 0 1 46.0 236Z" fill="#d6ecee"/><path d="M58.0 242Q68.0 256 86.0 260" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M46.0 236H158.0A56.0 28 0 0 1 46.0 236Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><circle cx="102" cy="108" r="5" fill="#ffffff" stroke="#1a1817" stroke-width="2.5"/>
+<path d="M342 110L290.0 236M342 110L394.0 236" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(342 208) rotate(0)"><path d="M0 -19.32C8.28 -26.68 28.52 -23 28.52 -5.52C28.52 11.04 11.04 25.76 0 34.04C-11.04 25.76 -28.52 11.04 -28.52 -5.52C-28.52 -23 -8.28 -26.68 0 -19.32Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-12.88" cy="-5.52" rx="1.56" ry="2.58" transform="rotate(-20 -12.88 -5.52)" fill="#ffe3dc"/><ellipse cx="7.36" cy="-9.2" rx="1.56" ry="2.58" transform="rotate(15 7.36 -9.2)" fill="#ffe3dc"/><ellipse cx="-3.68" cy="7.36" rx="1.56" ry="2.58" transform="rotate(-5 -3.68 7.36)" fill="#ffe3dc"/><ellipse cx="13.8" cy="6.44" rx="1.56" ry="2.58" transform="rotate(25 13.8 6.44)" fill="#ffe3dc"/><ellipse cx="-14.72" cy="11.04" rx="1.56" ry="2.58" transform="rotate(-30 -14.72 11.04)" fill="#ffe3dc"/><path d="M0 -19.32L-17.48 -22.08L-8.28 -26.68L-11.96 -35.88L-0.92 -28.52L7.36 -36.8L7.36 -27.6L18.4 -24.84Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -29.44L1.84 -38.64" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g><path d="M286.0 236H398.0A56.0 28 0 0 1 286.0 236Z" fill="#d6ecee"/><path d="M298.0 242Q308.0 256 326.0 260" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M286.0 236H398.0A56.0 28 0 0 1 286.0 236Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><circle cx="342" cy="108" r="5" fill="#ffffff" stroke="#1a1817" stroke-width="2.5"/>
+<rect x="88" y="94" width="268" height="13" rx="6.5" fill="#ffffff" stroke="#1a1817" stroke-width="3"/>
+<circle cx="222" cy="100" r="13" fill="#f2a65a" stroke="#1a1817" stroke-width="3"/>
+<path d="M222 87L222 70" stroke="#1a1817" stroke-width="3" stroke-linecap="round"/>
+<circle cx="222" cy="66" r="6" fill="#f2a65a" stroke="#1a1817" stroke-width="3"/>
+<circle cx="222" cy="100" r="3.5" fill="#1a1817"/>
+<path d="M430 196H506L530 220V358H424V202A6 6 0 0 1 430 196Z" fill="#ffffff" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M506 196V220H530Z" fill="#f6d3de" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M440 220H482" stroke="#1a1817" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 254l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 254H514" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 282l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 282H500" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 310l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 310H514" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 338l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 338H500" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(460 284) rotate(140.63)"><rect x="38" y="-9" width="22" height="18" rx="3" fill="#f7e3cf" stroke="#1a1817" stroke-width="3"/><rect x="58" y="-11" width="46.895986045035514" height="22" rx="11" fill="#0d7680" stroke="#1a1817" stroke-width="3"/></g>
+<circle cx="460" cy="284" r="40" fill="#d6ecee"/>
+<path d="M444 286l10 10l20 -22" fill="none" stroke="#0d7680" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M436 272A28 28 0 0 1 452 258" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="460" cy="284" r="40" fill="none" stroke="#f2a65a" stroke-width="9"/>
+<circle cx="460" cy="284" r="45" fill="none" stroke="#1a1817" stroke-width="3"/>
+<circle cx="460" cy="284" r="35" fill="none" stroke="#1a1817" stroke-width="3"/>
+<path d="M48 316H136a6 6 0 0 1 6 6V352a6 6 0 0 1 -6 6H48L30 339Z" fill="#ffe3dc" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="46" cy="339" r="4.5" fill="#e47b9c" stroke="#1a1817" stroke-width="2.5"/>
+<text class="m3-t" x="97" y="347" text-anchor="middle">cited</text>
+</svg><!--ART:m3:end-->
+        </figure>
       </div>
     </section>
 
     <div class="wrap module-layout">
-      <aside class="steps card" aria-label="Module steps">
+      <aside class="steps" aria-label="Module steps">
         <p class="steps-title">Your steps</p>
         <ol>
           <li data-step="m3-l1"><a href="#m3-l1"><span class="dot"></span>Bias and fairness</a></li>
-          <li data-step="m3-l2"><a href="#m3-l2"><span class="dot"></span>Hallucinations</a></li>
-          <li data-step="m3-l3"><a href="#m3-l3"><span class="dot"></span>Honesty, privacy, deepfakes</a></li>
+          <li data-step="m3-l2"><a href="#m3-l2"><span class="dot"></span>Hallucinations and fact-checking</a></li>
+          <li data-step="m3-l3"><a href="#m3-l3"><span class="dot"></span>Honesty, privacy and deepfakes</a></li>
           <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: What would you do?</a></li>
           <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
         </ol>
@@ -74,59 +124,321 @@
       </aside>
 
       <div class="module-content">
-        <article class="card lesson" id="m3-l1">
-          <p class="lesson-num">Lesson 1</p>
-          <h2>Bias and Fairness</h2>
-          <p>AI learns from data made by people, so it can pick up people's unfairness, or simply miss whole groups of people. When an AI system works better for some groups than others, or treats people unfairly, that is called <strong>bias</strong>.</p>
-          <figure class="diagram">
-            <img src="images/bias-data.svg" width="680" height="270" alt="Illustrated example: training data that is 85 percent Group A and 15 percent Group B produces a model that is 97 percent accurate for Group A but only 68 percent accurate for Group B, because it saw far fewer examples of Group B.">
-            <figcaption>An illustrated example (not real data) of how unbalanced training data leads to uneven accuracy.</figcaption>
+        <article class="lesson" id="m3-l1">
+          <header class="lesson-head">
+            <p class="lesson-kicker">Lesson 1 of 3, about 4 minutes</p>
+            <h2>Bias and fairness</h2>
+            <p class="dek">AI learns from data made by people, so it can repeat human unfairness or miss whole groups of people.</p>
+            <div class="goals"><h3>By the end you can</h3><ul>
+              <li>Explain what bias means in AI.</li>
+              <li>Use the Gender Shades study to show how unbalanced data leads to uneven results.</li>
+              <li>List four ways to reduce bias.</li>
+            </ul></div>
+          </header>
+
+          <h3>What bias means in AI</h3>
+          <p>AI learns from data made by people, so it can pick up people’s unfairness, or simply miss whole groups of people. When an AI system works better for some groups than others, or treats people unfairly, that is called <strong>bias</strong>.<sup class="cite"><a href="#m3-ref-1" id="m3-cite-1a">1</a></sup></p>
+          <figure class="fig">
+            <!--ART:biasdata:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" role="img" aria-labelledby="bd-title bd-desc" class="bd-art art-lg">
+<title id="bd-title">Example: unbalanced training data leads to uneven accuracy</title>
+<desc id="bd-desc">Illustrated example, not real data. Training data, shown as 20 dots: 17 dots, or 85 percent, are Group A, and 3 dots, or 15 percent, are Group B. Accuracy when the model is tested: 97 percent for Group A but only 68 percent for Group B. Why? The model saw far fewer examples of Group B. Fix it: collect balanced data, test every group separately, and keep a human in charge of high-stakes decisions.</desc>
+<style>
+.bd-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round}
+.bd-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+.bd-box{fill:var(--claret-t,#f6d3de);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.bd-a,.bd-ba{fill:#b9a7a2}
+.bd-b,.bd-bb{fill:var(--claret,#990f3d)}
+.bd-bdeep{fill:var(--claret-d,#5e0a26)}
+.bd-trk{fill:var(--tint,#fff3ef);stroke:var(--rule-2,#1a18174d);stroke-width:2.5}
+.bd-h,.bd-l,.bd-v,.bd-n,.bd-p{fill:var(--ink,#1a1817);font-style:normal}
+.bd-h{font-size:17px;font-weight:700}
+.bd-l{font-size:16px;font-weight:600;dominant-baseline:central}
+.bd-v{font-size:17px;font-weight:700;dominant-baseline:central;text-anchor:end}
+.bd-n{font-size:14px;font-weight:400;fill:var(--ink-2,#574b47)}
+.bd-p{font-size:16px;font-weight:400}
+.bd-pb{font-weight:700}
+
+.bd-n{text-anchor:end}
+@media (max-width:600px){.bd-h,.bd-v{font-size:26px}.bd-l{font-size:24px}.bd-n{font-size:23px}}
+</style>
+<text class="bd-h" x="2" y="27">Training data</text>
+<circle class="bd-a" cx="13" cy="56" r="11"/>
+<circle class="bd-a" cx="42" cy="56" r="11"/>
+<circle class="bd-a" cx="71" cy="56" r="11"/>
+<circle class="bd-a" cx="100" cy="56" r="11"/>
+<circle class="bd-a" cx="129" cy="56" r="11"/>
+<circle class="bd-a" cx="158" cy="56" r="11"/>
+<circle class="bd-a" cx="187" cy="56" r="11"/>
+<circle class="bd-a" cx="216" cy="56" r="11"/>
+<circle class="bd-a" cx="245" cy="56" r="11"/>
+<circle class="bd-a" cx="274" cy="56" r="11"/>
+<circle class="bd-a" cx="13" cy="86" r="11"/>
+<circle class="bd-a" cx="42" cy="86" r="11"/>
+<circle class="bd-a" cx="71" cy="86" r="11"/>
+<circle class="bd-a" cx="100" cy="86" r="11"/>
+<circle class="bd-a" cx="129" cy="86" r="11"/>
+<circle class="bd-a" cx="158" cy="86" r="11"/>
+<circle class="bd-a" cx="187" cy="86" r="11"/>
+<circle class="bd-b" cx="216" cy="86" r="11"/>
+<circle class="bd-b" cx="245" cy="86" r="11"/>
+<circle class="bd-b" cx="274" cy="86" r="11"/>
+<circle class="bd-a" cx="13" cy="130" r="9"/>
+<text class="bd-l" x="30" y="130">Group A: 85%</text>
+<circle class="bd-b" cx="13" cy="162" r="9"/>
+<text class="bd-l" x="30" y="162">Group B: 15%</text>
+<path class="bd-ln" d="M298 92H322"/>
+<path class="bd-hd" d="M331 92L318 85L322 92L318 99Z"/>
+<text class="bd-h" x="342" y="27">Accuracy when tested</text>
+<text class="bd-l" x="342" y="56">Group A</text>
+<rect class="bd-trk" x="342" y="72" width="232" height="30" rx="15"/>
+<rect class="bd-ba" x="346" y="76" width="217.28" height="18" rx="9"/>
+<text class="bd-v" x="638" y="87">97%</text>
+<text class="bd-l" x="342" y="122">Group B</text>
+<rect class="bd-trk" x="342" y="138" width="232" height="30" rx="15"/>
+<rect class="bd-bdeep" x="346" y="146" width="152.32" height="18" rx="9"/>
+<rect class="bd-bb" x="346" y="142" width="152.32" height="18" rx="9"/>
+<text class="bd-v" x="638" y="153">68%</text>
+<rect class="bd-box" x="2" y="196" width="636" height="106" rx="8"/>
+<text class="bd-p" x="22" y="228"><tspan class="bd-pb">Why?</tspan> The model saw far fewer examples of Group B.<tspan x="22" y="256"><tspan class="bd-pb">Fix it:</tspan> collect balanced data, test every group separately, and keep a human</tspan><tspan x="22" y="278">in charge of high-stakes decisions.</tspan></text>
+<text class="bd-n" x="638" y="330">Illustrated example, not real data</text>
+</svg><!--ART:biasdata:end-->
+            <!--ART:biasdatasm:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 538" role="img" aria-labelledby="bds-title bds-desc" class="bds-art art-sm">
+<title id="bds-title">Example: unbalanced training data leads to uneven accuracy</title>
+<desc id="bds-desc">Illustrated example, not real data. Training data, shown as 20 dots: 17 dots, or 85 percent, are Group A, and 3 dots, or 15 percent, are Group B. Accuracy when the model is tested: 97 percent for Group A but only 68 percent for Group B. Why? The model saw far fewer examples of Group B. Fix it: collect balanced data, test every group separately, and keep a human in charge of high-stakes decisions.</desc>
+<style>
+.bds-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round}
+.bds-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+.bds-box{fill:var(--claret-t,#f6d3de);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.bds-a,.bds-ba{fill:#b9a7a2}
+.bds-b,.bds-bb{fill:var(--claret,#990f3d)}
+.bds-bdeep{fill:var(--claret-d,#5e0a26)}
+.bds-trk{fill:var(--tint,#fff3ef);stroke:var(--rule-2,#1a18174d);stroke-width:2.5}
+.bds-h,.bds-l,.bds-v,.bds-n,.bds-p{fill:var(--ink,#1a1817);font-style:normal}
+.bds-h{font-size:18px;font-weight:700}
+.bds-l{font-size:17px;font-weight:600;dominant-baseline:central}
+.bds-v{font-size:18px;font-weight:700;dominant-baseline:central;text-anchor:end}
+.bds-n{font-size:15px;font-weight:400;fill:var(--ink-2,#574b47)}
+.bds-p{font-size:16px;font-weight:400}
+.bds-pb{font-weight:700}
+</style>
+<text class="bds-h" x="2" y="22">Training data</text>
+<circle class="bds-a" cx="14" cy="50" r="12"/>
+<circle class="bds-a" cx="48" cy="50" r="12"/>
+<circle class="bds-a" cx="82" cy="50" r="12"/>
+<circle class="bds-a" cx="116" cy="50" r="12"/>
+<circle class="bds-a" cx="150" cy="50" r="12"/>
+<circle class="bds-a" cx="184" cy="50" r="12"/>
+<circle class="bds-a" cx="218" cy="50" r="12"/>
+<circle class="bds-a" cx="252" cy="50" r="12"/>
+<circle class="bds-a" cx="286" cy="50" r="12"/>
+<circle class="bds-a" cx="320" cy="50" r="12"/>
+<circle class="bds-a" cx="14" cy="82" r="12"/>
+<circle class="bds-a" cx="48" cy="82" r="12"/>
+<circle class="bds-a" cx="82" cy="82" r="12"/>
+<circle class="bds-a" cx="116" cy="82" r="12"/>
+<circle class="bds-a" cx="150" cy="82" r="12"/>
+<circle class="bds-a" cx="184" cy="82" r="12"/>
+<circle class="bds-a" cx="218" cy="82" r="12"/>
+<circle class="bds-b" cx="252" cy="82" r="12"/>
+<circle class="bds-b" cx="286" cy="82" r="12"/>
+<circle class="bds-b" cx="320" cy="82" r="12"/>
+<circle class="bds-a" cx="12" cy="124" r="9"/>
+<text class="bds-l" x="28" y="124">Group A: 85%</text>
+<circle class="bds-b" cx="192" cy="124" r="9"/>
+<text class="bds-l" x="208" y="124">Group B: 15%</text>
+<path class="bds-ln" d="M180 146V158"/>
+<path class="bds-hd" d="M180 167L187 154L180 158L173 154Z"/>
+<text class="bds-h" x="2" y="200">Accuracy when tested</text>
+<text class="bds-l" x="2" y="226">Group A</text>
+<rect class="bds-trk" x="2" y="241" width="296" height="30" rx="15"/>
+<rect class="bds-ba" x="6" y="245" width="279.36" height="18" rx="9"/>
+<text class="bds-v" x="358" y="256">97%</text>
+<text class="bds-l" x="2" y="290">Group B</text>
+<rect class="bds-trk" x="2" y="305" width="296" height="30" rx="15"/>
+<rect class="bds-bdeep" x="6" y="313" width="195.84" height="18" rx="9"/>
+<rect class="bds-bb" x="6" y="309" width="195.84" height="18" rx="9"/>
+<text class="bds-v" x="358" y="320">68%</text>
+<rect class="bds-box" x="2" y="354" width="356" height="148" rx="8"/>
+<text class="bds-p" x="18" y="386"><tspan class="bds-pb">Why?</tspan> The model saw far fewer examples<tspan x="18" y="408">of Group B.</tspan><tspan x="18" y="438"><tspan class="bds-pb">Fix it:</tspan> collect balanced data, test every</tspan><tspan x="18" y="460">group separately, and keep a human in</tspan><tspan x="18" y="482">charge of high-stakes decisions.</tspan></text>
+<text class="bds-n" x="2" y="530">Illustrated example, not real data</text>
+</svg><!--ART:biasdatasm:end-->
+            <figcaption><b>Figure 1.</b> An illustrated example (not real data) of how unbalanced training data leads to uneven accuracy. Source: NeuralPath.</figcaption>
           </figure>
+          <p>Remember the rule from Module 1: garbage in, garbage out. If the training data is missing examples, the AI will be weaker on exactly those cases.</p>
+
           <h3>A real case: the Gender Shades study</h3>
-          <p>In 2018, researchers Joy Buolamwini and Timnit Gebru tested commercial face-analysis systems from major tech companies. For lighter-skinned men, the systems were wrong no more than 0.8% of the time. For darker-skinned women, error rates reached as high as 34.7%. One big reason: the photos used to build and test such systems included far fewer darker-skinned faces. After the study was published, several companies updated their systems.</p>
+          <p>In 2018, researchers Joy Buolamwini and Timnit Gebru tested commercial face-analysis systems from major tech companies. For lighter-skinned men, the systems were wrong no more than 0.8% of the time. For darker-skinned women, error rates reached as high as 34.7%.<sup class="cite"><a href="#m3-ref-2" id="m3-cite-2a">2</a></sup> One big reason: the photos used to build and test such systems included far fewer darker-skinned faces.<sup class="cite"><a href="#m3-ref-2" id="m3-cite-2b">2</a></sup></p>
+          <p>After the study was published, several companies updated their systems. A follow-up study found that the companies it named released new versions within seven months, and all of them had smaller gaps between groups.<sup class="cite"><a href="#m3-ref-3" id="m3-cite-3a">3</a></sup></p>
+          <aside class="note"><b>Error rate:</b> the percent of cases an AI gets wrong. An error rate of 34.7% means the system was wrong about 1 in 3 times.</aside>
+
           <h3>Ways to reduce bias</h3>
+          <p>These steps match advice from the U.S. National Institute of Standards and Technology (NIST):<sup class="cite"><a href="#m3-ref-1" id="m3-cite-1b">1</a></sup></p>
           <ul>
             <li>Train on data that includes many different kinds of people and situations.</li>
             <li>Test how well the AI works for <em>each</em> group, not just on average.</li>
             <li>Keep humans in charge of important decisions like hiring, loans, grades, and medical care.</li>
             <li>Let people know when AI is used, and give them a way to question its decisions.</li>
           </ul>
-          <div class="callout"><strong>Remember Module 1:</strong> garbage in, garbage out. If the training data is missing examples, the AI will be weaker on exactly those cases.</div>
-          <button class="btn mark-done" data-mark="m3-l1">Mark section complete</button>
+
+          <div class="takeaways"><h3>Key takeaways</h3><ul>
+            <li>Bias is when an AI system works better for some groups than others, or treats people unfairly.</li>
+            <li>In the Gender Shades study, error rates ranged from 0.8% for lighter-skinned men to as high as 34.7% for darker-skinned women.</li>
+            <li>Diverse data, testing for each group, and human oversight all help reduce bias.</li>
+          </ul></div>
+          <div class="check" data-check="m3-l1"></div>
+          <button class="btn mark-done" data-mark="m3-l1">Mark lesson complete</button>
         </article>
 
-        <article class="card lesson" id="m3-l2">
-          <p class="lesson-num">Lesson 2</p>
-          <h2>Hallucinations and Fact-Checking</h2>
-          <p>Chatbots predict which words are likely to come next. Usually that produces helpful answers, but sometimes they write things that sound confident and are completely wrong, like fake facts, quotes, statistics, or sources. This is called a <strong>hallucination</strong>.</p>
+        <article class="lesson" id="m3-l2">
+          <header class="lesson-head">
+            <p class="lesson-kicker">Lesson 2 of 3, about 4 minutes</p>
+            <h2>Hallucinations and fact-checking</h2>
+            <p class="dek">Chatbots sometimes state false things with total confidence, so you need a quick, reliable way to check them.</p>
+            <div class="goals"><h3>By the end you can</h3><ul>
+              <li>Explain what an AI hallucination is.</li>
+              <li>Describe a real case where trusting a hallucination caused harm.</li>
+              <li>Fact-check an AI answer in four steps.</li>
+            </ul></div>
+          </header>
+
+          <h3>What a hallucination is</h3>
+          <p>Chatbots predict which words are likely to come next. Usually that produces helpful answers, but sometimes they write things that sound confident and are completely wrong, like fake facts, quotes, statistics, or sources. This is called a <strong>hallucination</strong>.<sup class="cite"><a href="#m3-ref-4" id="m3-cite-4a">4</a></sup></p>
+
           <h3>A real case: the made-up court cases</h3>
-          <p>In 2023, lawyers in a New York federal case submitted a legal brief that cited several court decisions a chatbot had suggested. The cases did not exist. The judge fined the lawyers $5,000 and the story made national news. Checking each case in a legal database would have caught the problem in minutes.</p>
+          <p>In 2023, lawyers in a New York federal case submitted a legal brief that cited several court decisions a chatbot had suggested. The cases did not exist. The judge fined the lawyers $5,000, and the story made national news.<sup class="cite"><a href="#m3-ref-5" id="m3-cite-5a">5</a></sup> Checking each case in a legal database would have caught the problem in minutes.</p>
+
           <h3>How to fact-check an AI answer</h3>
-          <figure class="diagram">
-            <img src="images/fact-check.svg" width="680" height="150" alt="Four steps to fact-check an AI answer: 1. Spot the claims. 2. Find a trusted source. 3. Compare the details. 4. Keep, fix, or drop it.">
+          <figure class="fig">
+            <!--ART:factcheck:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 216" role="img" aria-labelledby="fc-title fc-desc" class="fc-art art-lg">
+<title id="fc-title">Four steps to fact-check an AI answer</title>
+<desc id="fc-desc">Four steps to fact-check an AI answer: 1. Spot the claims. 2. Find a trusted source. 3. Compare the details. 4. Keep, fix, or drop it.</desc>
+<style>
+.fc-box{fill:var(--claret-t,#f6d3de);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fc-key{fill:var(--claret,#990f3d);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fc-deep{fill:var(--claret-d,#5e0a26)}
+.fc-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fc-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+
+.fc-badge{fill:var(--paper,#fff);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fc-num,.fc-t{fill:var(--ink,#1a1817);font-style:normal;font-weight:700;dominant-baseline:central}
+.fc-num{font-size:17px;text-anchor:middle}
+.fc-t{font-size:17px}
+.fc-w{fill:var(--paper,#fff)}
+.fc-narrow{display:none}
+@media (max-width:600px){.fc-num{font-size:24px}.fc-t{font-size:26px}.fc-wide{display:none}.fc-narrow{display:inline}}
+</style>
+<rect class="fc-box" x="2" y="2" width="294" height="80" rx="8"/>
+<circle class="fc-badge" cx="36" cy="42" r="18"/>
+<text class="fc-num" x="36" y="42">1</text>
+<text class="fc-t fc-wide" x="68" y="42">Spot the claims</text>
+<text class="fc-t fc-narrow" x="68" y="42">Spot the claims</text>
+<rect class="fc-box" x="344" y="2" width="294" height="80" rx="8"/>
+<circle class="fc-badge" cx="378" cy="42" r="18"/>
+<text class="fc-num" x="378" y="42">2</text>
+<text class="fc-t fc-wide" x="410" y="42">Find a trusted source</text>
+<text class="fc-t fc-narrow" x="410" y="26">Find a trusted<tspan x="410" y="58">source</tspan></text>
+<rect class="fc-box" x="2" y="128" width="294" height="80" rx="8"/>
+<circle class="fc-badge" cx="36" cy="168" r="18"/>
+<text class="fc-num" x="36" y="168">3</text>
+<text class="fc-t fc-wide" x="68" y="168">Compare the details</text>
+<text class="fc-t fc-narrow" x="68" y="152">Compare<tspan x="68" y="184">the details</tspan></text>
+<rect class="fc-deep" x="342.75" y="130.75" width="296.5" height="82.5" rx="9.25"/>
+<rect class="fc-key" x="344" y="128" width="294" height="80" rx="8"/>
+<circle class="fc-badge" cx="378" cy="168" r="18"/>
+<text class="fc-num" x="378" y="168">4</text>
+<text class="fc-t fc-w fc-wide" x="410" y="168">Keep, fix, or drop it</text>
+<text class="fc-t fc-w fc-narrow" x="410" y="152">Keep, fix,<tspan x="410" y="184">or drop it</tspan></text>
+<path class="fc-ln" d="M301 42H332M491 87V107H150V115"/>
+<path class="fc-hd" d="M341 42L328 35L332 42L328 49Z"/>
+<path class="fc-hd" d="M150 124L157 111L150 115L143 111Z"/>
+<path class="fc-ln" d="M301 168H332"/>
+<path class="fc-hd" d="M341 168L328 161L332 168L328 175Z"/>
+</svg><!--ART:factcheck:end-->
+            <!--ART:factchecksm:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 332" role="img" aria-labelledby="fcs-title fcs-desc" class="fcs-art art-sm">
+<title id="fcs-title">Four steps to fact-check an AI answer</title>
+<desc id="fcs-desc">Four steps to fact-check an AI answer: 1. Spot the claims. 2. Find a trusted source. 3. Compare the details. 4. Keep, fix, or drop it.</desc>
+<style>
+.fcs-box{fill:var(--claret-t,#f6d3de);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fcs-key{fill:var(--claret,#990f3d);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fcs-deep{fill:var(--claret-d,#5e0a26)}
+.fcs-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fcs-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+
+.fcs-badge{fill:var(--paper,#fff);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.fcs-num,.fcs-t{fill:var(--ink,#1a1817);font-style:normal;font-weight:700;dominant-baseline:central}
+.fcs-num{font-size:18px;text-anchor:middle}
+.fcs-t{font-size:18px}
+.fcs-w{fill:var(--paper,#fff)}
+</style>
+<rect class="fcs-box" x="2" y="2" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="31" r="18"/>
+<text class="fcs-num" x="34" y="31">1</text>
+<text class="fcs-t" x="66" y="31">Spot the claims</text>
+<path class="fcs-ln" d="M179 64V78"/>
+<path class="fcs-hd" d="M179 86.5L186 73.5L179 77.5L172 73.5Z"/>
+<rect class="fcs-box" x="2" y="90" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="119" r="18"/>
+<text class="fcs-num" x="34" y="119">2</text>
+<text class="fcs-t" x="66" y="119">Find a trusted source</text>
+<path class="fcs-ln" d="M179 152V166"/>
+<path class="fcs-hd" d="M179 174.5L186 161.5L179 165.5L172 161.5Z"/>
+<rect class="fcs-box" x="2" y="178" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="207" r="18"/>
+<text class="fcs-num" x="34" y="207">3</text>
+<text class="fcs-t" x="66" y="207">Compare the details</text>
+<path class="fcs-ln" d="M179 240V254"/>
+<path class="fcs-hd" d="M179 262.5L186 249.5L179 253.5L172 249.5Z"/>
+<rect class="fcs-deep" x="0.75" y="268.75" width="356.5" height="60.5" rx="9.25"/>
+<rect class="fcs-key" x="2" y="266" width="354" height="58" rx="8"/>
+<circle class="fcs-badge" cx="34" cy="295" r="18"/>
+<text class="fcs-num" x="34" y="295">4</text>
+<text class="fcs-t fcs-w" x="66" y="295">Keep, fix, or drop it</text>
+</svg><!--ART:factchecksm:end-->
+            <figcaption><b>Figure 2.</b> Four steps to fact-check an AI answer. Source: NeuralPath.</figcaption>
           </figure>
           <ol>
             <li><strong>Spot the claims.</strong> Names, dates, numbers, quotes, and sources are the most likely to be wrong.</li>
-            <li><strong>Find a trusted source.</strong> Use a textbook, your school library's databases, or official sites (like .gov or a museum). Open a new tab and see what <em>other</em> sources say. Fact-checkers call this <em>lateral reading</em>.</li>
+            <li><strong>Find a trusted source.</strong> Use a textbook, your school library’s databases, or official sites (like .gov or a museum). Open a new tab and see what <em>other</em> sources say. Fact-checkers call this <em>lateral reading</em>.<sup class="cite"><a href="#m3-ref-6" id="m3-cite-6a">6</a></sup></li>
             <li><strong>Compare the details.</strong> Click every link the AI gives. Make sure the source exists and actually says what the AI claims.</li>
             <li><strong>Keep, fix, or drop it.</strong> Only use what you could confirm.</li>
           </ol>
-          <div class="callout"><strong>Rule of thumb:</strong> Treat AI like a helpful classmate, not an encyclopedia. Double-check anything that matters.</div>
-          <button class="btn mark-done" data-mark="m3-l2">Mark section complete</button>
+          <aside class="note"><b>Why lateral reading works:</b> In one study, professional fact-checkers left a website to see what other sources said about it. They reached better conclusions in a fraction of the time it took history professors and college students, who mostly stayed on the page.<sup class="cite"><a href="#m3-ref-6" id="m3-cite-6b">6</a></sup></aside>
+
+          <div class="spot" id="spot"></div>
+          <p class="small muted">The true facts in this activity match NASA’s Apollo 11 mission page and Britannica’s Apollo 11 article.<sup class="cite"><a href="#m3-ref-11" id="m3-cite-11a">11</a>, <a href="#m3-ref-12" id="m3-cite-12a">12</a></sup></p>
+
+          <div class="takeaways"><h3>Key takeaways</h3><ul>
+            <li>A hallucination is a confident AI answer that is false, like a fake quote, statistic, or source.</li>
+            <li>Real lawyers were fined for trusting court cases a chatbot made up.</li>
+            <li>Treat AI like a helpful classmate, not an encyclopedia: spot the claims, find a trusted source, compare, then keep, fix, or drop.</li>
+          </ul></div>
+          <div class="check" data-check="m3-l2"></div>
+          <button class="btn mark-done" data-mark="m3-l2">Mark lesson complete</button>
         </article>
 
-        <article class="card lesson" id="m3-l3">
-          <p class="lesson-num">Lesson 3</p>
-          <h2>Honesty, Privacy, and Deepfakes</h2>
+        <article class="lesson" id="m3-l3">
+          <header class="lesson-head">
+            <p class="lesson-kicker">Lesson 3 of 3, about 5 minutes</p>
+            <h2>Honesty, privacy and deepfakes</h2>
+            <p class="dek">Using AI responsibly means being honest about it, protecting private information, and never using it to fake or hurt real people.</p>
+            <div class="goals"><h3>By the end you can</h3><ul>
+              <li>Write an AI use statement and cite AI in MLA or APA style.</li>
+              <li>Name the kinds of information you should never put into an AI tool.</li>
+              <li>Explain what deepfakes are and what the TAKE IT DOWN Act requires.</li>
+            </ul></div>
+          </header>
+
           <h3>Be open about how you used AI</h3>
           <p>Your teacher decides whether AI is allowed on an assignment, and the rules can be different for every class. When AI is allowed, be honest about how you used it, the same way you cite a book or website. Many teachers ask for a short <strong>AI use statement</strong>:</p>
-          <p class="example">"I used ChatGPT to quiz me on vocabulary and to suggest ways to organize my outline. All of the research and writing are my own."</p>
-          <p>If you quote or use something an AI generated, cite it. Here is the basic pattern from two common styles (always use the style your teacher asks for). If your teacher wants to see the whole conversation, many tools let you share a link to the chat.</p>
+          <p class="example">“I used ChatGPT to quiz me on vocabulary and to suggest ways to organize my outline. All of the research and writing are my own.”</p>
+
+          <h3>Cite AI like any other source</h3>
+          <p>If you quote or use something an AI generated, cite it. Here is the basic pattern from two common styles (always use the style your teacher asks for).</p>
           <div class="compare">
             <div class="compare-col">
               <h3>MLA style</h3>
-              <p class="example">"Your prompt" prompt. <em>Tool name</em>, version (if shown), Company, date you used it, web address.</p>
-              <p>"Quiz me on the causes of World War I" prompt. <em>ChatGPT</em>, OpenAI, 11 Dec. 2026, chatgpt.com.</p>
+              <p class="example">“Your prompt” prompt. <em>Tool name</em>, version (if shown), Company, date you used it, web address.</p>
+              <p>“Quiz me on the causes of World War I” prompt. <em>ChatGPT</em>, OpenAI, 11 Dec. 2026, chatgpt.com.</p>
             </div>
             <div class="compare-col">
               <h3>APA style</h3>
@@ -134,33 +446,69 @@
               <p>OpenAI. (2026). <em>ChatGPT</em> [Large language model]. https://chatgpt.com</p>
             </div>
           </div>
-          <h3>Protect your privacy (and other people's)</h3>
-          <p>What you type or upload into an AI tool may be stored and used to improve it. Never share passwords, your home address, phone number, school ID, or private details or photos of other people. Use school-approved tools when your school provides them.</p>
+          <p>If your teacher wants to see the whole conversation, many tools let you share a link to the chat. MLA and APA both updated their AI guidance in 2025 and now show how to cite a shared chat link.<sup class="cite"><a href="#m3-ref-7" id="m3-cite-7a">7</a>, <a href="#m3-ref-8" id="m3-cite-8a">8</a></sup></p>
+
+          <h3>Protect your privacy (and other people’s)</h3>
+          <p>What you type or upload into an AI tool may be stored and used to improve it. For example, ChatGPT may use your conversations to train future models unless you turn that off in its settings.<sup class="cite"><a href="#m3-ref-9" id="m3-cite-9a">9</a></sup> Never share passwords, your home address, phone number, school ID, or private details or photos of other people. Use school-approved tools when your school provides them.</p>
+
           <h3>Watch for deepfakes, and never make them</h3>
-          <p>AI can create realistic fake photos, voices, and videos called <strong>deepfakes</strong>. Before you believe or share something shocking, check where it came from and whether trusted news sources confirm it. Never create fake images or audio of real people. It can seriously hurt them, and some deepfakes are illegal. For example, a 2025 federal law, the TAKE IT DOWN Act, makes it a crime to post real or AI-made intimate images of someone without their consent. Since May 2026, websites must take those images down within 48 hours after the person asks.</p>
-          <div class="callout tip"><strong>Bigger questions to think about:</strong> Who should get credit when AI is trained on artists' and writers' work? How much energy and water should be used to run AI data centers? Which jobs should AI help with, and which decisions should always stay with people? There are no simple answers, but informed citizens should be part of the conversation.</div>
-          <button class="btn mark-done" data-mark="m3-l3">Mark section complete</button>
+          <p>AI can create realistic fake photos, voices, and videos called <strong>deepfakes</strong>. Before you believe or share something shocking, check where it came from and whether trusted news sources confirm it.</p>
+          <p>Never create fake images or audio of real people. It can seriously hurt them, and some deepfakes are illegal. For example, a 2025 federal law, the TAKE IT DOWN Act, makes it a crime to post real or AI-made intimate images of someone without their consent. Since May 2026, websites must take those images down within 48 hours after the person asks.<sup class="cite"><a href="#m3-ref-10" id="m3-cite-10a">10</a></sup></p>
+          <aside class="note"><b>Who enforces it:</b> The Federal Trade Commission (FTC) enforces the 48-hour takedown rule for websites and apps.<sup class="cite"><a href="#m3-ref-10" id="m3-cite-10b">10</a></sup> If something like this happens to you or a friend, tell a trusted adult right away.</aside>
+
+          <h3>Questions to discuss in class</h3>
+          <ul>
+            <li>Who should get credit when AI is trained on artists’ and writers’ work?</li>
+            <li>How much energy and water should be used to run AI data centers?</li>
+            <li>Which jobs should AI help with, and which decisions should always stay with people?</li>
+          </ul>
+
+          <div class="takeaways"><h3>Key takeaways</h3><ul>
+            <li>When AI is allowed, say how you used it and cite anything it generated.</li>
+            <li>Keep passwords, addresses, and other people’s private details out of AI tools.</li>
+            <li>Never make deepfakes of real people. Posting intimate images of someone without consent, real or AI-made, can be a federal crime.</li>
+          </ul></div>
+          <div class="check" data-check="m3-l3"></div>
+          <button class="btn mark-done" data-mark="m3-l3">Mark lesson complete</button>
         </article>
 
-        <article class="card lesson" id="demo">
-          <p class="lesson-num">Activity &middot; +50 XP</p>
-          <h2>What Would You Do?</h2>
+        <article class="lesson" id="demo">
+          <p class="lesson-kicker">Activity, worth 50 XP</p>
+          <h2>What would you do?</h2>
           <p>Pick the most responsible choice for each situation. Handle all 6 correctly to complete the activity.</p>
           <div id="scenarios"></div>
           <div class="dots" id="scenDots" aria-hidden="true"></div>
           <p class="feedback" id="scenScore" aria-live="polite"></p>
         </article>
 
-        <article class="card lesson" id="quiz">
-          <p class="lesson-num">Quiz &middot; up to 100 XP</p>
-          <h2>Module 3 Quiz</h2>
+        <article class="lesson" id="quiz">
+          <p class="lesson-kicker">Quiz, worth up to 100 XP</p>
+          <h2>Module 3 quiz</h2>
           <p>Score at least 4 out of 5 to earn the <strong>Ethics Guardian</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
 
+        <section class="refs" id="m3-refs" aria-labelledby="m3-refs-h">
+          <h2 id="m3-refs-h">References</h2>
+          <ol>
+            <li id="m3-ref-1">National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a> <a class="backref" href="#m3-cite-1a">Back to text<span class="sr-only"> for source 1</span></a></li>
+            <li id="m3-ref-2">Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research, 81</em>, 77&ndash;91. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a> <a class="backref" href="#m3-cite-2a">Back to text<span class="sr-only"> for source 2</span></a></li>
+            <li id="m3-ref-3">Raji, I. D., &amp; Buolamwini, J. (2019). Actionable auditing: Investigating the impact of publicly naming biased performance results of commercial AI products. In <em>Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society</em> (pp. 429&ndash;435). Association for Computing Machinery. <a href="https://www.media.mit.edu/publications/actionable-auditing-investigating-the-impact-of-publicly-naming-biased-performance-results-of-commercial-ai-products/">https://www.media.mit.edu/publications/actionable-auditing-investigating-the-impact-of-publicly-naming-biased-performance-results-of-commercial-ai-products/</a> <a class="backref" href="#m3-cite-3a">Back to text<span class="sr-only"> for source 3</span></a></li>
+            <li id="m3-ref-4">OpenAI. (2025, September 5). <em>Why language models hallucinate</em>. <a href="https://openai.com/index/why-language-models-hallucinate/">https://openai.com/index/why-language-models-hallucinate/</a> <a class="backref" href="#m3-cite-4a">Back to text<span class="sr-only"> for source 4</span></a></li>
+            <li id="m3-ref-5">Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/</a> <a class="backref" href="#m3-cite-5a">Back to text<span class="sr-only"> for source 5</span></a></li>
+            <li id="m3-ref-6">Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <em>Teachers College Record, 121</em>(11), 1&ndash;40. <a href="https://doi.org/10.1177/016146811912101102">https://doi.org/10.1177/016146811912101102</a> <a class="backref" href="#m3-cite-6a">Back to text<span class="sr-only"> for source 6</span></a></li>
+            <li id="m3-ref-7">MLA Style Center. (2025, August 13). <em>How do I cite generative AI in MLA style? (Updated and revised)</em>. Modern Language Association. <a href="https://style.mla.org/citing-generative-ai-updated-revised/">https://style.mla.org/citing-generative-ai-updated-revised/</a> <a class="backref" href="#m3-cite-7a">Back to text<span class="sr-only"> for source 7</span></a></li>
+            <li id="m3-ref-8">McAdoo, T., Denneny, S., &amp; Lee, C. (2025, September 9). <em>Citing generative AI in APA Style: Part 1&mdash;Reference formats</em>. APA Style Blog. <a href="https://apastyle.apa.org/blog/cite-generative-ai-references">https://apastyle.apa.org/blog/cite-generative-ai-references</a> <a class="backref" href="#m3-cite-8a">Back to text<span class="sr-only"> for source 8</span></a></li>
+            <li id="m3-ref-9">OpenAI. (n.d.). <em>How your data is used to improve model performance</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/">https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/</a> <a class="backref" href="#m3-cite-9a">Back to text<span class="sr-only"> for source 9</span></a></li>
+            <li id="m3-ref-10">TAKE IT DOWN Act, Pub. L. No. 119-12, 139 Stat. 55 (2025). <a href="https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.htm">https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.htm</a> <a class="backref" href="#m3-cite-10a">Back to text<span class="sr-only"> for source 10</span></a></li>
+            <li id="m3-ref-11">National Aeronautics and Space Administration. (n.d.). <em>Apollo 11</em>. Retrieved December 11, 2026, from <a href="https://www.nasa.gov/mission/apollo-11/">https://www.nasa.gov/mission/apollo-11/</a> <a class="backref" href="#m3-cite-11a">Back to text<span class="sr-only"> for source 11</span></a></li>
+            <li id="m3-ref-12">Encyclopaedia Britannica. (n.d.). <em>Apollo 11</em>. In <em>Britannica</em>. Retrieved December 11, 2026, from <a href="https://www.britannica.com/topic/Apollo-11">https://www.britannica.com/topic/Apollo-11</a> <a class="backref" href="#m3-cite-12a">Back to text<span class="sr-only"> for source 12</span></a></li>
+          </ol>
+        </section>
+
         <nav class="next-prev" aria-label="Module navigation">
-          <a class="btn secondary" href="module2.html">&larr; Tools &amp; Techniques</a>
-          <a class="btn" href="progress.html">See my dashboard &rarr;</a>
+          <a class="btn secondary" href="module2.html">Back: Tools &amp; Techniques</a>
+          <a class="btn" href="progress.html">See your dashboard</a>
         </nav>
       </div>
     </div>
@@ -171,7 +519,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="30" height="30">NeuralPath</div>
           <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
         </div>
         <nav aria-label="Modules">
@@ -192,13 +540,16 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
-        <span>Hand-coded HTML, CSS and JavaScript</span>
+        <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
+        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>
   <!--FOOTER:end-->
+  <script src="js/sfx.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/checks.js"></script>
+  <script src="js/spot.js"></script>
   <script src="js/module3.js"></script>
 </body>
 </html>

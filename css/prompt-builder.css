@@ -1,31 +1,43 @@
 /* NeuralPath - Module 2 styles: AI toolbox, CRISP prompting, and the Prompt Builder activity.
-   Loaded after style.css and reuses its color variables. */
+   Loaded after style.css and reuses its color variables.
+   Two-ink print palette: teal for actions and "good", claret for "bad", ink for text and labels,
+   and the Module 2 orange with its tints for the prompt pieces. No other hues. */
 
-/* ---------- CRISP letter colors (white text on each passes 4.5:1 contrast) ---------- */
-.l-c { background: #0e7490; }
-.l-r { background: #6d28d9; }
-.l-i { background: #b45309; }
-.l-s { background: #be185d; }
-.l-p { background: #15803d; }
-.seg-c { background: #cffafe; }
-.seg-r { background: #ede9fe; }
-.seg-i { background: #fef3c7; }
-.seg-s { background: #fce7f3; }
-.seg-p { background: #dcfce7; }
+:root {
+  --pb-orange-t: #f7e3cf;   /* Module 2 orange tint */
+  --pb-orange-t2: #fbeee2;  /* lighter second tint, so neighboring prompt pieces stay apart */
+  --pb-claret-t: #f6dbe3;
+  /* White check on a teal circle */
+  --pb-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%230d7680'/%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Marks: a circle for "good" labels, a diamond for "watch out" labels ----------
+   The course's two marks (blueberries and strawberries). Text stays ink; only the small mark carries the ink color. */
+.tag.good::before, .pb-mark-good::before, .compare-box.strong h4::before, .zone.ok h3::before {
+  content: ""; display: inline-block; flex-shrink: 0; width: .62em; height: .62em; border-radius: 50%;
+  background: var(--teal); margin-right: .45em; vertical-align: .06em;
+}
+.tag.warn::before, .pb-mark-bad::before, .pb-mark-weak::before, .compare-box.weak h4::before, .zone.no h3::before {
+  content: ""; display: inline-block; flex-shrink: 0; width: .5em; height: .5em;
+  background: var(--claret); transform: rotate(45deg); margin: 0 .55em 0 .1em; vertical-align: .1em;
+}
+.pb-mark-weak::before { background: var(--ink); }
+
+/* ---------- CRISP letters: white on ink squares (the letter itself names the part) ---------- */
+.l-c, .l-r, .l-i, .l-s, .l-p { background: var(--ink); }
+
+/* Prompt pieces: two orange tints, alternating, with an orange underline */
+.seg-c, .seg-i, .seg-p, .pb-seg.pb-seg-a { background: var(--pb-orange-t); }
+.seg-r, .seg-s, .pb-seg.pb-seg-b { background: var(--pb-orange-t2); }
 
 /* ---------- Lesson 1: tool grid ---------- */
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 16px 0; }
-.tool-card { border: 2px solid #e3e6f0; border-radius: 12px; padding: 16px 16px 14px; background: #fff; box-shadow: inset 0 4px 0 var(--m2); }
+.tool-card { border-radius: var(--r-block); padding: 16px 16px 14px; background: var(--tint); }
 .tool-card h3 { font-size: 1.05rem; margin: 0 0 2px; }
 .tool-card p { margin: 0 0 8px; font-size: .95rem; }
 .tool-card p:last-child { margin-bottom: 0; }
-.tool-card .eg { font-size: .85rem; color: var(--ink-soft); font-style: italic; }
-.tag {
-  display: inline-block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
-  padding: 1px 7px; border-radius: 999px; margin-right: 4px; vertical-align: 1px; color: #fff;
-}
-.tag.good { background: var(--good); }
-.tag.warn { background: var(--bad); }
+.tool-card .eg { font-size: .85rem; color: var(--ink-2); font-style: italic; }
+.tag { display: inline; font-size: .85rem; font-weight: 800; color: var(--ink); margin-right: 4px; white-space: nowrap; }
 
 /* ---------- Lesson 2: CRISP list, comparison, techniques ---------- */
 .crisp { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; gap: 10px; }
@@ -35,118 +47,155 @@
   color: #fff; font-weight: 800; font-size: 1.25rem; flex-shrink: 0;
 }
 .crisp-letter.sm { width: 30px; height: 30px; font-size: 1rem; border-radius: 8px; }
-.say { display: block; color: var(--ink-soft); font-style: italic; font-size: .95rem; }
+.say { display: block; color: var(--ink-2); font-style: italic; font-size: .95rem; }
 
-.compare { display: grid; grid-template-columns: 1fr 1.7fr; gap: 16px; margin: 12px 0 22px; }
-@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
-.compare-box { border: 2px solid #e3e6f0; border-radius: 12px; padding: 14px 16px; }
-.compare-box h4 { margin: 0 0 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; }
-.compare-box.weak { border-color: #f3c4c4; }
-.compare-box.weak h4 { color: var(--bad); }
-.compare-box.strong { border-color: #b7e4c7; }
-.compare-box.strong h4 { color: var(--good); }
+/* Weak vs. strong prompt. style.css also has a .compare (two equal columns of .compare-col);
+   :has() keeps these rules on the Module 2 version only. */
+.compare:has(> .compare-box) { display: grid; grid-template-columns: 1fr 1.7fr; gap: 16px; margin: 12px 0 22px; align-items: start; }
+@media (max-width: 760px) { .compare:has(> .compare-box) { grid-template-columns: minmax(0, 1fr); } }
+.compare-box { border-radius: var(--r-block); padding: 14px 16px; background: var(--tint); }
+.compare-box h4 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
+.compare-box.weak { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.compare-box.strong { background: var(--teal-t); }
 .compare-box p { margin: 0 0 8px; font-size: .95rem; }
-.prompt-sample {
-  background: var(--bg); border-radius: 10px; padding: 10px 12px; line-height: 1.9;
-  font-size: 1rem !important;
+.compare-box p:last-child { margin-bottom: 0; }
+.prompt-sample, .pb-sample {
+  background: var(--paper); border-radius: 10px; padding: 10px 12px; line-height: 1.95;
 }
+.prompt-sample { font-size: 1rem !important; }
+.compare-box.weak .prompt-sample { box-shadow: inset 0 0 0 1px var(--rule-2); }
 .techniques li { margin-bottom: 8px; }
 
-/* Color-coded prompt pieces (used in Lesson 2 and the activity preview) */
-.pb-seg { padding: 2px 5px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Prompt pieces (used in Lesson 2, the activity preview, and the strong version) */
+.pb-seg {
+  padding: 2px 5px 1px; border-radius: 6px 6px 0 0; border-bottom: 2px solid var(--m2);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .pb-tag {
   display: inline-block; font-size: .7rem; font-weight: 800; color: #fff; border-radius: 4px;
   padding: 0 5px; margin-right: 5px; line-height: 1.5; vertical-align: 1px;
 }
 
 /* ---------- Lesson 3: learn vs. cross the line ---------- */
-.zones { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 16px 0 20px; }
-@media (max-width: 760px) { .zones { grid-template-columns: 1fr; } }
-.zone { border: 2px solid; border-radius: 12px; padding: 14px 18px; }
-.zone h3 { font-size: 1.1rem; }
+.zones { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 16px 0 20px; align-items: start; }
+@media (max-width: 760px) { .zones { grid-template-columns: minmax(0, 1fr); } }
+.zone { border-radius: var(--r-block); padding: 14px 18px; }
+.zone h3 { font-size: 1.1rem; color: var(--ink); }
 .zone ul { margin: 0; padding-left: 20px; }
 .zone li { margin-bottom: 8px; }
-.zone.ok { border-color: var(--good); background: #f0fdf4; }
-.zone.ok h3 { color: var(--good); }
-.zone.no { border-color: var(--bad); background: #fef2f2; }
-.zone.no h3 { color: var(--bad); }
+.zone li:last-child { margin-bottom: 0; }
+.zone.ok { background: var(--teal-t); }
+.zone.no { background: var(--pb-claret-t); }
 
 /* ---------- Activity: Prompt Builder ---------- */
-.pb-note { font-size: .92rem; color: var(--ink-soft); }
+.pb-note { font-size: .92rem; color: var(--ink-2); }
 .pb h3 { margin-top: 22px; }
 .pb-tasks { border: none; padding: 0; margin: 0; min-width: 0; }
 .pb-tasks legend { padding: 0; }
 .pb-tasks legend h3 { margin: 22px 0 8px; }
 .pb-task-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .pb-task {
-  display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 2px solid #d4d8e4;
-  border-radius: 12px; cursor: pointer; font-size: .93rem; background: #fff;
+  display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 2px solid var(--rule-2);
+  border-radius: var(--r-ctl); cursor: pointer; font-size: .93rem; background: var(--paper);
 }
-.pb-task:hover { border-color: var(--m2); }
+.pb-task:hover { border-color: var(--ink); }
 .pb-task input { margin-top: 5px; accent-color: var(--m2); width: 18px; height: 18px; flex-shrink: 0; }
-.pb-task:has(input:checked) { border-color: var(--m2); background: #f5f3ff; box-shadow: 0 0 0 1px var(--m2); }
-.pb-task:has(input:focus-visible) { outline: 3px solid #b45309; outline-offset: 2px; }
+.pb-task:has(input:checked) { border-color: var(--ink); background: var(--pb-orange-t); }
+.pb-task:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-.pb-field { margin-bottom: 14px; }
+.pb-field { margin-bottom: 18px; }
 .pb-field label { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
-.pb-hint { margin: 2px 0 6px 40px; font-size: .9rem; color: var(--ink-soft); }
+.pb-hint { margin: 2px 0 6px 40px; font-size: .9rem; color: var(--ink-2); }
 .pb-field textarea {
   width: 100%; font: inherit; font-size: 1rem; line-height: 1.45; padding: 10px 12px;
-  border: 2px solid #c3c8d8; border-radius: 10px; resize: vertical; min-height: 3.4em; color: var(--ink); background: #fff;
+  border: 2px solid var(--rule-2); border-radius: var(--r-ctl); resize: vertical; min-height: 3.4em; color: var(--ink); background: var(--paper);
+  overflow-y: auto;
 }
-.pb-field textarea::placeholder { color: #6b7591; }
-.pb-field textarea:focus { border-color: var(--m2); }
+.pb-field textarea::placeholder { color: #7a6c68; }
+.pb-field textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px var(--pb-orange-t); }
+
+/* Starter chips under each box */
+.pb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+.pb-chips-label { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin-right: 2px; }
+.pb-chip {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 5px 13px 5px 9px;
+  border: 1.5px solid var(--teal); border-radius: 18px; background: var(--paper); color: var(--teal-d);
+  font-size: .88rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer;
+  transition: background-color .15s, transform .1s;
+}
+.pb-chip:hover { background: var(--teal-t); }
+.pb-chip:active { transform: translateY(1px); }
+.pb-chip-mark { position: relative; width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; background: var(--teal); }
+.pb-chip-mark::before, .pb-chip-mark::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 2px; margin: -1px 0 0 -4px;
+  background: #fff; border-radius: 1px;
+}
+.pb-chip-mark::after { transform: rotate(90deg); }
+.pb-chip.used { background: var(--teal-t); border-color: transparent; color: var(--ink-2); cursor: default; }
+.pb-chip.used .pb-chip-mark { background: var(--pb-check) center / 100% no-repeat; }
+.pb-chip.used .pb-chip-mark::before, .pb-chip.used .pb-chip-mark::after { display: none; }
+.pb-chip.used:active { transform: none; }
 
 .pb-preview {
-  background: #fff; border: 2px dashed #c3c8d8; border-radius: 12px; padding: 14px 16px;
-  min-height: 84px; white-space: pre-wrap; line-height: 1.95; overflow-wrap: anywhere;
+  background: var(--paper); border: 2px dashed var(--rule-2); border-radius: var(--r-block); padding: 14px 16px;
+  min-height: 84px; white-space: pre-wrap; line-height: 2; overflow-wrap: anywhere;
 }
-.pb-empty { color: var(--ink-soft); font-style: italic; margin: 0; }
-.pb-extra { color: var(--ink-soft); }
+.pb-empty { color: var(--ink-2); font-style: italic; margin: 0; }
+.pb-extra { color: var(--ink-2); }
 
 .pb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; align-items: center; }
-.pb-copy-status { font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
+.pb-copy-status { font-size: .92rem; font-weight: 600; color: var(--ink-2); }
+
+/* Status line under the buttons: ink for every result, teal once the activity is complete */
+#promptBuilder .pb-status { color: var(--ink); }
+#promptBuilder .pb-status.is-pass { color: var(--teal-d); }
 
 .pb-results { margin-top: 8px; }
 .pb-score { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.pb-score-num { margin: 0; font-size: 2.6rem; font-weight: 800; line-height: 1; color: #b45309; }
-.pb-results.pass .pb-score-num { color: var(--good); }
-.pb-results.flagged .pb-score-num { color: var(--bad); }
-.pb-out-of { font-size: 1.1rem; color: var(--ink-soft); font-weight: 700; }
+.pb-score-num { margin: 0; font-size: 3.2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pb-results.pass .pb-score-num { color: var(--teal); }
+.pb-out-of { font-size: 1.1rem; color: var(--ink-2); font-weight: 700; letter-spacing: 0; }
 .pb-meter-wrap { flex: 1; min-width: 200px; }
-.pb-meter { position: relative; height: 16px; background: #e3e6f0; border-radius: 999px; overflow: hidden; }
-.pb-meter span { display: block; height: 100%; width: 0; background: #d97706; border-radius: 999px; transition: width .5s ease; }
-.pb-results.pass .pb-meter span { background: var(--good); }
-.pb-results.flagged .pb-meter span { background: var(--bad); }
+.pb-meter { position: relative; height: 16px; background: var(--pb-orange-t); border-radius: 999px; overflow: hidden; }
+.pb-meter span { display: block; height: 100%; width: 0; background: var(--m2); border-radius: 999px; transition: width .7s var(--ease); }
+.pb-results.pass .pb-meter span { background: var(--teal); }
 .pb-meter::after { content: ""; position: absolute; left: 80%; top: 0; bottom: 0; width: 3px; background: var(--ink); }
-.pb-goal { margin: 2px 0 0; font-size: .82rem; font-weight: 700; color: var(--ink-soft); padding-left: calc(80% - 22px); }
-.pb-stale { font-size: .92rem; background: #fffbeb; border-left: 4px solid #b45309; padding: 6px 10px; border-radius: 6px; }
+.pb-goal { margin: 2px 0 0; font-size: .82rem; font-weight: 700; color: var(--ink-2); padding-left: calc(80% - 22px); }
+.pb-stale { font-size: .92rem; background: var(--pb-orange-t); padding: 6px 12px; border-radius: 8px; }
 
-.pb-ethics { border: 2px solid var(--bad); background: #fef2f2; border-radius: 12px; padding: 12px 16px; margin-top: 14px; }
-.pb-ethics h4 { margin: 0 0 4px; color: var(--bad); font-size: 1.05rem; }
+.pb-results h4 { display: flex; align-items: center; }
+.pb-ethics { background: var(--pb-claret-t); border-radius: var(--r-block); padding: 12px 16px; margin-top: 14px; }
+.pb-ethics h4 { margin: 0 0 4px; color: var(--ink); font-size: 1.05rem; }
 .pb-ethics p { margin: 0 0 6px; }
 .pb-ethics p:last-child { margin-bottom: 0; }
 
-.pb-balance { border: 2px solid #b45309; background: #fffbeb; border-radius: 12px; padding: 12px 16px; margin-top: 14px; }
-.pb-balance h4 { margin: 0 0 4px; color: #92400e; font-size: 1.05rem; }
-.pb-balance p { margin: 0; }
+.pb-balance { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: var(--r-block); padding: 12px 16px; margin-top: 14px; }
+.pb-balance h4 { margin: 0 0 4px; color: var(--ink); font-size: 1.05rem; }
+.pb-balance ul { margin: 0; padding-left: 20px; }
+.pb-balance li { margin: 2px 0; }
+.pb-balance p { margin: 6px 0 0; }
 
-.pb-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
-.pb-part { border: 2px solid #e3e6f0; border-radius: 12px; padding: 12px 14px; background: #fff; }
-.pb-part.full { border-color: #b7e4c7; }
+.pb-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; align-items: start; }
+.pb-part { border-radius: var(--r-block); padding: 12px 14px; }
+.pb-part.strong { background: var(--teal-t); }
+.pb-part.weak { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pb-part h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font-size: 1.02rem; }
-.pb-pts { margin-left: auto; font-weight: 800; font-size: .95rem; }
-.pb-part ul { list-style: none; padding: 0; margin: 0; }
-.pb-part li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: .9rem; margin: 6px 0; align-items: start; }
-.pb-icon {
-  width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
-  font-size: .72rem; font-weight: 800; color: #fff; margin-top: 2px;
+.pb-pts { margin-left: auto; font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.pb-line { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; margin: 0; font-size: .93rem; line-height: 1.45; }
+.pb-icon { width: 18px; height: 18px; margin-top: 2px; }
+.pb-part.strong .pb-icon { background: var(--pb-check) center / 100% no-repeat; }
+.pb-part.weak .pb-icon::before {
+  content: ""; display: block; width: 8px; height: 8px; margin: 5px; border: 2px solid var(--ink); transform: rotate(45deg);
 }
-.pb-part li.ok .pb-icon { background: var(--good); }
-.pb-part li.todo .pb-icon { background: #b45309; }
-.pb-part .pts-small { color: var(--ink-soft); font-size: .82rem; white-space: nowrap; }
 
-.pb-rubric { margin-top: 20px; border: 2px solid #e3e6f0; border-radius: 12px; padding: 10px 16px; }
+/* One strong version, to compare against */
+.pb-expert { margin-top: 16px; background: var(--tint); border-radius: var(--r-block); padding: 14px 16px 12px; }
+.pb-expert h4 { margin: 0 0 8px; font-size: 1.05rem; }
+.pb-expert .pb-sample { margin: 0 0 10px; font-size: .98rem; }
+.pb-expert-why { margin: 0; font-size: .93rem; color: var(--ink-2); }
+.pb-expert-why strong { color: var(--ink); }
+
+.pb-rubric { margin-top: 20px; background: var(--tint); border-radius: var(--r-block); padding: 10px 16px; }
 .pb-rubric summary { cursor: pointer; font-weight: 700; }
 .pb-rubric h4 { margin: 12px 0 4px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
 .pb-rubric ul { margin: 0; padding-left: 22px; font-size: .93rem; }
@@ -155,4 +204,8 @@
 @media (max-width: 500px) {
   .pb-hint { margin-left: 0; }
   .pb-actions .btn { flex: 1 1 auto; text-align: center; }
+  .pb-chip { font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-chip, .pb-meter span { transition: none; }
 }

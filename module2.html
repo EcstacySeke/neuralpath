@@ -7,7 +7,7 @@
   <meta name="description" content="Module 2: explore AI tools for school, learn the CRISP method for writing better prompts, and practice using AI to learn instead of to cheat.">
   <!--HEAD:start-->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#312e81">
+  <meta name="theme-color" content="#ffe3dc">
   <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/module2.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuralPath">
@@ -18,6 +18,7 @@
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <!--HEAD:end-->
   <link rel="stylesheet" href="css/prompt-builder.css">
@@ -27,19 +28,22 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34">NeuralPath</a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html">1. AI Fundamentals</a></li>
-          <li><a href="module2.html" aria-current="page">2. Tools &amp; Techniques</a></li>
-          <li><a href="module3.html">3. Ethical AI Use</a></li>
+          <li><a href="module1.html">AI Fundamentals</a></li>
+          <li><a href="module2.html" aria-current="page">Tools &amp; Techniques</a></li>
+          <li><a href="module3.html">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">About &amp; sources</a></li>
         </ul>
       </nav>
+      <div class="header-tools">
+        <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
     </div>
   </header>
   <!--HEADER:end-->
@@ -49,20 +53,53 @@
       <div class="wrap module-hero-inner">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Module 2</nav>
-          <p class="eyebrow">Module 2 of 3 &middot; About 25 minutes</p>
           <h1>Practical AI Tools &amp; Techniques</h1>
-          <p>Pick the right AI tool for the job, write prompts that get useful answers, and use AI to learn instead of to cheat. Earn XP for every step, then pass the quiz to unlock the <strong>Prompt Pro</strong> badge.</p>
+          <p class="dek">Pick the right AI tool for the job, write prompts that get useful answers, and use AI to learn instead of to cheat.</p>
+          <p class="module-meta">Module 2 of 3, about 25 minutes. Pass the quiz to earn the Prompt Pro badge.</p>
           <div class="hero-progress">
-            <div class="progress on-dark thin" role="progressbar" aria-label="Module 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m2"><span data-module-bar="m2"></span></div>
+            <div class="progress" role="progressbar" aria-label="Module 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m2"><span data-module-bar="m2"></span></div>
             <span data-module-status="m2">Not started</span>
           </div>
         </div>
-        <img class="module-art" src="images/module2.svg" alt="" width="170" height="170">
+        <figure class="module-art">
+          <!--ART:m2:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="art-m2-title art-m2-desc" class="m2-art">
+<title id="art-m2-title">A clear prompt built from five parts</title>
+<desc id="art-m2-desc">Illustration of the CRISP method. In a big chat window, a prompt is built from five snap-together blocks labeled C, R, I, S and P, for context, role, instruction, specifics and presentation. The reply below it is a short, useful answer marked with a check. A pencil leans against the window.</desc>
+<style>
+.m2-l{font-size:33px;font-weight:800}
+.m2-snap{animation:m2-snap 4.8s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes m2-snap{0%,62%,100%{transform:translateY(0)}74%{transform:translateY(-16px)}86%{transform:translateY(0)}91%{transform:translateY(-3px)}95%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.m2-snap{animation:none}}
+</style>
+<rect x="18" y="362" width="524" height="30" rx="6" fill="#b85c00" stroke="#1a1817" stroke-width="3"/><rect x="8" y="350" width="544" height="16" rx="6" fill="#f2a65a" stroke="#1a1817" stroke-width="3"/>
+<rect x="46" y="42" width="378" height="316" rx="10" fill="#990f3d"/>
+<rect x="34" y="30" width="378" height="328" rx="10" fill="#ffffff"/>
+<path d="M34 70V40a10 10 0 0 1 10 -10H402a10 10 0 0 1 10 10V70Z" fill="#f7e3cf"/>
+<path d="M34 70H412" stroke="#1a1817" stroke-width="3"/>
+<circle cx="58" cy="50" r="6" fill="#e47b9c"/>
+<circle cx="78" cy="50" r="6" fill="#f2a65a"/>
+<circle cx="98" cy="50" r="6" fill="#7cc3c8"/>
+<rect x="34" y="30" width="378" height="328" rx="10" fill="none" stroke="#1a1817" stroke-width="3"/>
+<path d="M88 92H380a10 10 0 0 1 10 10V194L368 178H88a10 10 0 0 1 -10 -10V102a10 10 0 0 1 10 -10Z" fill="#d6ecee" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M99 110H100v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H122v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H137a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H99a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="#7cc3c8"/><path d="M92 154H144V157a7 7 0 0 1 -7 7H99a7 7 0 0 1 -7 -7Z" fill="#0d7680"/><path d="M99 119v14" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M92 154H144" stroke="#1a1817" stroke-width="2"/><text x="119.0" y="144.0" text-anchor="middle" class="m2-l" fill="#1a1817">C</text><path d="M99 110H100v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H122v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H137a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H99a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M157 110H158v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H180v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H195a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H157a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="#f2a65a"/><path d="M150 154H202V157a7 7 0 0 1 -7 7H157a7 7 0 0 1 -7 -7Z" fill="#b85c00"/><path d="M157 119v14" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M150 154H202" stroke="#1a1817" stroke-width="2"/><text x="177.0" y="144.0" text-anchor="middle" class="m2-l" fill="#1a1817">R</text><path d="M157 110H158v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H180v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H195a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H157a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M215 110H216v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H238v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H253a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H215a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="#e47b9c"/><path d="M208 154H260V157a7 7 0 0 1 -7 7H215a7 7 0 0 1 -7 -7Z" fill="#990f3d"/><path d="M215 119v14" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M208 154H260" stroke="#1a1817" stroke-width="2"/><text x="235.0" y="144.0" text-anchor="middle" class="m2-l" fill="#1a1817">I</text><path d="M215 110H216v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H238v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H253a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H215a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M273 110H274v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H296v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H311a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H273a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="#7cc3c8"/><path d="M266 154H318V157a7 7 0 0 1 -7 7H273a7 7 0 0 1 -7 -7Z" fill="#0d7680"/><path d="M273 119v14" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M266 154H318" stroke="#1a1817" stroke-width="2"/><text x="293.0" y="144.0" text-anchor="middle" class="m2-l" fill="#1a1817">S</text><path d="M273 110H274v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H296v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H311a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H273a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<g class="m2-snap"><path d="M331 110H332v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H354v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H369a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H331a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="#f2a65a"/><path d="M324 154H376V157a7 7 0 0 1 -7 7H331a7 7 0 0 1 -7 -7Z" fill="#b85c00"/><path d="M331 119v14" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M324 154H376" stroke="#1a1817" stroke-width="2"/><text x="351.0" y="144.0" text-anchor="middle" class="m2-l" fill="#1a1817">P</text><path d="M331 110H332v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H354v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4H369a7 7 0 0 1 7 7V157a7 7 0 0 1 -7 7H331a7 7 0 0 1 -7 -7V117a7 7 0 0 1 7 -7Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/></g>
+<path d="M68 218H286a10 10 0 0 1 10 10V312a10 10 0 0 1 -10 10H80L58 338V228a10 10 0 0 1 10 -10Z" fill="#f7e3cf" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 246h176" stroke="#1a1817" stroke-width="9" stroke-linecap="round"/>
+<path d="M80 271h196" stroke="#b85c00" stroke-width="9" stroke-linecap="round"/>
+<path d="M80 296h120" stroke="#b85c00" stroke-width="9" stroke-linecap="round"/>
+<circle cx="296" cy="218" r="21" fill="#0d7680" stroke="#1a1817" stroke-width="3"/>
+<path d="M287 219l6 6.5l12 -13" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(520 350) rotate(-142.4) scale(1 -1)"><path d="M5 -11H194L232 0L194 11H5a5 5 0 0 1 -5 -5V-6a5 5 0 0 1 5 -5Z" fill="#f2a65a"/><path d="M24 -11H5a5 5 0 0 0 -5 5V6a5 5 0 0 0 5 5H24Z" fill="#e47b9c"/><path d="M24 -11H50V11H24Z" fill="#d6ecee"/><path d="M32 -11V11M42 -11V11" stroke="#7cc3c8" stroke-width="3"/><path d="M50 4H194V11H50Z" fill="#b85c00"/><path d="M194 -11L232 0L194 11Z" fill="#f7e3cf"/><path d="M219 -3.8L232 0L219 3.8Z" fill="#1a1817"/><path d="M24 -11V11M50 -11V11" stroke="#1a1817" stroke-width="2.5"/><path d="M5 -11H194L232 0L194 11H5a5 5 0 0 1 -5 -5V-6a5 5 0 0 1 5 -5Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/></g>
+</svg><!--ART:m2:end-->
+        </figure>
       </div>
     </section>
 
     <div class="wrap module-layout">
-      <aside class="steps card" aria-label="Module steps">
+      <aside class="steps" aria-label="Module steps">
         <p class="steps-title">Your steps</p>
         <ol>
           <li data-step="m2-l1"><a href="#m2-l1"><span class="dot"></span>Your AI toolbox</a></li>
@@ -76,10 +113,19 @@
 
       <div class="module-content">
         <!-- ===== Lesson 1 ===== -->
-        <article class="card lesson" id="m2-l1">
-          <p class="lesson-num">Lesson 1</p>
-          <h2>Your AI Toolbox</h2>
-          <p>AI is built into many apps you already use. Different tools are good at different jobs, and each one has weak spots. Here are nine common types of AI tools. The examples just help you recognize each type. They are not recommendations.</p>
+        <article class="lesson" id="m2-l1">
+          <header class="lesson-head">
+            <p class="lesson-kicker">Lesson 1 of 3, about 6 minutes</p>
+            <h2>Your AI toolbox</h2>
+            <p class="dek">Each AI tool is good at some jobs and weak at others.</p>
+            <div class="goals"><h3>By the end you can</h3><ul>
+              <li>Match nine common types of AI tools to the jobs they do well.</li>
+              <li>Name the main weak spot of each type.</li>
+              <li>Ask three questions before you use any AI tool, and check its age rules.</li>
+            </ul></div>
+          </header>
+
+          <p>AI is built into many apps you already use. Here are nine common types of AI tools, with what each one is good for and what to watch out for. The examples help you recognize each type. They are not recommendations.</p>
 
           <div class="tool-grid">
             <section class="tool-card">
@@ -122,7 +168,7 @@
               <h3>Coding assistants</h3>
               <p class="eg">For example: GitHub Copilot, chat assistants</p>
               <p><span class="tag good">Good for</span> Explaining an error message or walking through what a piece of code does.</p>
-              <p><span class="tag warn">Watch out</span> Code can look right and still have bugs or security holes. If you can't explain every line, you haven't learned it yet.</p>
+              <p><span class="tag warn">Watch out</span> Code can look right and still have bugs or security holes. If you can’t explain every line, you haven’t learned it yet.</p>
             </section>
             <section class="tool-card">
               <h3>Study tools</h3>
@@ -134,71 +180,121 @@
               <h3>Spreadsheet and data help</h3>
               <p class="eg">For example: AI features in Google Sheets or Microsoft Excel</p>
               <p><span class="tag good">Good for</span> Writing a formula, suggesting a chart, or describing a trend in your lab or survey data.</p>
-              <p><span class="tag warn">Watch out</span> Test formulas on a few rows you can check by hand. Never upload private data, like classmates' grades.</p>
+              <p><span class="tag warn">Watch out</span> Test formulas on a few rows you can check by hand. Never upload private data, like classmates’ grades.</p>
             </section>
           </div>
 
-          <div class="callout"><strong>Before you use any AI tool, ask three questions:</strong> Is AI allowed for this assignment? Is this the right tool for the job? How will I check its work? Also check the tool's age rules, because they are different for each tool. For example, Claude requires users to be 18 or older, while ChatGPT allows teens 13 and up with a parent's permission. Your school may also have tools it has already approved.</div>
-          <button class="btn mark-done" data-mark="m2-l1">Mark section complete</button>
+          <h3>Before you use any AI tool</h3>
+          <p>Ask yourself three questions:</p>
+          <ol>
+            <li><strong>Is AI allowed for this assignment?</strong> Your teacher sets the rules, and they can be different in each class.</li>
+            <li><strong>Is this the right tool for the job?</strong> Use the cards above to match the tool to the task.</li>
+            <li><strong>How will I check its work?</strong> Decide how you will verify facts, numbers, or code before you rely on them.</li>
+          </ol>
+
+          <h3>Check the age rules</h3>
+          <p>Every AI tool sets its own age rules in its terms of use. For example, Claude requires users to be 18 or older.<sup class="cite"><a href="#m2-ref-1" id="m2-cite-1a">1</a></sup> ChatGPT allows teens 13 and up with a parent’s permission.<sup class="cite"><a href="#m2-ref-2" id="m2-cite-2a">2</a></sup> Your school may also have tools it has already approved.</p>
+          <aside class="note"><b>Terms of use:</b> the rules you agree to when you sign up for an app or website. They usually include a minimum age, so read that part before you make an account.</aside>
+
+          <div class="takeaways"><h3>Key takeaways</h3><ul>
+            <li>Each type of AI tool has jobs it does well and weak spots to watch for.</li>
+            <li>Before you use AI, ask: Is it allowed? Is it the right tool? How will I check its work?</li>
+            <li>Age rules differ by tool. Claude requires users to be 18 or older. ChatGPT allows teens 13 and up with a parent’s permission.</li>
+          </ul></div>
+          <div class="check" data-check="m2-l1"></div>
+          <button class="btn mark-done" data-mark="m2-l1">Mark lesson complete</button>
         </article>
 
         <!-- ===== Lesson 2 ===== -->
-        <article class="card lesson" id="m2-l2">
-          <p class="lesson-num">Lesson 2</p>
-          <h2>Prompting Techniques</h2>
-          <p>A <strong>prompt</strong> is the message you give an AI tool. The tool only knows what you tell it, so a vague prompt gets a vague answer. To write clear prompts, keep them <strong>CRISP</strong>:</p>
+        <article class="lesson" id="m2-l2">
+          <header class="lesson-head">
+            <p class="lesson-kicker">Lesson 2 of 3, about 6 minutes</p>
+            <h2>Prompting techniques</h2>
+            <p class="dek">A clear prompt gets a useful answer, and the CRISP method helps you include everything the AI needs to know.</p>
+            <div class="goals"><h3>By the end you can</h3><ul>
+              <li>Write a prompt that has all five CRISP parts.</li>
+              <li>Turn a weak prompt into a strong one.</li>
+              <li>Use five techniques to get better answers.</li>
+            </ul></div>
+          </header>
 
+          <h3>Why clear prompts matter</h3>
+          <p>A <strong>prompt</strong> is the message you give an AI tool. The tool only knows what you tell it, so a vague prompt gets a vague answer. Prompting guides from AI companies give similar advice: give background, state the task clearly, and say what the answer should look like.<sup class="cite"><a href="#m2-ref-3" id="m2-cite-3a">3</a>, <a href="#m2-ref-4" id="m2-cite-4a">4</a></sup></p>
+
+          <h3>The CRISP method</h3>
+          <p>To write clear prompts, keep them <strong>CRISP</strong>:</p>
           <ol class="crisp">
-            <li><span class="crisp-letter l-c" aria-hidden="true">C</span><div><strong>Context:</strong> Who you are and what's going on. <span class="say">"I'm a 9th grader with a biology quiz on Friday."</span></div></li>
-            <li><span class="crisp-letter l-r" aria-hidden="true">R</span><div><strong>Role:</strong> Who the AI should act as. <span class="say">"Act as a patient tutor."</span></div></li>
-            <li><span class="crisp-letter l-i" aria-hidden="true">I</span><div><strong>Instruction:</strong> The exact job, starting with an action verb. <span class="say">"Quiz me with 3 questions."</span></div></li>
-            <li><span class="crisp-letter l-s" aria-hidden="true">S</span><div><strong>Specifics:</strong> Your limits, like grade level, length, or what to avoid. <span class="say">"Use 9th grade words. Don't tell me the answers until I try."</span></div></li>
-            <li><span class="crisp-letter l-p" aria-hidden="true">P</span><div><strong>Presentation:</strong> What the answer should look like. <span class="say">"Ask the questions one at a time."</span></div></li>
+            <li><span class="crisp-letter l-c" aria-hidden="true">C</span><div><strong>Context:</strong> Who you are and what’s going on. <span class="say">“I’m a 9th grader with a biology quiz on Friday.”</span></div></li>
+            <li><span class="crisp-letter l-r" aria-hidden="true">R</span><div><strong>Role:</strong> Who the AI should act as. <span class="say">“Act as a patient tutor.”</span></div></li>
+            <li><span class="crisp-letter l-i" aria-hidden="true">I</span><div><strong>Instruction:</strong> The exact job, starting with an action verb. <span class="say">“Quiz me with 3 questions.”</span></div></li>
+            <li><span class="crisp-letter l-s" aria-hidden="true">S</span><div><strong>Specifics:</strong> Your limits, like grade level, length, or what to avoid. <span class="say">“Use 9th grade words. Don’t tell me the answers until I try.”</span></div></li>
+            <li><span class="crisp-letter l-p" aria-hidden="true">P</span><div><strong>Presentation:</strong> What the answer should look like. <span class="say">“Ask the questions one at a time.”</span></div></li>
           </ol>
+          <aside class="note"><b>About CRISP:</b> CRISP is a memory trick made for NeuralPath, not an official standard. It builds on the same ideas as Google’s prompting guide, which names four parts of a good prompt: persona, task, context, and format.<sup class="cite"><a href="#m2-ref-3" id="m2-cite-3b">3</a></sup></aside>
 
           <h3>Weak prompt vs. strong prompt</h3>
           <div class="compare">
             <div class="compare-box weak">
               <h4>Weak</h4>
               <p class="prompt-sample">explain photosynthesis</p>
-              <p><strong>What you'll probably get:</strong> a long, general answer that may be way above or below your level, with nothing to help you practice.</p>
+              <p><strong>What you’ll probably get:</strong> a long, general answer that may be way above or below your level, with nothing to help you practice.</p>
             </div>
             <div class="compare-box strong">
               <h4>Strong (CRISP)</h4>
-              <p class="prompt-sample"><span class="pb-seg seg-c"><span class="pb-tag l-c" aria-hidden="true">C</span>I'm a 9th grader with a biology quiz on photosynthesis this Friday.</span> <span class="pb-seg seg-r"><span class="pb-tag l-r" aria-hidden="true">R</span>Act as a patient tutor.</span> <span class="pb-seg seg-i"><span class="pb-tag l-i" aria-hidden="true">I</span>Explain how plants use light energy to make sugar, then quiz me with 3 questions.</span> <span class="pb-seg seg-s"><span class="pb-tag l-s" aria-hidden="true">S</span>Use words a 9th grader knows, keep the explanation under 150 words, and don't tell me the answers until I try.</span> <span class="pb-seg seg-p"><span class="pb-tag l-p" aria-hidden="true">P</span>Put the explanation in numbered steps and ask the questions one at a time.</span></p>
+              <p class="prompt-sample"><span class="pb-seg seg-c"><span class="pb-tag l-c" aria-hidden="true">C</span>I’m a 9th grader with a biology quiz on photosynthesis this Friday.</span> <span class="pb-seg seg-r"><span class="pb-tag l-r" aria-hidden="true">R</span>Act as a patient tutor.</span> <span class="pb-seg seg-i"><span class="pb-tag l-i" aria-hidden="true">I</span>Explain how plants use light energy to make sugar, then quiz me with 3 questions.</span> <span class="pb-seg seg-s"><span class="pb-tag l-s" aria-hidden="true">S</span>Use words a 9th grader knows, keep the explanation under 150 words, and don’t tell me the answers until I try.</span> <span class="pb-seg seg-p"><span class="pb-tag l-p" aria-hidden="true">P</span>Put the explanation in numbered steps and ask the questions one at a time.</span></p>
               <p><strong>Why it works:</strong> the AI knows your level, your goal, and exactly what to give back, so it has less to guess.</p>
             </div>
           </div>
 
-          <h3>Five power-up techniques</h3>
+          <h3>Five ways to get better answers</h3>
           <ol class="techniques">
-            <li><strong>Give an example.</strong> Show the AI what you want. <span class="say">"Here is a flashcard I like: 'Chlorophyll: the green pigment that captures light.' Make 10 more in the same style."</span></li>
-            <li><strong>Ask for step by step.</strong> For math, science, or any process, ask it to go one step at a time. <span class="say">"Walk me through this problem one step at a time. After each step, ask me what comes next."</span></li>
-            <li><strong>Iterate and refine.</strong> Treat the first answer as a rough draft and follow up. <span class="say">"That's too advanced. Explain it again using a sports example."</span></li>
-            <li><strong>Ask it to ask you questions.</strong> Not sure what you need? Flip it around. <span class="say">"Before you answer, ask me 3 questions about my assignment so your help fits."</span></li>
-            <li><strong>Ask for sources, then verify.</strong> AI can invent sources that look real. Open every link, make sure the source exists, and check that it says what the AI claims. Your school library's databases are a great place to confirm.</li>
+            <li><strong>Give an example.</strong> Show the AI what you want.<sup class="cite"><a href="#m2-ref-4" id="m2-cite-4b">4</a></sup> <span class="say">“Here is a flashcard I like: ‘Chlorophyll: the green pigment that captures light.’ Make 10 more in the same style.”</span></li>
+            <li><strong>Ask for steps.</strong> For math, science, or any process, ask it to go one step at a time. <span class="say">“Walk me through this problem one step at a time. After each step, ask me what comes next.”</span></li>
+            <li><strong>Iterate and refine.</strong> Treat the first answer as a rough draft and follow up. <span class="say">“That’s too advanced. Explain it again using a sports example.”</span></li>
+            <li><strong>Ask it to ask you questions.</strong> Not sure what you need? Flip it around. <span class="say">“Before you answer, ask me 3 questions about my assignment so your help fits.”</span></li>
+            <li><strong>Ask for sources, then verify.</strong> AI can invent sources that look real. In a 2023 study, researchers asked ChatGPT to write short research reviews with sources. With an older model, 55% of the sources were made up, and a newer model still made up 18%.<sup class="cite"><a href="#m2-ref-5" id="m2-cite-5a">5</a></sup> Open every link and check that the source exists and says what the AI claims.</li>
           </ol>
-          <div class="callout"><strong>Privacy tip:</strong> Keep private information out of every prompt. No passwords, home addresses, or personal details about other people.</div>
-          <button class="btn mark-done" data-mark="m2-l2">Mark section complete</button>
+
+          <h3>Keep private information out</h3>
+          <p>Keep private information out of every prompt. No passwords, home addresses, or personal details about other people. Some tools, including ChatGPT, may use your chats to train future models unless you turn that setting off.<sup class="cite"><a href="#m2-ref-6" id="m2-cite-6a">6</a></sup></p>
+
+          <div class="takeaways"><h3>Key takeaways</h3><ul>
+            <li>A vague prompt gets a vague answer. CRISP reminds you to give context, a role, an instruction, specifics, and a presentation format.</li>
+            <li>Treat the first answer as a rough draft. Give examples, ask for steps, and follow up.</li>
+            <li>AI can make up sources, so open and check every one. Keep private details out of your prompts.</li>
+          </ul></div>
+          <div class="check" data-check="m2-l2"></div>
+          <button class="btn mark-done" data-mark="m2-l2">Mark lesson complete</button>
         </article>
 
         <!-- ===== Lesson 3 ===== -->
-        <article class="card lesson" id="m2-l3">
-          <p class="lesson-num">Lesson 3</p>
-          <h2>Using AI to Learn (Not to Cheat)</h2>
-          <p>The real question isn't "Can AI do this?" It's "Will I still learn this?" Used well, AI can work like a study partner that's ready whenever you are. Used badly, it does your thinking for you, and that shows up on the test.</p>
+        <article class="lesson" id="m2-l3">
+          <header class="lesson-head">
+            <p class="lesson-kicker">Lesson 3 of 3, about 5 minutes</p>
+            <h2>Using AI to learn (not to cheat)</h2>
+            <p class="dek">Good AI use comes down to one question: will I still learn this?</p>
+            <div class="goals"><h3>By the end you can</h3><ul>
+              <li>Sort AI uses into ones that help you learn and ones that cross the line.</li>
+              <li>Explain why letting AI do the work can hurt your test scores.</li>
+              <li>Follow four habits of an honest AI user.</li>
+            </ul></div>
+          </header>
+
+          <h3>The question to ask</h3>
+          <p>Before you use AI, ask yourself: “Will I still learn this?” Used well, AI can work like a study partner that’s ready whenever you are. Used badly, it does your thinking for you, and that shows up on the test.</p>
+          <aside class="note"><b>Did you know?</b> In a study published in 2025, nearly 1,000 high school math students in Turkey practiced with AI. Students who used a plain ChatGPT-style tool did 48% better during practice than students without AI. But on the exam, taken without AI, they scored 17% lower than those students. A tutor version built to give hints instead of answers mostly avoided that drop.<sup class="cite"><a href="#m2-ref-7" id="m2-cite-7a">7</a></sup></aside>
 
           <div class="zones">
             <section class="zone ok">
               <h3>Helps you learn</h3>
               <ul>
-                <li><strong>Explain a concept at my level.</strong> <span class="say">"Explain supply and demand for a 10th grader, with a real-world example."</span></li>
-                <li><strong>Quiz me.</strong> <span class="say">"Give me 5 practice questions on the French Revolution. Wait for my answers."</span></li>
-                <li><strong>Give feedback without rewriting.</strong> <span class="say">"Point out where my argument is weakest. Don't rewrite anything."</span></li>
-                <li><strong>Make a study plan.</strong> <span class="say">"My chemistry test is in 4 days and I have 45 minutes a night. Make a review schedule."</span></li>
-                <li><strong>Brainstorm.</strong> <span class="say">"Give me 10 possible angles for a project on climate and farming. I'll pick one and research it."</span></li>
-                <li><strong>Check my understanding.</strong> <span class="say">"Here's my explanation of how vaccines work. What did I get wrong or leave out?"</span></li>
-                <li><strong>Practice a language.</strong> <span class="say">"Chat with me in simple Spanish about weekend plans. Correct my mistakes after each reply."</span></li>
+                <li><strong>Explain a concept at my level.</strong> <span class="say">“Explain supply and demand for a 10th grader, with a real-world example.”</span></li>
+                <li><strong>Quiz me.</strong> <span class="say">“Give me 5 practice questions on the French Revolution. Wait for my answers.”</span></li>
+                <li><strong>Give feedback without rewriting.</strong> <span class="say">“Point out where my argument is weakest. Don’t rewrite anything.”</span></li>
+                <li><strong>Make a study plan.</strong> <span class="say">“My chemistry test is in 4 days and I have 45 minutes a night. Make a review schedule.”</span></li>
+                <li><strong>Brainstorm.</strong> <span class="say">“Give me 10 possible angles for a project on climate and farming. I’ll pick one and research it.”</span></li>
+                <li><strong>Check my understanding.</strong> <span class="say">“Here’s my explanation of how vaccines work. What did I get wrong or leave out?”</span></li>
+                <li><strong>Practice a language.</strong> <span class="say">“Chat with me in simple Spanish about weekend plans. Correct my mistakes after each reply.”</span></li>
               </ul>
             </section>
             <section class="zone no">
@@ -215,18 +311,25 @@
 
           <h3>Four habits of an honest AI user</h3>
           <ol>
-            <li><strong>Follow your teacher's policy.</strong> Rules can change from class to class and even from assignment to assignment. If the rule isn't clear, ask before you use AI, not after.</li>
+            <li><strong>Follow your teacher’s policy.</strong> Rules can change from class to class and even from assignment to assignment. If the rule isn’t clear, ask before you use AI, not after.</li>
             <li><strong>Verify facts.</strong> Check names, dates, numbers, quotes, and sources against a trusted source.</li>
             <li><strong>Keep your own voice.</strong> Your ideas and your words are what your teacher wants to see. Use AI feedback to make your own choices, not to replace them.</li>
-            <li><strong>Disclose your use.</strong> Say which tool you used and how. For example: <span class="say">"I used a chat assistant to quiz me on vocabulary and to give feedback on my outline. All of the writing is my own."</span></li>
+            <li><strong>Disclose your use.</strong> Say which tool you used and how. Style guides such as APA encourage writers to be open about any AI use.<sup class="cite"><a href="#m2-ref-8" id="m2-cite-8a">8</a></sup> For example: <span class="say">“I used a chat assistant to quiz me on vocabulary and to give feedback on my outline. All of the writing is my own.”</span></li>
           </ol>
-          <div class="callout"><strong>Quick gut check:</strong> Could I explain this work to my teacher with the AI closed? Would I be comfortable showing exactly how I used it? If either answer is no, rethink your plan. You'll go deeper on these questions in <a href="module3.html">Module 3</a>.</div>
-          <button class="btn mark-done" data-mark="m2-l3">Mark section complete</button>
+          <aside class="note"><b>Quick gut check:</b> Could I explain this work to my teacher with the AI closed? Would I be comfortable showing exactly how I used it? If either answer is no, rethink your plan. You’ll go deeper on these questions in <a href="module3.html">Module 3</a>.</aside>
+
+          <div class="takeaways"><h3>Key takeaways</h3><ul>
+            <li>Before you use AI, ask “Will I still learn this?”</li>
+            <li>Letting AI give you the answers can raise your practice scores and still lower your test scores.</li>
+            <li>Follow your teacher’s policy, verify facts, keep your own voice, and disclose your use.</li>
+          </ul></div>
+          <div class="check" data-check="m2-l3"></div>
+          <button class="btn mark-done" data-mark="m2-l3">Mark lesson complete</button>
         </article>
 
         <!-- ===== Activity ===== -->
-        <article class="card lesson" id="demo">
-          <p class="lesson-num">Activity &middot; +50 XP</p>
+        <article class="lesson" id="demo">
+          <p class="lesson-kicker">Activity, worth 50 XP</p>
           <h2>Prompt Builder</h2>
           <p>Practice the CRISP method. Pick a school task, fill in each part, and watch your prompt come together. Then score it. Reach <strong>80 or higher</strong> to complete the activity.</p>
           <p class="pb-note">No AI is used here. A set of simple word rules checks your prompt right in your browser, and nothing you type is sent anywhere.</p>
@@ -307,26 +410,40 @@
 
             <details class="pb-rubric">
               <summary>How is my prompt scored?</summary>
-              <p>Each CRISP part is worth up to 20 points, for 100 total. A <strong>specific word</strong> is a word with 3 or more letters (or any number) that isn't filler like "the," "and," "stuff," or "something." Repeated words only count once.</p>
+              <p>Each CRISP part is worth up to 20 points, for 100 total. A <strong>specific word</strong> is a real word the checker knows, with 3 or more letters (or any number), that isn’t filler like “the,” “and,” “stuff,” or “something.” Repeated words only count once, and made-up or random words never count.</p>
               <div id="pbRubric"></div>
               <p><strong>Every part counts:</strong> If any part earns fewer than 10 of its 20 points, your score is capped at 70. A CRISP prompt needs all five parts.</p>
-              <p><strong>Ethics check:</strong> If your prompt asks the AI to do the assignment for you (like "write my essay" or "do my homework for me"), your score is capped at 40, no matter what else you wrote.</p>
-              <p><strong>Keep in mind:</strong> This checker only looks for words and patterns. It can't judge your ideas the way a teacher can. A high score means your prompt has all five parts, not that it's perfect.</p>
+              <p><strong>Ethics check:</strong> If your prompt asks the AI to do the assignment for you (like “write my essay” or “do my homework for me”), your score is capped at 40, no matter what else you wrote.</p>
+              <p><strong>Keep in mind:</strong> This checker only looks for words and patterns. It can’t judge your ideas the way a teacher can. A high score means your prompt has all five parts, not that it’s perfect.</p>
             </details>
           </div>
         </article>
 
         <!-- ===== Quiz ===== -->
-        <article class="card lesson" id="quiz">
-          <p class="lesson-num">Quiz &middot; up to 100 XP</p>
-          <h2>Module 2 Quiz</h2>
+        <article class="lesson" id="quiz">
+          <p class="lesson-kicker">Quiz, worth up to 100 XP</p>
+          <h2>Module 2 quiz</h2>
           <p>Score at least 4 out of 5 to earn the <strong>Prompt Pro</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
 
+        <section class="refs" id="m2-refs" aria-labelledby="m2-refs-h">
+          <h2 id="m2-refs-h">References</h2>
+          <ol>
+            <li id="m2-ref-1">Anthropic. (n.d.). <em>Consumer terms of service</em>. Retrieved December 11, 2026, from <a href="https://www.anthropic.com/legal/consumer-terms">https://www.anthropic.com/legal/consumer-terms</a> <a class="backref" href="#m2-cite-1a">Back to text<span class="sr-only"> for source 1</span></a></li>
+            <li id="m2-ref-2">OpenAI. (n.d.). <em>Terms of use</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/terms-of-use/">https://openai.com/policies/terms-of-use/</a> <a class="backref" href="#m2-cite-2a">Back to text<span class="sr-only"> for source 2</span></a></li>
+            <li id="m2-ref-3">Google. (2024). <em>Gemini for Google Workspace prompting guide 101: A quick-start handbook for effective prompts</em>. <a href="https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf">https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf</a> <a class="backref" href="#m2-cite-3a">Back to text<span class="sr-only"> for source 3</span></a></li>
+            <li id="m2-ref-4">OpenAI. (n.d.). <em>Best practices for prompt engineering with the OpenAI API</em>. OpenAI Help Center. Retrieved December 11, 2026, from <a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api</a> <a class="backref" href="#m2-cite-4a">Back to text<span class="sr-only"> for source 4</span></a></li>
+            <li id="m2-ref-5">Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. <em>Scientific Reports, 13</em>, Article 14045. <a href="https://doi.org/10.1038/s41598-023-41032-5">https://doi.org/10.1038/s41598-023-41032-5</a> <a class="backref" href="#m2-cite-5a">Back to text<span class="sr-only"> for source 5</span></a></li>
+            <li id="m2-ref-6">OpenAI. (n.d.). <em>How your data is used to improve model performance</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/">https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/</a> <a class="backref" href="#m2-cite-6a">Back to text<span class="sr-only"> for source 6</span></a></li>
+            <li id="m2-ref-7">Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakc&#305;, &Ouml;., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences, 122</em>(26), Article e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a> <a class="backref" href="#m2-cite-7a">Back to text<span class="sr-only"> for source 7</span></a></li>
+            <li id="m2-ref-8">McAdoo, T., Denneny, S., &amp; Lee, C. (2025, September 9). <em>Citing generative AI in APA Style: Part 1&mdash;Reference formats</em>. APA Style Blog. <a href="https://apastyle.apa.org/blog/cite-generative-ai-references">https://apastyle.apa.org/blog/cite-generative-ai-references</a> <a class="backref" href="#m2-cite-8a">Back to text<span class="sr-only"> for source 8</span></a></li>
+          </ol>
+        </section>
+
         <nav class="next-prev" aria-label="Module navigation">
-          <a class="btn secondary" href="module1.html">&larr; AI Fundamentals</a>
-          <a class="btn" href="module3.html">Next: Ethical AI Use &rarr;</a>
+          <a class="btn secondary" href="module1.html">Back: AI Fundamentals</a>
+          <a class="btn" href="module3.html">Next module: Ethical AI Use</a>
         </nav>
       </div>
     </div>
@@ -337,7 +454,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="30" height="30">NeuralPath</div>
           <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
         </div>
         <nav aria-label="Modules">
@@ -358,14 +475,16 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
-        <span>Hand-coded HTML, CSS and JavaScript</span>
+        <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
+        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>
   <!--FOOTER:end-->
 
+  <script src="js/sfx.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/checks.js"></script>
   <script src="js/prompt-builder.js"></script>
   <script src="js/module2.js"></script>
 </body>

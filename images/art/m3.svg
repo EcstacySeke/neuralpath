@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="art-m3-title art-m3-desc" class="m3-art">
+<title id="art-m3-title">Fair, fact-checked and honest</title>
+<desc id="art-m3-desc">Illustration of ethical AI use. In the center, a balance scale holds a blueberry and a strawberry perfectly level, which stands for fairness. On the right, a large magnifying glass leans on a document full of check marks, which stands for fact-checking. On the left, a small tag that reads cited stands for honesty about where words and ideas come from.</desc>
+<style>
+.m3-t{font-size:24px;font-weight:700;fill:#1a1817}
+</style>
+<path d="M147.78 358A162 162 0 1 1 296.22 358Z" fill="#e47b9c"/>
+<rect x="18" y="362" width="524" height="30" rx="6" fill="#e47b9c" stroke="#1a1817" stroke-width="3"/>
+<rect x="8" y="350" width="544" height="16" rx="6" fill="#f6d3de" stroke="#1a1817" stroke-width="3"/>
+<path d="M186 330H258L276 358H168Z" fill="#ffffff"/>
+<path d="M236 330H258L276 358H244Z" fill="#f6d3de"/>
+<path d="M186 330H258L276 358H168Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<rect x="214" y="108" width="16" height="222" fill="#ffffff" stroke="#1a1817" stroke-width="3"/>
+<rect x="223" y="110" width="5.5" height="218" fill="#f6d3de"/>
+<rect x="198" y="318" width="48" height="12" rx="3" fill="#ffffff" stroke="#1a1817" stroke-width="3"/>
+<path d="M102 110L50.0 236M102 110L154.0 236" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round"/><circle cx="102" cy="212" r="29" fill="#0d7680" stroke="#1a1817" stroke-width="3"/><path d="M105.53 188.3L106.86 194.29L112.89 195.41L107.6 198.52L108.4 204.6L103.81 200.54L98.28 203.18L100.72 197.55L96.5 193.11L102.6 193.69Z" fill="#1a1817"/><ellipse cx="87.5" cy="210.55" rx="3.77" ry="7.54" transform="rotate(20 87.5 210.55)" fill="#d6ecee"/><path d="M46.0 236H158.0A56.0 28 0 0 1 46.0 236Z" fill="#d6ecee"/><path d="M58.0 242Q68.0 256 86.0 260" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M46.0 236H158.0A56.0 28 0 0 1 46.0 236Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><circle cx="102" cy="108" r="5" fill="#ffffff" stroke="#1a1817" stroke-width="2.5"/>
+<path d="M342 110L290.0 236M342 110L394.0 236" fill="none" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(342 208) rotate(0)"><path d="M0 -19.32C8.28 -26.68 28.52 -23 28.52 -5.52C28.52 11.04 11.04 25.76 0 34.04C-11.04 25.76 -28.52 11.04 -28.52 -5.52C-28.52 -23 -8.28 -26.68 0 -19.32Z" fill="#990f3d" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-12.88" cy="-5.52" rx="1.56" ry="2.58" transform="rotate(-20 -12.88 -5.52)" fill="#ffe3dc"/><ellipse cx="7.36" cy="-9.2" rx="1.56" ry="2.58" transform="rotate(15 7.36 -9.2)" fill="#ffe3dc"/><ellipse cx="-3.68" cy="7.36" rx="1.56" ry="2.58" transform="rotate(-5 -3.68 7.36)" fill="#ffe3dc"/><ellipse cx="13.8" cy="6.44" rx="1.56" ry="2.58" transform="rotate(25 13.8 6.44)" fill="#ffe3dc"/><ellipse cx="-14.72" cy="11.04" rx="1.56" ry="2.58" transform="rotate(-30 -14.72 11.04)" fill="#ffe3dc"/><path d="M0 -19.32L-17.48 -22.08L-8.28 -26.68L-11.96 -35.88L-0.92 -28.52L7.36 -36.8L7.36 -27.6L18.4 -24.84Z" fill="#0d7680" stroke="#1a1817" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -29.44L1.84 -38.64" stroke="#1a1817" stroke-width="2.5" stroke-linecap="round" fill="none"/></g><path d="M286.0 236H398.0A56.0 28 0 0 1 286.0 236Z" fill="#d6ecee"/><path d="M298.0 242Q308.0 256 326.0 260" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M286.0 236H398.0A56.0 28 0 0 1 286.0 236Z" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/><circle cx="342" cy="108" r="5" fill="#ffffff" stroke="#1a1817" stroke-width="2.5"/>
+<rect x="88" y="94" width="268" height="13" rx="6.5" fill="#ffffff" stroke="#1a1817" stroke-width="3"/>
+<circle cx="222" cy="100" r="13" fill="#f2a65a" stroke="#1a1817" stroke-width="3"/>
+<path d="M222 87L222 70" stroke="#1a1817" stroke-width="3" stroke-linecap="round"/>
+<circle cx="222" cy="66" r="6" fill="#f2a65a" stroke="#1a1817" stroke-width="3"/>
+<circle cx="222" cy="100" r="3.5" fill="#1a1817"/>
+<path d="M430 196H506L530 220V358H424V202A6 6 0 0 1 430 196Z" fill="#ffffff" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M506 196V220H530Z" fill="#f6d3de" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<path d="M440 220H482" stroke="#1a1817" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 254l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 254H514" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 282l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 282H500" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 310l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 310H514" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 338l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 338H500" stroke="#e47b9c" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(460 284) rotate(140.63)"><rect x="38" y="-9" width="22" height="18" rx="3" fill="#f7e3cf" stroke="#1a1817" stroke-width="3"/><rect x="58" y="-11" width="46.895986045035514" height="22" rx="11" fill="#0d7680" stroke="#1a1817" stroke-width="3"/></g>
+<circle cx="460" cy="284" r="40" fill="#d6ecee"/>
+<path d="M444 286l10 10l20 -22" fill="none" stroke="#0d7680" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M436 272A28 28 0 0 1 452 258" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="460" cy="284" r="40" fill="none" stroke="#f2a65a" stroke-width="9"/>
+<circle cx="460" cy="284" r="45" fill="none" stroke="#1a1817" stroke-width="3"/>
+<circle cx="460" cy="284" r="35" fill="none" stroke="#1a1817" stroke-width="3"/>
+<path d="M48 316H136a6 6 0 0 1 6 6V352a6 6 0 0 1 -6 6H48L30 339Z" fill="#ffe3dc" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="46" cy="339" r="4.5" fill="#e47b9c" stroke="#1a1817" stroke-width="2.5"/>
+<text class="m3-t" x="97" y="347" text-anchor="middle">cited</text>
+</svg>

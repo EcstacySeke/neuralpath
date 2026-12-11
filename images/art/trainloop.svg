@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 258" role="img" aria-labelledby="tl-title tl-desc" class="tl-art art-lg">
+<title id="tl-title">The training loop</title>
+<desc id="tl-desc">The training loop, a cycle of four steps. 1. Guess: make a prediction. 2. Check the guess against the right answer. 3. Adjust to be less wrong. 4. Repeat millions of times, going back to step 1 each time. The finished pattern is called a model.</desc>
+<style>
+.tl-box{fill:var(--teal-t,#d6ecee);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.tl-key{fill:var(--m1,#0d7680);stroke:var(--ink,#1a1817);stroke-width:2.5}
+.tl-deep{fill:var(--teal-d,#08535a)}
+.tl-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tl-hd{fill:var(--ink,#1a1817);stroke:var(--ink,#1a1817);stroke-width:1;stroke-linejoin:round}
+
+.tl-t,.tl-s,.tl-c,.tl-w{font-style:normal;dominant-baseline:central}
+.tl-t,.tl-s{fill:var(--ink,#1a1817)}
+.tl-t{font-size:17px;font-weight:700}
+.tl-s{font-size:15px;font-weight:400}
+.tl-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
+.tl-c{font-size:15px;fill:var(--ink-2,#574b47);dominant-baseline:auto}
+@media (max-width:600px){.tl-t{font-size:26px}.tl-s,.tl-c{font-size:24px}.tl-w{font-size:26px}}
+</style>
+<rect class="tl-box" x="2" y="2" width="296" height="82" rx="8"/>
+<text class="tl-t" x="22" y="30">1. Guess</text>
+<text class="tl-s" x="22" y="59">make a prediction</text>
+<rect class="tl-box" x="342" y="2" width="296" height="82" rx="8"/>
+<text class="tl-t" x="362" y="30">2. Check</text>
+<text class="tl-s" x="362" y="59">against the right answer</text>
+<rect class="tl-box" x="342" y="126" width="296" height="82" rx="8"/>
+<text class="tl-t" x="362" y="154">3. Adjust</text>
+<text class="tl-s" x="362" y="183">to be less wrong</text>
+<rect class="tl-deep" x="0.75" y="128.75" width="298.5" height="84.5" rx="9.25"/>
+<rect class="tl-key" x="2" y="126" width="296" height="82" rx="8"/>
+<text class="tl-w" x="22" y="153">4. Repeat</text>
+<text class="tl-w" x="22" y="183">millions of times</text>
+<path class="tl-ln" d="M303 43H330M490 89V115M337 167H311M150 121V96"/>
+<path class="tl-hd" d="M339.5 43L326.5 36L330.5 43L326.5 50Z"/>
+<path class="tl-hd" d="M490 123.5L497 110.5L490 114.5L483 110.5Z"/>
+<path class="tl-hd" d="M302.5 167L315.5 174L311.5 167L315.5 160Z"/>
+<path class="tl-hd" d="M150 86.5L143 99.5L150 95.5L157 99.5Z"/>
+<text class="tl-c" x="2" y="246">The finished pattern is called a model.</text>
+</svg>

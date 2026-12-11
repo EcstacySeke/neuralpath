@@ -3,166 +3,255 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Module 1: What Is AI? | NeuralPath</title>
-  <meta name="description" content="Module 1: learn what artificial intelligence is, the types of AI, and where you use it every day.">
+  <title>Module 1: AI Fundamentals | NeuralPath</title>
+  <meta name="description" content="Module 1: what AI is, how machine learning works, and how chatbots generate answers. Train your own AI model in the browser.">
+  <!--HEAD:start-->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#312e81">
+  <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/module1.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuralPath">
+  <meta property="og:title" content="Module 1: AI Fundamentals | NeuralPath">
+  <meta property="og:description" content="Module 1: what AI is, how machine learning works, and how chatbots generate answers. Train your own AI model in the browser.">
+  <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/module1.html">
+  <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <!--HEAD:end-->
 </head>
 <body data-module="m1">
+  <!--HEADER:start-->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html" aria-current="page">1. What Is AI?</a></li>
-          <li><a href="module2.html">2. How AI Learns</a></li>
-          <li><a href="module3.html">3. Using AI Responsibly</a></li>
-          <li><a href="progress.html">My Badges</a></li>
+          <li><a href="module1.html" aria-current="page">1. AI Fundamentals</a></li>
+          <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+          <li><a href="module3.html">3. Ethical AI Use</a></li>
+          <li><a href="progress.html">Dashboard</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <!--HEADER:end-->
 
   <main id="main">
-    <section class="module-hero">
-      <div class="wrap">
-        <p>Module 1 of 3</p>
-        <h1>What Is AI?</h1>
-        <p>About 15 minutes. Finish all 5 steps to earn the <strong>AI Spotter</strong> badge.</p>
+    <section class="module-hero m1">
+      <div class="wrap module-hero-inner">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Module 1</nav>
+          <p class="eyebrow">Module 1 of 3 &middot; About 20 minutes</p>
+          <h1>AI Fundamentals</h1>
+          <p>What AI really is, how machines learn from data, and why chatbots sound so smart. Earn XP for every step, then pass the quiz to unlock the <strong>Model Trainer</strong> badge.</p>
+          <div class="hero-progress">
+            <div class="progress on-dark thin" role="progressbar" aria-label="Module 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m1"><span data-module-bar="m1"></span></div>
+            <span data-module-status="m1">Not started</span>
+          </div>
+        </div>
+        <img class="module-art" src="images/module1.svg" alt="" width="170" height="170">
       </div>
     </section>
 
     <div class="wrap module-layout">
       <aside class="steps card" aria-label="Module steps">
+        <p class="steps-title">Your steps</p>
         <ol>
-          <li data-step="m1-l1"><a href="#m1-l1"><span class="dot"></span>Defining AI</a></li>
-          <li data-step="m1-l2"><a href="#m1-l2"><span class="dot"></span>Types of AI</a></li>
-          <li data-step="m1-l3"><a href="#m1-l3"><span class="dot"></span>AI in your day</a></li>
-          <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: AI or Not?</a></li>
+          <li data-step="m1-l1"><a href="#m1-l1"><span class="dot"></span>What AI is (and isn't)</a></li>
+          <li data-step="m1-l2"><a href="#m1-l2"><span class="dot"></span>How AI learns</a></li>
+          <li data-step="m1-l3"><a href="#m1-l3"><span class="dot"></span>How chatbots work</a></li>
+          <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: Train an AI</a></li>
           <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
         </ol>
+        <p class="steps-xp">Module XP: <strong data-module-xp>0</strong> / 210</p>
       </aside>
 
-      <div>
+      <div class="module-content">
         <article class="card lesson" id="m1-l1">
-          <h2>Lesson 1: Defining AI</h2>
-          <p><strong>Artificial intelligence (AI)</strong> is technology that lets computers do tasks that normally need human thinking, like recognizing faces, understanding speech, making predictions, or writing text.</p>
-          <p>The key difference between AI and a regular program is <em>how it gets its rules</em>:</p>
-          <ul>
-            <li><strong>Regular program:</strong> a person writes every rule. "If the temperature is over 75, turn on the AC."</li>
-            <li><strong>AI (machine learning):</strong> the computer finds its own patterns from lots of examples. Show it 10,000 photos labeled "cat" or "dog," and it figures out how to tell them apart.</li>
-          </ul>
-          <div class="callout"><strong>Remember:</strong> AI doesn't "think" or "understand" like a person. It finds patterns in data and uses them to make its best guess.</div>
+          <p class="lesson-num">Lesson 1</p>
+          <h2>What AI Is (and Isn't)</h2>
+          <p><strong>Artificial intelligence (AI)</strong> is technology that lets computers do tasks that usually need human thinking: recognizing faces, understanding speech, translating languages, making predictions, or writing text.</p>
+          <p>The big difference between AI and a regular program is <em>where the rules come from</em>.</p>
+          <figure class="diagram">
+            <img src="images/rules-vs-ml.svg" width="680" height="250" alt="Regular program: a person gives the computer rules plus data, and it produces answers. Machine learning: you give the computer data plus the right answers, and training produces the rules, called a model.">
+          </figure>
+          <div class="compare">
+            <div class="compare-col">
+              <h3>Regular program</h3>
+              <p>A person writes every rule.</p>
+              <p class="example">"If the temperature is over 75&deg;F, turn on the AC."</p>
+            </div>
+            <div class="compare-col highlight">
+              <h3>Machine learning</h3>
+              <p>The computer finds its own rules from thousands of examples.</p>
+              <p class="example">Show it 10,000 photos labeled "cat" or "dog" and it learns to tell them apart.</p>
+            </div>
+          </div>
+          <h3>Types of AI you'll hear about</h3>
+          <div class="type-cards">
+            <div class="type-card">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
+              <h4>Narrow AI</h4>
+              <p>Very good at one specific task. All AI that exists today is narrow AI.</p>
+              <span class="eg">Spam filters, face unlock</span>
+            </div>
+            <div class="type-card">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 32l9-10 7 6 13-16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 12h7v7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h4>Predictive AI</h4>
+              <p>Uses past data to predict what happens next.</p>
+              <span class="eg">Weather forecasts, video recommendations</span>
+            </div>
+            <div class="type-card">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l3.5 9.5L33 17l-9.5 3.5L20 30l-3.5-9.5L7 17l9.5-3.5z" fill="currentColor"/><path d="M32 26l1.5 4 4 1.5-4 1.5L32 37l-1.5-4-4-1.5 4-1.5z" fill="currentColor"/></svg>
+              <h4>Generative AI</h4>
+              <p>Creates new text, images, audio, or code from patterns it learned.</p>
+              <span class="eg">Chatbots, image generators</span>
+            </div>
+            <div class="type-card dashed">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="24" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3"/><circle cx="16" cy="22" r="2.5" fill="currentColor"/><circle cx="24" cy="22" r="2.5" fill="currentColor"/><path d="M20 12V6" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="5" r="2.5" fill="currentColor"/></svg>
+              <h4>General AI (AGI)</h4>
+              <p>A hypothetical AI that could learn any task a human can. It does not exist yet.</p>
+              <span class="eg">Science fiction (for now)</span>
+            </div>
+          </div>
+
+          <div class="quick-check" id="sorter-box">
+            <h3>Quick check: AI or not?</h3>
+            <p>Does each technology learn from data, or just follow fixed rules a person wrote?</p>
+            <div id="sorter"></div>
+            <div class="dots" id="sortDots" aria-hidden="true"></div>
+            <p class="feedback" id="sortScore" aria-live="polite"></p>
+          </div>
           <button class="btn mark-done" data-mark="m1-l1">Mark section complete</button>
         </article>
 
         <article class="card lesson" id="m1-l2">
-          <h2>Lesson 2: Types of AI</h2>
-          <div class="table-scroll"><table class="simple">
-            <thead><tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">Example</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Narrow AI</strong></td><td>Very good at one specific task. All AI that exists today is narrow AI.</td><td>Spam filters, face unlock, chess engines</td></tr>
-              <tr><td><strong>Generative AI</strong></td><td>Creates new content like text, images, music, or code, based on patterns it learned.</td><td>Chatbots, image generators</td></tr>
-              <tr><td><strong>Predictive AI</strong></td><td>Uses past data to predict what will happen next.</td><td>Weather forecasts, "you might also like" suggestions</td></tr>
-              <tr><td><strong>General AI (AGI)</strong></td><td>A hypothetical AI that could learn any task a human can. It does not exist yet.</td><td>Science fiction robots</td></tr>
-            </tbody>
-          </table></div>
-          <div class="callout"><strong>Fun fact:</strong> The term "artificial intelligence" was first used in 1956 at a summer workshop at Dartmouth College.</div>
+          <p class="lesson-num">Lesson 2</p>
+          <h2>How AI Learns</h2>
+          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Most AI uses <strong>labeled data</strong>, where each example comes with the right answer, like a photo tagged "dog." The details the AI pays attention to are called <strong>features</strong>, such as a fruit's size or sweetness.</p>
+          <figure class="diagram loop">
+            <img src="images/training-loop.svg" alt="The training loop: 1. Guess, 2. Check against the right answer, 3. Adjust to be less wrong, 4. Repeat millions of times." width="560" height="180">
+          </figure>
+          <p><strong>Training</strong> repeats that loop over and over. The result is a <strong>model</strong>: the set of patterns the AI uses to make predictions on new examples it has never seen.</p>
+          <p>One simple method is <strong>nearest neighbors</strong>: to classify something new, the model finds the most similar examples it has already seen and goes with the majority. You'll train one yourself in the activity below.</p>
+          <p>Bigger AI systems, like the ones that recognize speech or write text, use <strong>neural networks</strong>: layers of connected math "neurons" that adjust millions or billions of connection strengths during training. The idea is the same, just at a much larger scale.</p>
+          <div class="callout"><strong>Garbage in, garbage out:</strong> if the training data is wrong, messy, or missing important examples, the model learns the wrong patterns.</div>
           <button class="btn mark-done" data-mark="m1-l2">Mark section complete</button>
         </article>
 
         <article class="card lesson" id="m1-l3">
-          <h2>Lesson 3: AI in Your Day</h2>
-          <p>You probably use AI dozens of times a day without noticing:</p>
-          <div class="grid-2">
-            <div><h3>On your phone</h3><p>Face unlock, autocorrect, voice assistants, and photo apps that group pictures by person.</p></div>
-            <div><h3>Online</h3><p>Video and music recommendations, search results, and the order of posts in your feed.</p></div>
-            <div><h3>At school</h3><p>Translation tools, grammar checkers, and chatbots that can explain topics.</p></div>
-            <div><h3>In the world</h3><p>Navigation apps that predict traffic, bank fraud alerts, and medical image scans.</p></div>
+          <p class="lesson-num">Lesson 3</p>
+          <h2>Testing, Mistakes, and How Chatbots Work</h2>
+          <p>After training, a model is <strong>tested</strong> on examples it has never seen. That shows whether it learned the real pattern or just memorized answers.</p>
+          <ul>
+            <li><strong>Accuracy</strong> is the percent of test examples it gets right.</li>
+            <li><strong>Overfitting</strong> is when a model memorizes its training data so closely that it does badly on new data, like memorizing a practice test instead of learning the material.</li>
+          </ul>
+          <h3>So how does a chatbot write an answer?</h3>
+          <p>Chatbots run on <strong>large language models (LLMs)</strong>. An LLM was trained on a huge amount of text to do one thing really well: <strong>predict the next word</strong> (technically, the next small chunk of text called a <em>token</em>). It writes an answer one token at a time, each time picking a likely next piece based on everything before it.</p>
+          <div class="token-demo" role="img" aria-label="Example of next-word prediction: after 'The capital of France is', the model rates Paris 92 percent likely, Lyon 3 percent, and 'a' 2 percent.">
+            <span class="tok">The</span><span class="tok">capital</span><span class="tok">of</span><span class="tok">France</span><span class="tok">is</span><span class="tok next">Paris <small>92%</small></span><span class="tok alt">Lyon <small>3%</small></span><span class="tok alt">a <small>2%</small></span>
           </div>
-          <div class="callout"><strong>Think about it:</strong> Which of these did you use today? What data do you think each one learned from?</div>
+          <p class="muted">The percentages above are an illustration of how a model ranks possible next tokens, not real measurements.</p>
+          <p>This is why chatbots are great at fluent writing, but they can also produce answers that <em>sound</em> right and are wrong. They predict likely text; they don't look facts up unless a tool connects them to a search.</p>
+          <div class="callout"><strong>Key idea:</strong> No AI model is 100% accurate. Smart users treat AI output as a first draft to check, not a final answer.</div>
           <button class="btn mark-done" data-mark="m1-l3">Mark section complete</button>
         </article>
 
         <article class="card lesson" id="demo">
-          <h2>Activity: AI or Not?</h2>
-          <p>Decide whether each technology uses AI or just follows fixed rules a person wrote. Get all 8 right to complete the activity.</p>
-          <div id="sorter"></div>
-          <p class="feedback" id="sortScore" aria-live="polite"></p>
+          <p class="lesson-num">Activity &middot; +50 XP</p>
+          <h2>Train an AI Fruit Sorter</h2>
+          <p>Teach a nearest-neighbors model to tell <strong class="c-blue">blueberries (circles)</strong> from <strong class="c-pink">strawberries (diamonds)</strong>. Choose a fruit, then click the chart to add examples. Left to right is <em>size</em>; bottom to top is <em>sweetness</em>. Add at least 4 of each, then press <strong>Train</strong>. No time? Use <strong>Load example data</strong>.</p>
+          <div class="trainer">
+            <div>
+              <canvas id="trainCanvas" width="480" height="480" tabindex="0" role="img" aria-describedby="canvasHelp" aria-label="Training chart with no examples yet."></canvas>
+              <p class="hint" id="canvasHelp">Keyboard: focus the chart, move the cursor with the arrow keys, and press Enter or Space to add the selected fruit. Press B or S to switch fruit.</p>
+              <details class="slider-add">
+                <summary>No mouse? Add examples with sliders</summary>
+                <div class="slider-row">
+                  <label for="sizeIn">Size: <strong id="sizeVal">5</strong> of 10</label>
+                  <input type="range" id="sizeIn" min="1" max="10" value="5">
+                </div>
+                <div class="slider-row">
+                  <label for="sweetIn">Sweetness: <strong id="sweetVal">5</strong> of 10</label>
+                  <input type="range" id="sweetIn" min="1" max="10" value="5">
+                </div>
+                <button type="button" class="btn secondary small" id="addBtn">Add blueberry</button>
+              </details>
+            </div>
+            <div class="controls">
+              <div class="class-pick" role="group" aria-label="Choose fruit to add">
+                <button type="button" class="a" aria-pressed="true" data-class="0"><span class="shape" aria-hidden="true"></span>Blueberry</button>
+                <button type="button" class="b" aria-pressed="false" data-class="1"><span class="shape" aria-hidden="true"></span>Strawberry</button>
+              </div>
+              <button type="button" class="btn" id="trainBtn" aria-disabled="true">Train</button>
+              <button type="button" class="btn secondary" id="testBtn" aria-disabled="true">Test a mystery fruit</button>
+              <button type="button" class="btn secondary" id="sampleBtn">Load example data</button>
+              <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+              <p class="stat" id="counts">Blueberries: 0 | Strawberries: 0</p>
+              <p class="stat" id="acc" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="feedback" id="trainMsg" aria-live="polite"></p>
+          <div class="callout"><strong>Try this:</strong> After training, add a few strawberries in the "wrong" spot. Watch how unusual data changes what the AI learns. That's how biased data creates biased AI, which you'll explore in Module 3.</div>
         </article>
 
         <article class="card lesson" id="quiz">
+          <p class="lesson-num">Quiz &middot; up to 100 XP</p>
           <h2>Module 1 Quiz</h2>
-          <p>Score at least 4 out of 5 to earn the <strong>AI Spotter</strong> badge. You can retry as many times as you want.</p>
+          <p>Score at least 4 out of 5 to earn the <strong>Model Trainer</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
 
         <nav class="next-prev" aria-label="Module navigation">
           <a class="btn secondary" href="index.html">&larr; Home</a>
-          <a class="btn" href="module2.html">Next: How AI Learns &rarr;</a>
+          <a class="btn" href="module2.html">Next: Tools &amp; Techniques &rarr;</a>
         </nav>
       </div>
     </div>
   </main>
 
+  <!--FOOTER:start-->
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
-      <span><a href="about.html">About, sources and credits</a></span>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
+        </div>
+        <nav aria-label="Modules">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="module1.html">1. AI Fundamentals</a></li>
+            <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+            <li><a href="module3.html">3. Ethical AI Use</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <h2>More</h2>
+          <ul>
+            <li><a href="progress.html">Dashboard</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="about.html">About, sources and credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
+        <span>Hand-coded HTML, CSS and JavaScript</span>
+      </div>
     </div>
   </footer>
-
+  <!--FOOTER:end-->
   <script src="js/app.js"></script>
-  <script>
-  (function () {
-    var items = [
-      { t: "A phone that unlocks by recognizing your face", ai: true, why: "It learned the patterns of your face from many images." },
-      { t: "A calculator adding 24 + 18", ai: false, why: "It follows fixed math rules. Nothing is learned." },
-      { t: "A streaming app suggesting a show you might like", ai: true, why: "It predicts what you'll like from your history and millions of other users." },
-      { t: "A microwave timer counting down from 2:00", ai: false, why: "It just counts down. A person programmed every step." },
-      { t: "An email filter that catches new kinds of spam", ai: true, why: "It learned what spam looks like from examples, so it can catch messages it has never seen." },
-      { t: "A traffic light that changes every 60 seconds", ai: false, why: "It runs on a fixed timer, no learning involved." },
-      { t: "A chatbot that writes a poem about your dog", ai: true, why: "Generative AI creates new text from patterns it learned." },
-      { t: "A spreadsheet adding up a column with =SUM()", ai: false, why: "A formula follows exact rules a person wrote." }
-    ];
-    var box = document.getElementById("sorter");
-    var correct = new Set();
-    items.forEach(function (it, i) {
-      var row = document.createElement("div");
-      row.className = "sort-item";
-      row.innerHTML = "<span>" + it.t + "</span><span class=\"choices\" role=\"group\" aria-label=\"AI or not for: " + it.t + "\">" +
-        "<button type=\"button\" data-v=\"1\">AI</button><button type=\"button\" data-v=\"0\">Not AI</button></span>" +
-        "<p class=\"why\" hidden></p>";
-      row.querySelectorAll("button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var ok = (b.getAttribute("data-v") === "1") === it.ai;
-          row.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); });
-          b.classList.add(ok ? "right" : "wrong");
-          var why = row.querySelector(".why");
-          why.hidden = false;
-          why.textContent = (ok ? "Correct! " : "Try again. ") + (ok ? it.why : "");
-          if (ok) correct.add(i); else correct.delete(i);
-          var s = document.getElementById("sortScore");
-          s.textContent = correct.size + " of " + items.length + " correct";
-          s.className = "feedback " + (correct.size === items.length ? "good" : "");
-          if (correct.size === items.length) { s.textContent += ". Activity complete!"; NP.completeDemo("m1"); }
-        });
-      });
-      box.appendChild(row);
-    });
-
-    NP.initQuiz("m1", [
-      { q: "What makes machine learning different from a regular program?", options: ["It runs faster", "It finds its own patterns from examples", "It never makes mistakes", "It doesn't need electricity"], answer: 1, why: "Machine learning learns rules from data instead of having every rule written by a person." },
-      { q: "Which type of AI exists today?", options: ["General AI (AGI)", "Narrow AI", "Conscious AI", "None of these"], answer: 1, why: "All current AI is narrow: it's built for specific tasks." },
-      { q: "A tool that creates a brand-new image from a text description is an example of...", options: ["Generative AI", "A calculator", "Predictive AI only", "A regular program"], answer: 0, why: "Generative AI creates new content like images and text." },
-      { q: "Which of these is NOT AI?", options: ["Face unlock", "Spam filter", "A microwave timer", "Music recommendations"], answer: 2, why: "A timer follows fixed rules and doesn't learn from data." },
-      { q: "Does AI understand things the way people do?", options: ["Yes, exactly like people", "No, it finds patterns in data to make its best guess", "Only on weekends", "Yes, but only chatbots"], answer: 1, why: "AI recognizes patterns. It doesn't have human understanding." }
-    ]);
-  })();
-  </script>
+  <script src="js/trainer.js"></script>
+  <script src="js/module1.js"></script>
 </body>
 </html>

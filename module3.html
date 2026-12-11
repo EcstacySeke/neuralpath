@@ -3,173 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Module 3: Using AI Responsibly | NeuralPath</title>
-  <meta name="description" content="Module 3: learn about AI bias, made-up answers, privacy, and honest AI use.">
+  <title>Module 3: Ethical AI Use | NeuralPath</title>
+  <meta name="description" content="Module 3: AI bias, hallucinations and fact-checking, citing AI honestly, privacy, and deepfakes. Practice making responsible choices.">
+  <!--HEAD:start-->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#312e81">
+  <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/module3.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuralPath">
+  <meta property="og:title" content="Module 3: Ethical AI Use | NeuralPath">
+  <meta property="og:description" content="Module 3: AI bias, hallucinations and fact-checking, citing AI honestly, privacy, and deepfakes. Practice making responsible choices.">
+  <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/module3.html">
+  <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <!--HEAD:end-->
 </head>
 <body data-module="m3">
+  <!--HEADER:start-->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html">1. What Is AI?</a></li>
-          <li><a href="module2.html">2. How AI Learns</a></li>
-          <li><a href="module3.html" aria-current="page">3. Using AI Responsibly</a></li>
-          <li><a href="progress.html">My Badges</a></li>
+          <li><a href="module1.html">1. AI Fundamentals</a></li>
+          <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+          <li><a href="module3.html" aria-current="page">3. Ethical AI Use</a></li>
+          <li><a href="progress.html">Dashboard</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <!--HEADER:end-->
 
   <main id="main">
     <section class="module-hero m3">
-      <div class="wrap">
-        <p>Module 3 of 3</p>
-        <h1>Using AI Responsibly</h1>
-        <p>About 15 minutes. Finish all 5 steps to earn the <strong>Ethics Guardian</strong> badge.</p>
+      <div class="wrap module-hero-inner">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Module 3</nav>
+          <p class="eyebrow">Module 3 of 3 &middot; About 20 minutes</p>
+          <h1>Ethical AI Use</h1>
+          <p>Spot bias, catch made-up answers, cite AI honestly, and protect yourself and others. Earn XP for every step, then pass the quiz to unlock the <strong>Ethics Guardian</strong> badge.</p>
+          <div class="hero-progress">
+            <div class="progress on-dark thin" role="progressbar" aria-label="Module 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m3"><span data-module-bar="m3"></span></div>
+            <span data-module-status="m3">Not started</span>
+          </div>
+        </div>
+        <img class="module-art" src="images/module3.svg" alt="" width="170" height="170">
       </div>
     </section>
 
     <div class="wrap module-layout">
       <aside class="steps card" aria-label="Module steps">
+        <p class="steps-title">Your steps</p>
         <ol>
           <li data-step="m3-l1"><a href="#m3-l1"><span class="dot"></span>Bias and fairness</a></li>
-          <li data-step="m3-l2"><a href="#m3-l2"><span class="dot"></span>When AI makes things up</a></li>
-          <li data-step="m3-l3"><a href="#m3-l3"><span class="dot"></span>Privacy and honesty</a></li>
+          <li data-step="m3-l2"><a href="#m3-l2"><span class="dot"></span>Hallucinations</a></li>
+          <li data-step="m3-l3"><a href="#m3-l3"><span class="dot"></span>Honesty, privacy, deepfakes</a></li>
           <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: What would you do?</a></li>
           <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
         </ol>
+        <p class="steps-xp">Module XP: <strong data-module-xp>0</strong> / 210</p>
       </aside>
 
-      <div>
+      <div class="module-content">
         <article class="card lesson" id="m3-l1">
-          <h2>Lesson 1: Bias and Fairness</h2>
-          <p>AI learns from data made by people, so it can pick up people's unfairness too. This is called <strong>bias</strong>.</p>
-          <p>For example, if a face recognition system is trained mostly on photos of one group of people, it may make more mistakes on everyone else. Researchers have found exactly this problem in real systems.</p>
-          <p>Ways to reduce bias:</p>
+          <p class="lesson-num">Lesson 1</p>
+          <h2>Bias and Fairness</h2>
+          <p>AI learns from data made by people, so it can pick up people's unfairness, or simply miss whole groups of people. When an AI system works better for some groups than others, or treats people unfairly, that is called <strong>bias</strong>.</p>
+          <figure class="diagram">
+            <img src="images/bias-data.svg" width="680" height="270" alt="Illustrated example: training data that is 85 percent Group A and 15 percent Group B produces a model that is 97 percent accurate for Group A but only 68 percent accurate for Group B, because it saw far fewer examples of Group B.">
+            <figcaption>An illustrated example (not real data) of how unbalanced training data leads to uneven accuracy.</figcaption>
+          </figure>
+          <h3>A real case: the Gender Shades study</h3>
+          <p>In 2018, researchers Joy Buolamwini and Timnit Gebru tested commercial face-analysis systems from major tech companies. For lighter-skinned men, the systems were wrong no more than 0.8% of the time. For darker-skinned women, error rates reached as high as 34.7%. One big reason: the photos used to build and test such systems included far fewer darker-skinned faces. After the study was published, several companies updated their systems.</p>
+          <h3>Ways to reduce bias</h3>
           <ul>
             <li>Train on data that includes many different kinds of people and situations.</li>
-            <li>Test how well the AI works for each group, not just on average.</li>
-            <li>Keep humans involved in important decisions like hiring, loans, and medical care.</li>
+            <li>Test how well the AI works for <em>each</em> group, not just on average.</li>
+            <li>Keep humans in charge of important decisions like hiring, loans, grades, and medical care.</li>
+            <li>Let people know when AI is used, and give them a way to question its decisions.</li>
           </ul>
-          <div class="callout"><strong>Remember Module 2:</strong> If the training data is missing examples, the AI will be weaker on those cases.</div>
+          <div class="callout"><strong>Remember Module 1:</strong> garbage in, garbage out. If the training data is missing examples, the AI will be weaker on exactly those cases.</div>
           <button class="btn mark-done" data-mark="m3-l1">Mark section complete</button>
         </article>
 
         <article class="card lesson" id="m3-l2">
-          <h2>Lesson 2: When AI Makes Things Up</h2>
-          <p>Chatbots predict which words are likely to come next. Usually that produces helpful answers, but sometimes they write things that sound confident and are completely wrong, like fake facts, quotes, or sources. This is often called a <strong>hallucination</strong>.</p>
-          <p>How to check an AI answer:</p>
+          <p class="lesson-num">Lesson 2</p>
+          <h2>Hallucinations and Fact-Checking</h2>
+          <p>Chatbots predict which words are likely to come next. Usually that produces helpful answers, but sometimes they write things that sound confident and are completely wrong, like fake facts, quotes, statistics, or sources. This is called a <strong>hallucination</strong>.</p>
+          <h3>A real case: the made-up court cases</h3>
+          <p>In 2023, lawyers in a New York federal case submitted a legal brief that cited several court decisions a chatbot had suggested. The cases did not exist. The judge fined the lawyers $5,000 and the story made national news. Checking each case in a legal database would have caught the problem in minutes.</p>
+          <h3>How to fact-check an AI answer</h3>
+          <figure class="diagram">
+            <img src="images/fact-check.svg" width="680" height="150" alt="Four steps to fact-check an AI answer: 1. Spot the claims. 2. Find a trusted source. 3. Compare the details. 4. Keep, fix, or drop it.">
+          </figure>
           <ol>
-            <li>Look up important facts in a trusted source, like a textbook, a library database, or an official website.</li>
-            <li>Click every link or source it gives. Make sure it's real and says what the AI claims.</li>
-            <li>Be extra careful with numbers, dates, names, and quotes.</li>
+            <li><strong>Spot the claims.</strong> Names, dates, numbers, quotes, and sources are the most likely to be wrong.</li>
+            <li><strong>Find a trusted source.</strong> Use a textbook, your school library's databases, or official sites (like .gov or a museum). Open a new tab and see what <em>other</em> sources say. Fact-checkers call this <em>lateral reading</em>.</li>
+            <li><strong>Compare the details.</strong> Click every link the AI gives. Make sure the source exists and actually says what the AI claims.</li>
+            <li><strong>Keep, fix, or drop it.</strong> Only use what you could confirm.</li>
           </ol>
           <div class="callout"><strong>Rule of thumb:</strong> Treat AI like a helpful classmate, not an encyclopedia. Double-check anything that matters.</div>
           <button class="btn mark-done" data-mark="m3-l2">Mark section complete</button>
         </article>
 
         <article class="card lesson" id="m3-l3">
-          <h2>Lesson 3: Privacy and Honest Use</h2>
-          <h3>Protect your privacy</h3>
-          <p>What you type into an AI tool may be stored and used to improve it. Never share passwords, your home address, phone number, or private details about other people.</p>
-          <h3>Use AI honestly</h3>
-          <ul>
-            <li>Follow your teacher's rules for each assignment. Some allow AI and some don't.</li>
-            <li>When AI is allowed, say how you used it, the same way you'd cite a source.</li>
-            <li>Use AI to help you learn, like explaining a topic or quizzing you, not to do the thinking for you.</li>
-          </ul>
-          <h3>Watch for fakes</h3>
-          <p>AI can create realistic fake photos, voices, and videos called <strong>deepfakes</strong>. Before you share something shocking, check where it came from.</p>
+          <p class="lesson-num">Lesson 3</p>
+          <h2>Honesty, Privacy, and Deepfakes</h2>
+          <h3>Be open about how you used AI</h3>
+          <p>Your teacher decides whether AI is allowed on an assignment, and the rules can be different for every class. When AI is allowed, be honest about how you used it, the same way you cite a book or website. Many teachers ask for a short <strong>AI use statement</strong>:</p>
+          <p class="example">"I used Claude to quiz me on vocabulary and to suggest ways to organize my outline. All of the research and writing are my own."</p>
+          <p>If you quote or use something an AI generated, cite it. Here is the basic pattern from two common styles (always use the style your teacher asks for):</p>
+          <div class="compare">
+            <div class="compare-col">
+              <h3>MLA style</h3>
+              <p class="example">"Your prompt" prompt. <em>Tool name</em>, version, Company, date you used it, web address.</p>
+              <p>"Quiz me on the causes of World War I" prompt. <em>Claude</em>, Opus 5.5 version, Anthropic, 11 Dec. 2026, claude.ai.</p>
+            </div>
+            <div class="compare-col">
+              <h3>APA style</h3>
+              <p class="example">Company. (Year). <em>Tool name</em> (Version) [Large language model]. Web address</p>
+              <p>Anthropic. (2026). <em>Claude</em> (Opus 5.5 version) [Large language model]. https://claude.ai</p>
+            </div>
+          </div>
+          <h3>Protect your privacy (and other people's)</h3>
+          <p>What you type or upload into an AI tool may be stored and used to improve it. Never share passwords, your home address, phone number, school ID, or private details or photos of other people. Use school-approved tools when your school provides them.</p>
+          <h3>Watch for deepfakes, and never make them</h3>
+          <p>AI can create realistic fake photos, voices, and videos called <strong>deepfakes</strong>. Before you believe or share something shocking, check where it came from and whether trusted news sources confirm it. Never create fake images or audio of real people. It can seriously hurt them, and some deepfakes are illegal. For example, a 2025 federal law (the TAKE IT DOWN Act) makes it a crime to post AI-generated intimate images of real people without their consent.</p>
+          <div class="callout tip"><strong>Bigger questions to think about:</strong> Who should get credit when AI is trained on artists' and writers' work? How much energy and water should be used to run AI data centers? Which jobs should AI help with, and which decisions should always stay with people? There are no simple answers, but informed citizens should be part of the conversation.</div>
           <button class="btn mark-done" data-mark="m3-l3">Mark section complete</button>
         </article>
 
         <article class="card lesson" id="demo">
-          <h2>Activity: What Would You Do?</h2>
-          <p>Pick the most responsible choice for each situation. Answer all 4 correctly to complete the activity.</p>
+          <p class="lesson-num">Activity &middot; +50 XP</p>
+          <h2>What Would You Do?</h2>
+          <p>Pick the most responsible choice for each situation. Handle all 6 correctly to complete the activity.</p>
           <div id="scenarios"></div>
+          <div class="dots" id="scenDots" aria-hidden="true"></div>
           <p class="feedback" id="scenScore" aria-live="polite"></p>
         </article>
 
         <article class="card lesson" id="quiz">
+          <p class="lesson-num">Quiz &middot; up to 100 XP</p>
           <h2>Module 3 Quiz</h2>
-          <p>Score at least 4 out of 5 to earn the <strong>Ethics Guardian</strong> badge.</p>
+          <p>Score at least 4 out of 5 to earn the <strong>Ethics Guardian</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
 
         <nav class="next-prev" aria-label="Module navigation">
-          <a class="btn secondary" href="module2.html">&larr; How AI Learns</a>
-          <a class="btn" href="progress.html">See my badges &rarr;</a>
+          <a class="btn secondary" href="module2.html">&larr; Tools &amp; Techniques</a>
+          <a class="btn" href="progress.html">See my dashboard &rarr;</a>
         </nav>
       </div>
     </div>
   </main>
 
+  <!--FOOTER:start-->
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
-      <span><a href="about.html">About, sources and credits</a></span>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
+        </div>
+        <nav aria-label="Modules">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="module1.html">1. AI Fundamentals</a></li>
+            <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+            <li><a href="module3.html">3. Ethical AI Use</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <h2>More</h2>
+          <ul>
+            <li><a href="progress.html">Dashboard</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="about.html">About, sources and credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
+        <span>Hand-coded HTML, CSS and JavaScript</span>
+      </div>
     </div>
   </footer>
-
+  <!--FOOTER:end-->
   <script src="js/app.js"></script>
-  <script>
-  (function () {
-    var scenarios = [
-      { s: "A chatbot gives you a great quote for your essay and says it's from a famous scientist.",
-        o: ["Paste it in. The AI said who said it.", "Search for the quote in a trusted source before using it.", "Change a few words so it's yours."],
-        a: 1, why: "AI can invent quotes. Always verify before you use one." },
-      { s: "An AI homework helper asks for your full name, school, and home address to \"personalize\" answers.",
-        o: ["Give it everything. It's just a tool.", "Give only your address.", "Don't share it. The tool doesn't need personal details to help."],
-        a: 2, why: "Protect personal information. A homework tool doesn't need your address." },
-      { s: "Your teacher allows AI for brainstorming on a project, and you used it to come up with ideas.",
-        o: ["Mention how you used AI, like you'd cite a source.", "Hide it so your project looks more original.", "Let the AI write the whole final project too."],
-        a: 0, why: "Being open about AI use is honest and follows the assignment rules." },
-      { s: "A shocking video of a celebrity saying something awful is going viral.",
-        o: ["Share it right away before it gets taken down.", "Check whether trusted news sources confirm it. It could be a deepfake.", "Comment on it to tell everyone it's true."],
-        a: 1, why: "Deepfakes look real. Check the source before you believe or share." }
-    ];
-    var box = document.getElementById("scenarios");
-    var right = new Set();
-    scenarios.forEach(function (sc, i) {
-      var d = document.createElement("div");
-      d.className = "card scenario";
-      d.style.boxShadow = "none"; d.style.border = "2px solid #e3e6f0";
-      d.innerHTML = "<h3>Situation " + (i + 1) + "</h3><p>" + sc.s + "</p><div class=\"opts\"></div><p class=\"feedback\" aria-live=\"polite\"></p>";
-      var opts = d.querySelector(".opts"), fb = d.querySelector(".feedback");
-      sc.o.forEach(function (txt, j) {
-        var b = document.createElement("button");
-        b.type = "button"; b.textContent = txt;
-        b.addEventListener("click", function () {
-          opts.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); });
-          if (j === sc.a) {
-            b.classList.add("right"); fb.className = "feedback good"; fb.textContent = "Good choice! " + sc.why; right.add(i);
-          } else {
-            b.classList.add("wrong"); fb.className = "feedback bad"; fb.textContent = "Think again. Which choice protects you and others?"; right.delete(i);
-          }
-          var s = document.getElementById("scenScore");
-          s.textContent = right.size + " of " + scenarios.length + " situations handled responsibly";
-          if (right.size === scenarios.length) { s.className = "feedback good"; s.textContent += ". Activity complete!"; NP.completeDemo("m3"); }
-        });
-        opts.appendChild(b);
-      });
-      box.appendChild(d);
-    });
-
-    NP.initQuiz("m3", [
-      { q: "Why can AI systems be biased?", options: ["Computers are always unfair", "They learn from data that can reflect human unfairness or be missing groups", "Bias is added on purpose by all companies", "AI is never biased"], answer: 1, why: "Bias usually comes from the training data." },
-      { q: "What is an AI \"hallucination\"?", options: ["When AI sees ghosts", "A confident-sounding answer that is false or made up", "When the computer crashes", "A type of image filter"], answer: 1, why: "AI can generate believable but false information." },
-      { q: "Which is safe to type into an AI chatbot?", options: ["Your password", "Your home address", "A question about how photosynthesis works", "Your friend's phone number"], answer: 2, why: "Ask about topics, not personal information." },
-      { q: "Your teacher allows AI for an assignment. What should you do?", options: ["Hide that you used it", "Say how you used it", "Let it write everything", "Use it but delete your notes"], answer: 1, why: "Being open about AI use is like citing a source." },
-      { q: "What is a deepfake?", options: ["A very deep swimming pool", "A realistic fake photo, video, or voice made with AI", "A broken computer file", "A type of password"], answer: 1, why: "Deepfakes can make people appear to say or do things they never did." }
-    ]);
-  })();
-  </script>
+  <script src="js/module3.js"></script>
 </body>
 </html>

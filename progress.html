@@ -3,64 +3,177 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Badges and Progress | NeuralPath</title>
-  <meta name="description" content="See your NeuralPath progress and the badges you've earned.">
+  <title>Dashboard: XP, Levels and Badges | NeuralPath</title>
+  <meta name="description" content="Your NeuralPath dashboard: XP, level, module progress, badges, and your completion certificate.">
+  <!--HEAD:start-->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#312e81">
+  <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/progress.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuralPath">
+  <meta property="og:title" content="Dashboard: XP, Levels and Badges | NeuralPath">
+  <meta property="og:description" content="Your NeuralPath dashboard: XP, level, module progress, badges, and your completion certificate.">
+  <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/progress.html">
+  <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <!--HEAD:end-->
 </head>
 <body>
+  <!--HEADER:start-->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html">1. What Is AI?</a></li>
-          <li><a href="module2.html">2. How AI Learns</a></li>
-          <li><a href="module3.html">3. Using AI Responsibly</a></li>
-          <li><a href="progress.html" aria-current="page">My Badges</a></li>
+          <li><a href="module1.html">1. AI Fundamentals</a></li>
+          <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+          <li><a href="module3.html">3. Ethical AI Use</a></li>
+          <li><a href="progress.html" aria-current="page">Dashboard</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <!--HEADER:end-->
 
   <main id="main">
-    <section class="block">
+    <section class="page-head">
       <div class="wrap">
-        <h1>My Badges and Progress</h1>
-        <p class="lead">Your progress is saved in this browser on this device. No account needed. If you clear your browser data or switch devices, it starts over.</p>
-
-        <div class="card progress-wrap" style="margin-bottom:24px">
-          <div class="progress-label"><span>Overall progress</span><span data-overall-pct>0%</span></div>
-          <div class="progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-overall-progress><span data-overall-bar></span></div>
-        </div>
-
-        <h2>Badges</h2>
-        <div class="badge-shelf" data-badges></div>
-
-        <h2 style="margin-top:32px">Module details</h2>
-        <div class="card">
-          <div class="table-scroll"><table class="simple">
-            <caption class="sr-only">Progress for each module</caption>
-            <thead><tr><th scope="col">Module</th><th scope="col">Lessons</th><th scope="col">Activity</th><th scope="col">Best quiz score</th></tr></thead>
-            <tbody data-progress-table></tbody>
-          </table></div>
-        </div>
-
-        <p style="margin-top:24px"><button class="btn secondary" type="button" data-reset>Reset my progress</button></p>
+        <h1>Your Dashboard</h1>
+        <p class="lead">Track your XP, level, and badges. Progress is saved in this browser on this device. No account needed.</p>
       </div>
     </section>
+
+    <div class="wrap dash">
+      <div class="card empty-state" data-empty>
+        <h2>Welcome! Your dashboard is empty for now.</h2>
+        <p class="muted">Finish your first lesson to earn XP and your first badge. Everything you earn shows up here.</p>
+        <a class="btn" href="module1.html">Start Module 1</a>
+      </div>
+
+      <section class="card level-card" aria-labelledby="level-h">
+        <div class="level-badge" aria-hidden="true"><span>Lv</span><strong data-level-num>1</strong></div>
+        <div class="level-info">
+          <h2 id="level-h">Level <span data-level-num>1</span>: <span data-level-name>Newcomer</span></h2>
+          <p class="xp-line"><strong data-xp>0</strong> XP earned out of <span data-xp-max>630</span> possible</p>
+          <div class="progress xp" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-xp-progress><span data-xp-bar></span></div>
+          <p class="muted" data-xp-next>100 XP to Level 2</p>
+        </div>
+        <div class="xp-guide">
+          <h3>How to earn XP</h3>
+          <ul>
+            <li>Finish a lesson: <strong>+20 XP</strong></li>
+            <li>Complete an activity: <strong>+50 XP</strong></li>
+            <li>Each correct quiz answer: <strong>+15 XP</strong></li>
+            <li>Pass a quiz (4/5 or better): <strong>+25 XP</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="mods-h">
+        <h2 id="mods-h">Module progress</h2>
+        <div class="card overall">
+          <div class="progress-label"><span>Overall completion</span><span data-overall-pct>0%</span></div>
+          <div class="progress" role="progressbar" aria-label="Overall completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-overall-progress><span data-overall-bar></span></div>
+        </div>
+        <div class="rings" data-module-rings></div>
+      </section>
+
+      <section aria-labelledby="badges-h">
+        <h2 id="badges-h">Badges <span class="count" data-badge-count>0 of 6</span></h2>
+        <div class="badge-shelf" data-badges></div>
+      </section>
+
+      <section aria-labelledby="details-h">
+        <h2 id="details-h">Details</h2>
+        <div class="card">
+          <div class="table-scroll">
+            <table class="simple">
+              <caption class="sr-only">Progress and XP for each module</caption>
+              <thead><tr><th scope="col">Module</th><th scope="col">Lessons</th><th scope="col">Activity</th><th scope="col">Best quiz</th><th scope="col">XP</th></tr></thead>
+              <tbody data-progress-table></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card cert-section" data-cert aria-labelledby="cert-h">
+        <h2 id="cert-h">Certificate of Completion</h2>
+        <p data-cert-locked>Earn all three module badges to unlock your printable certificate.</p>
+        <form class="cert-form" data-cert-form hidden>
+          <label for="certName">Name to print on your certificate</label>
+          <div class="cert-row">
+            <input id="certName" type="text" maxlength="60" autocomplete="off" required>
+            <button class="btn" type="submit">Create certificate</button>
+          </div>
+          <p class="muted">Your name is only used to draw the certificate on this page. It is not saved or sent anywhere.</p>
+        </form>
+        <div class="certificate" data-cert-output hidden>
+          <div class="cert-inner">
+            <img src="images/logo.svg" alt="" width="56" height="56">
+            <p class="cert-kicker">Certificate of Completion</p>
+            <p class="cert-name" data-cert-name></p>
+            <p>has completed all three NeuralPath modules:<br><strong>AI Fundamentals &middot; Tools &amp; Techniques &middot; Ethical AI Use</strong></p>
+            <p class="cert-meta"><span data-cert-xp>0</span> XP earned &middot; <span data-cert-date></span></p>
+            <p class="cert-title">AI Explorer</p>
+          </div>
+          <button class="btn secondary no-print" type="button" data-cert-print>Print or save as PDF</button>
+        </div>
+      </section>
+
+      <p class="reset-row"><button class="link-btn danger" type="button" data-reset>Reset my progress</button></p>
+      <dialog class="confirm" id="resetDialog" aria-labelledby="reset-h">
+        <form method="dialog">
+          <h2 id="reset-h">Reset all progress?</h2>
+          <p>This erases your XP, badges, and quiz scores on this device. It cannot be undone.</p>
+          <div class="actions">
+            <button class="btn secondary" value="cancel">Cancel</button>
+            <button class="btn danger" value="reset">Reset everything</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
   </main>
 
+  <!--FOOTER:start-->
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
-      <span><a href="about.html">About, sources and credits</a></span>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
+        </div>
+        <nav aria-label="Modules">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="module1.html">1. AI Fundamentals</a></li>
+            <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+            <li><a href="module3.html">3. Ethical AI Use</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <h2>More</h2>
+          <ul>
+            <li><a href="progress.html">Dashboard</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="about.html">About, sources and credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
+        <span>Hand-coded HTML, CSS and JavaScript</span>
+      </div>
     </div>
   </footer>
+  <!--FOOTER:end-->
   <script src="js/app.js"></script>
 </body>
 </html>

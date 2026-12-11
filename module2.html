@@ -3,138 +3,370 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Module 2: How AI Learns | NeuralPath</title>
-  <meta name="description" content="Module 2: learn how data, training, and testing work, then train your own AI classifier.">
+  <title>Module 2: Practical AI Tools &amp; Techniques | NeuralPath</title>
+  <meta name="description" content="Module 2: explore AI tools for school, learn the CRISP method for writing better prompts, and practice using AI to learn instead of to cheat.">
+  <!--HEAD:start-->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#312e81">
+  <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/module2.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuralPath">
+  <meta property="og:title" content="Module 2: Practical AI Tools &amp; Techniques | NeuralPath">
+  <meta property="og:description" content="Module 2: explore AI tools for school, learn the CRISP method for writing better prompts, and practice using AI to learn instead of to cheat.">
+  <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/module2.html">
+  <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <!--HEAD:end-->
+  <link rel="stylesheet" href="css/prompt-builder.css">
 </head>
 <body data-module="m2">
+  <!--HEADER:start-->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"> NeuralPath</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="module1.html">1. What Is AI?</a></li>
-          <li><a href="module2.html" aria-current="page">2. How AI Learns</a></li>
-          <li><a href="module3.html">3. Using AI Responsibly</a></li>
-          <li><a href="progress.html">My Badges</a></li>
+          <li><a href="module1.html">1. AI Fundamentals</a></li>
+          <li><a href="module2.html" aria-current="page">2. Tools &amp; Techniques</a></li>
+          <li><a href="module3.html">3. Ethical AI Use</a></li>
+          <li><a href="progress.html">Dashboard</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <!--HEADER:end-->
 
   <main id="main">
     <section class="module-hero m2">
-      <div class="wrap">
-        <p>Module 2 of 3</p>
-        <h1>How AI Learns</h1>
-        <p>About 20 minutes. Finish all 5 steps to earn the <strong>Model Trainer</strong> badge.</p>
+      <div class="wrap module-hero-inner">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Module 2</nav>
+          <p class="eyebrow">Module 2 of 3 &middot; About 25 minutes</p>
+          <h1>Practical AI Tools &amp; Techniques</h1>
+          <p>Pick the right AI tool for the job, write prompts that get useful answers, and use AI to learn instead of to cheat. Earn XP for every step, then pass the quiz to unlock the <strong>Prompt Pro</strong> badge.</p>
+          <div class="hero-progress">
+            <div class="progress on-dark thin" role="progressbar" aria-label="Module 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m2"><span data-module-bar="m2"></span></div>
+            <span data-module-status="m2">Not started</span>
+          </div>
+        </div>
+        <img class="module-art" src="images/module2.svg" alt="" width="170" height="170">
       </div>
     </section>
 
     <div class="wrap module-layout">
       <aside class="steps card" aria-label="Module steps">
+        <p class="steps-title">Your steps</p>
         <ol>
-          <li data-step="m2-l1"><a href="#m2-l1"><span class="dot"></span>Data is the fuel</a></li>
-          <li data-step="m2-l2"><a href="#m2-l2"><span class="dot"></span>Training a model</a></li>
-          <li data-step="m2-l3"><a href="#m2-l3"><span class="dot"></span>Testing and mistakes</a></li>
-          <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: Train an AI</a></li>
+          <li data-step="m2-l1"><a href="#m2-l1"><span class="dot"></span>Your AI toolbox</a></li>
+          <li data-step="m2-l2"><a href="#m2-l2"><span class="dot"></span>Prompting techniques</a></li>
+          <li data-step="m2-l3"><a href="#m2-l3"><span class="dot"></span>Using AI to learn</a></li>
+          <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: Prompt Builder</a></li>
           <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
         </ol>
+        <p class="steps-xp">Module XP: <strong data-module-xp>0</strong> / 210</p>
       </aside>
 
-      <div>
+      <div class="module-content">
+        <!-- ===== Lesson 1 ===== -->
         <article class="card lesson" id="m2-l1">
-          <h2>Lesson 1: Data Is the Fuel</h2>
-          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Data can be photos, text, sounds, numbers, or clicks.</p>
-          <p>Most AI learns from <strong>labeled data</strong>, meaning each example comes with the right answer. A photo plus the label "dog" teaches the AI what a dog looks like.</p>
-          <p>Each example is described by <strong>features</strong>, the measurable details the AI pays attention to. For a piece of fruit, features might be its size, color, and sweetness.</p>
-          <div class="callout"><strong>Garbage in, garbage out:</strong> If the data is wrong, messy, or missing important examples, the AI will learn the wrong patterns.</div>
+          <p class="lesson-num">Lesson 1</p>
+          <h2>Your AI Toolbox</h2>
+          <p>AI is built into many apps you already use. Different tools are good at different jobs, and each one has weak spots. Here are nine common types of AI tools. The examples just help you recognize each type. They are not recommendations.</p>
+
+          <div class="tool-grid">
+            <section class="tool-card">
+              <h3>Chat assistants</h3>
+              <p class="eg">For example: ChatGPT, Claude, Gemini, Microsoft Copilot</p>
+              <p><span class="tag good">Good for</span> Explaining a topic in different words, brainstorming, and making practice questions.</p>
+              <p><span class="tag warn">Watch out</span> They can state wrong facts with total confidence. Check anything that matters.</p>
+            </section>
+            <section class="tool-card">
+              <h3>AI in search</h3>
+              <p class="eg">For example: AI summaries at the top of search results, Perplexity</p>
+              <p><span class="tag good">Good for</span> A quick overview of a topic, plus links to start your research.</p>
+              <p><span class="tag warn">Watch out</span> A summary can misread or mix up its sources. Open the links and read the original.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Writing and grammar feedback</h3>
+              <p class="eg">For example: Grammarly, editor tools in Google Docs or Microsoft Word</p>
+              <p><span class="tag good">Good for</span> Catching spelling and grammar mistakes and flagging confusing sentences.</p>
+              <p><span class="tag warn">Watch out</span> Accepting every suggestion can erase your voice. Some features rewrite whole paragraphs, which many classes do not allow.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Image generators</h3>
+              <p class="eg">For example: Adobe Firefly, image tools inside chat assistants</p>
+              <p><span class="tag good">Good for</span> Concept sketches and visuals for a presentation, when your teacher allows it.</p>
+              <p><span class="tag warn">Watch out</span> Images can look real and still be wrong, especially diagrams, maps, and text. Label AI images, and never make fake images of real people.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Speech-to-text and transcription</h3>
+              <p class="eg">For example: dictation on phones and laptops, live captions, Otter</p>
+              <p><span class="tag good">Good for</span> Talking out a rough draft, captioning a video, or turning a recorded interview into text.</p>
+              <p><span class="tag warn">Watch out</span> It often mishears names and science terms. Always ask permission before you record someone.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Translation</h3>
+              <p class="eg">For example: Google Translate, DeepL</p>
+              <p><span class="tag good">Good for</span> Understanding a source written in another language, or checking one word or phrase.</p>
+              <p><span class="tag warn">Watch out</span> It can miss idioms, tone, and context. In a world language class, translating your assignment is usually not allowed.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Coding assistants</h3>
+              <p class="eg">For example: GitHub Copilot, chat assistants</p>
+              <p><span class="tag good">Good for</span> Explaining an error message or walking through what a piece of code does.</p>
+              <p><span class="tag warn">Watch out</span> Code can look right and still have bugs or security holes. If you can't explain every line, you haven't learned it yet.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Study tools</h3>
+              <p class="eg">For example: flashcard and quiz features in study apps like Quizlet or NotebookLM</p>
+              <p><span class="tag good">Good for</span> Turning your own notes into flashcards and practice quizzes.</p>
+              <p><span class="tag warn">Watch out</span> Generated questions can have wrong answers, so check them against your notes. You learn by answering, not by generating.</p>
+            </section>
+            <section class="tool-card">
+              <h3>Spreadsheet and data help</h3>
+              <p class="eg">For example: AI features in Google Sheets or Microsoft Excel</p>
+              <p><span class="tag good">Good for</span> Writing a formula, suggesting a chart, or describing a trend in your lab or survey data.</p>
+              <p><span class="tag warn">Watch out</span> Test formulas on a few rows you can check by hand. Never upload private data, like classmates' grades.</p>
+            </section>
+          </div>
+
+          <div class="callout"><strong>Before you use any AI tool, ask three questions:</strong> Is AI allowed for this assignment? Is this the right tool for the job? How will I check its work? Also check the tool's age rules. Some require users to be 18 or older, and others allow teens with a parent's permission. Your school may also have tools it has already approved.</div>
           <button class="btn mark-done" data-mark="m2-l1">Mark section complete</button>
         </article>
 
+        <!-- ===== Lesson 2 ===== -->
         <article class="card lesson" id="m2-l2">
-          <h2>Lesson 2: Training a Model</h2>
-          <p><strong>Training</strong> is when the AI studies the examples and adjusts itself to find patterns. The result is called a <strong>model</strong>, a set of learned rules it uses to make predictions.</p>
-          <ol>
-            <li><strong>Guess:</strong> The model makes a prediction for an example.</li>
-            <li><strong>Check:</strong> It compares its guess to the correct label.</li>
-            <li><strong>Adjust:</strong> It changes its internal settings a tiny bit to be less wrong next time.</li>
-            <li><strong>Repeat:</strong> It does this thousands or millions of times.</li>
+          <p class="lesson-num">Lesson 2</p>
+          <h2>Prompting Techniques</h2>
+          <p>A <strong>prompt</strong> is the message you give an AI tool. The tool only knows what you tell it, so a vague prompt gets a vague answer. To write clear prompts, keep them <strong>CRISP</strong>:</p>
+
+          <ol class="crisp">
+            <li><span class="crisp-letter l-c" aria-hidden="true">C</span><div><strong>Context:</strong> Who you are and what's going on. <span class="say">"I'm a 9th grader with a biology quiz on Friday."</span></div></li>
+            <li><span class="crisp-letter l-r" aria-hidden="true">R</span><div><strong>Role:</strong> Who the AI should act as. <span class="say">"Act as a patient tutor."</span></div></li>
+            <li><span class="crisp-letter l-i" aria-hidden="true">I</span><div><strong>Instruction:</strong> The exact job, starting with an action verb. <span class="say">"Quiz me with 3 questions."</span></div></li>
+            <li><span class="crisp-letter l-s" aria-hidden="true">S</span><div><strong>Specifics:</strong> Your limits, like grade level, length, or what to avoid. <span class="say">"Use 9th grade words. Don't tell me the answers until I try."</span></div></li>
+            <li><span class="crisp-letter l-p" aria-hidden="true">P</span><div><strong>Presentation:</strong> What the answer should look like. <span class="say">"Ask the questions one at a time."</span></div></li>
           </ol>
-          <p>One simple method is <strong>nearest neighbors</strong>: to classify something new, the AI finds the most similar examples it has seen and goes with the majority. You'll use this method in the activity.</p>
+
+          <h3>Weak prompt vs. strong prompt</h3>
+          <div class="compare">
+            <div class="compare-box weak">
+              <h4>Weak</h4>
+              <p class="prompt-sample">explain photosynthesis</p>
+              <p><strong>What you'll probably get:</strong> a long, general answer that may be way above or below your level, with nothing to help you practice.</p>
+            </div>
+            <div class="compare-box strong">
+              <h4>Strong (CRISP)</h4>
+              <p class="prompt-sample"><span class="pb-seg seg-c"><span class="pb-tag l-c" aria-hidden="true">C</span>I'm a 9th grader with a biology quiz on photosynthesis this Friday.</span> <span class="pb-seg seg-r"><span class="pb-tag l-r" aria-hidden="true">R</span>Act as a patient tutor.</span> <span class="pb-seg seg-i"><span class="pb-tag l-i" aria-hidden="true">I</span>Explain how plants use light energy to make sugar, then quiz me with 3 questions.</span> <span class="pb-seg seg-s"><span class="pb-tag l-s" aria-hidden="true">S</span>Use words a 9th grader knows, keep the explanation under 150 words, and don't tell me the answers until I try.</span> <span class="pb-seg seg-p"><span class="pb-tag l-p" aria-hidden="true">P</span>Put the explanation in numbered steps and ask the questions one at a time.</span></p>
+              <p><strong>Why it works:</strong> the AI knows your level, your goal, and exactly what to give back, so it has less to guess.</p>
+            </div>
+          </div>
+
+          <h3>Five power-up techniques</h3>
+          <ol class="techniques">
+            <li><strong>Give an example.</strong> Show the AI what you want. <span class="say">"Here is a flashcard I like: 'Chlorophyll: the green pigment that captures light.' Make 10 more in the same style."</span></li>
+            <li><strong>Ask for step by step.</strong> For math, science, or any process, ask it to go one step at a time. <span class="say">"Walk me through this problem one step at a time. After each step, ask me what comes next."</span></li>
+            <li><strong>Iterate and refine.</strong> Treat the first answer as a rough draft and follow up. <span class="say">"That's too advanced. Explain it again using a sports example."</span></li>
+            <li><strong>Ask it to ask you questions.</strong> Not sure what you need? Flip it around. <span class="say">"Before you answer, ask me 3 questions about my assignment so your help fits."</span></li>
+            <li><strong>Ask for sources, then verify.</strong> AI can invent sources that look real. Open every link, make sure the source exists, and check that it says what the AI claims. Your school library's databases are a great place to confirm.</li>
+          </ol>
+          <div class="callout"><strong>Privacy tip:</strong> Keep private information out of every prompt. No passwords, home addresses, or personal details about other people.</div>
           <button class="btn mark-done" data-mark="m2-l2">Mark section complete</button>
         </article>
 
+        <!-- ===== Lesson 3 ===== -->
         <article class="card lesson" id="m2-l3">
-          <h2>Lesson 3: Testing and Mistakes</h2>
-          <p>After training, we <strong>test</strong> the model on examples it has never seen. This shows whether it really learned the pattern or just memorized the answers.</p>
-          <ul>
-            <li><strong>Accuracy</strong> is the percent of test examples it gets right.</li>
-            <li><strong>Overfitting</strong> is when a model memorizes its training data so closely that it does badly on new data, like memorizing a practice test instead of learning the material.</li>
-            <li><strong>Not enough variety</strong> in the training data means the model fails on cases it never saw.</li>
-          </ul>
-          <div class="callout"><strong>Key idea:</strong> No model is 100% accurate. Good AI developers measure mistakes and keep improving the data and model.</div>
+          <p class="lesson-num">Lesson 3</p>
+          <h2>Using AI to Learn (Not to Cheat)</h2>
+          <p>The real question isn't "Can AI do this?" It's "Will I still learn this?" Used well, AI can work like a study partner that's ready whenever you are. Used badly, it does your thinking for you, and that shows up on the test.</p>
+
+          <div class="zones">
+            <section class="zone ok">
+              <h3>Helps you learn</h3>
+              <ul>
+                <li><strong>Explain a concept at my level.</strong> <span class="say">"Explain supply and demand for a 10th grader, with a real-world example."</span></li>
+                <li><strong>Quiz me.</strong> <span class="say">"Give me 5 practice questions on the French Revolution. Wait for my answers."</span></li>
+                <li><strong>Give feedback without rewriting.</strong> <span class="say">"Point out where my argument is weakest. Don't rewrite anything."</span></li>
+                <li><strong>Make a study plan.</strong> <span class="say">"My chemistry test is in 4 days and I have 45 minutes a night. Make a review schedule."</span></li>
+                <li><strong>Brainstorm.</strong> <span class="say">"Give me 10 possible angles for a project on climate and farming. I'll pick one and research it."</span></li>
+                <li><strong>Check my understanding.</strong> <span class="say">"Here's my explanation of how vaccines work. What did I get wrong or leave out?"</span></li>
+                <li><strong>Practice a language.</strong> <span class="say">"Chat with me in simple Spanish about weekend plans. Correct my mistakes after each reply."</span></li>
+              </ul>
+            </section>
+            <section class="zone no">
+              <h3>Crosses the line</h3>
+              <ul>
+                <li>Turning in AI-written essays, answers, lab reports, or code as your own work.</li>
+                <li>Using AI during a test or quiz, or on any assignment where your teacher said no.</li>
+                <li>Pasting in homework questions and copying the answers without working them out.</li>
+                <li>Rewording AI text so it looks like yours, or using tools to hide that you used AI.</li>
+                <li>Citing sources that you never opened or checked.</li>
+              </ul>
+            </section>
+          </div>
+
+          <h3>Four habits of an honest AI user</h3>
+          <ol>
+            <li><strong>Follow your teacher's policy.</strong> Rules can change from class to class and even from assignment to assignment. If the rule isn't clear, ask before you use AI, not after.</li>
+            <li><strong>Verify facts.</strong> Check names, dates, numbers, quotes, and sources against a trusted source.</li>
+            <li><strong>Keep your own voice.</strong> Your ideas and your words are what your teacher wants to see. Use AI feedback to make your own choices, not to replace them.</li>
+            <li><strong>Disclose your use.</strong> Say which tool you used and how. For example: <span class="say">"I used a chat assistant to quiz me on vocabulary and to give feedback on my outline. All of the writing is my own."</span></li>
+          </ol>
+          <div class="callout"><strong>Quick gut check:</strong> Could I explain this work to my teacher with the AI closed? Would I be comfortable showing exactly how I used it? If either answer is no, rethink your plan. You'll go deeper on these questions in <a href="module3.html">Module 3</a>.</div>
           <button class="btn mark-done" data-mark="m2-l3">Mark section complete</button>
         </article>
 
+        <!-- ===== Activity ===== -->
         <article class="card lesson" id="demo">
-          <h2>Activity: Train an AI Fruit Sorter</h2>
-          <p>Teach an AI to tell <strong style="color:#0891b2">blueberries</strong> from <strong style="color:#db2777">strawberries</strong>. Pick a fruit, then click the chart to add examples. Left to right is <em>size</em>, bottom to top is <em>sweetness</em>. Add at least 4 of each, then press <strong>Train</strong> to see what your AI learned.</p>
-          <div class="trainer">
-            <canvas id="trainCanvas" width="480" height="480" aria-label="Training chart. Click to add fruit examples. Size increases to the right and sweetness increases upward."></canvas>
-            <div class="controls">
-              <div class="class-pick" role="group" aria-label="Choose fruit to add">
-                <button type="button" class="a" aria-pressed="true" data-class="0">Blueberry</button>
-                <button type="button" class="b" aria-pressed="false" data-class="1">Strawberry</button>
+          <p class="lesson-num">Activity &middot; +50 XP</p>
+          <h2>Prompt Builder</h2>
+          <p>Practice the CRISP method. Pick a school task, fill in each part, and watch your prompt come together. Then score it. Reach <strong>80 or higher</strong> to complete the activity.</p>
+          <p class="pb-note">No AI is used here. A set of simple word rules checks your prompt right in your browser, and nothing you type is sent anywhere.</p>
+
+          <div id="promptBuilder" class="pb">
+            <fieldset class="pb-tasks">
+              <legend><h3>1. Pick a school task</h3></legend>
+              <div class="pb-task-list">
+                <label class="pb-task">
+                  <input type="radio" name="pbTask" value="study" checked>
+                  <span><strong>Study for a test</strong><br>Your 10th grade biology test on cellular respiration is this Friday. You want help reviewing.</span>
+                </label>
+                <label class="pb-task">
+                  <input type="radio" name="pbTask" value="essay">
+                  <span><strong>Get feedback on an essay</strong><br>You wrote a persuasive essay arguing that school should start later. Your teacher allows AI feedback, but not AI writing.</span>
+                </label>
+                <label class="pb-task">
+                  <input type="radio" name="pbTask" value="project">
+                  <span><strong>Start a research project</strong><br>Your world history class is starting a project on the Industrial Revolution. You need a focused topic.</span>
+                </label>
               </div>
-              <button type="button" class="btn" id="trainBtn" disabled>Train</button>
-              <button type="button" class="btn secondary" id="testBtn" disabled>Test a mystery fruit</button>
-              <button type="button" class="btn secondary" id="sampleBtn">Load example data</button>
-              <button type="button" class="btn secondary" id="clearBtn">Clear</button>
-              <p class="stat" id="counts">Blueberries: 0 | Strawberries: 0</p>
-              <p class="stat" id="acc" aria-live="polite"></p>
+            </fieldset>
+
+            <h3>2. Build your prompt</h3>
+            <div class="pb-fields">
+              <div class="pb-field">
+                <label for="pb-context"><span class="crisp-letter sm l-c" aria-hidden="true">C</span> Context</label>
+                <p class="pb-hint" id="pb-context-hint">Who you are, your class, the topic, and your goal or deadline.</p>
+                <textarea id="pb-context" data-part="context" rows="2" aria-describedby="pb-context-hint"></textarea>
+              </div>
+              <div class="pb-field">
+                <label for="pb-role"><span class="crisp-letter sm l-r" aria-hidden="true">R</span> Role</label>
+                <p class="pb-hint" id="pb-role-hint">Who should the AI act as? A tutor, coach, editor, librarian?</p>
+                <textarea id="pb-role" data-part="role" rows="2" aria-describedby="pb-role-hint"></textarea>
+              </div>
+              <div class="pb-field">
+                <label for="pb-instruction"><span class="crisp-letter sm l-i" aria-hidden="true">I</span> Instruction</label>
+                <p class="pb-hint" id="pb-instruction-hint">Start with an action verb (explain, quiz, suggest, point out) and say how many.</p>
+                <textarea id="pb-instruction" data-part="instruction" rows="2" aria-describedby="pb-instruction-hint"></textarea>
+              </div>
+              <div class="pb-field">
+                <label for="pb-specifics"><span class="crisp-letter sm l-s" aria-hidden="true">S</span> Specifics</label>
+                <p class="pb-hint" id="pb-specifics-hint">Set limits: grade level, length, and anything the AI should not do.</p>
+                <textarea id="pb-specifics" data-part="specifics" rows="2" aria-describedby="pb-specifics-hint"></textarea>
+              </div>
+              <div class="pb-field">
+                <label for="pb-presentation"><span class="crisp-letter sm l-p" aria-hidden="true">P</span> Presentation</label>
+                <p class="pb-hint" id="pb-presentation-hint">How should the answer look? A numbered list, a table, steps, flashcards?</p>
+                <textarea id="pb-presentation" data-part="presentation" rows="2" aria-describedby="pb-presentation-hint"></textarea>
+              </div>
             </div>
+
+            <h3 id="pbPreviewTitle">3. Check your prompt</h3>
+            <div class="pb-preview" id="pbPreview" role="region" aria-labelledby="pbPreviewTitle"></div>
+
+            <div class="pb-actions">
+              <button type="button" class="btn" id="pbScore">Score my prompt</button>
+              <button type="button" class="btn secondary" id="pbCopy">Copy prompt</button>
+              <button type="button" class="btn secondary" id="pbClear">Clear boxes</button>
+              <span class="pb-copy-status" id="pbCopyStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <p class="feedback" id="pbStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+
+            <div class="pb-results" id="pbResults" hidden>
+              <div class="pb-score">
+                <p class="pb-score-num"><span id="pbScoreNum">0</span><span class="pb-out-of"> / 100</span></p>
+                <div class="pb-meter-wrap">
+                  <div class="pb-meter" aria-hidden="true"><span id="pbMeterBar"></span></div>
+                  <p class="pb-goal">Goal: 80</p>
+                </div>
+              </div>
+              <p class="pb-stale" id="pbStale" hidden>You changed your prompt. Click <strong>Score my prompt</strong> again to update your score.</p>
+              <div class="pb-ethics" id="pbEthics" hidden></div>
+              <div class="pb-balance" id="pbBalance" hidden></div>
+              <div class="pb-parts" id="pbParts"></div>
+            </div>
+
+            <details class="pb-rubric">
+              <summary>How is my prompt scored?</summary>
+              <p>Each CRISP part is worth up to 20 points, for 100 total. A <strong>specific word</strong> is a word with 3 or more letters (or any number) that isn't filler like "the," "and," "stuff," or "something." Repeated words only count once.</p>
+              <div id="pbRubric"></div>
+              <p><strong>Every part counts:</strong> If any part earns fewer than 10 of its 20 points, your score is capped at 70. A CRISP prompt needs all five parts.</p>
+              <p><strong>Ethics check:</strong> If your prompt asks the AI to do the assignment for you (like "write my essay" or "do my homework for me"), your score is capped at 40, no matter what else you wrote.</p>
+              <p><strong>Keep in mind:</strong> This checker only looks for words and patterns. It can't judge your ideas the way a teacher can. A high score means your prompt has all five parts, not that it's perfect.</p>
+            </details>
           </div>
-          <p class="feedback" id="trainMsg" aria-live="polite"></p>
-          <div class="callout"><strong>Try this:</strong> After training, add a few strawberries in the "wrong" spot. Watch how bad or unusual data changes what the AI learns.</div>
         </article>
 
+        <!-- ===== Quiz ===== -->
         <article class="card lesson" id="quiz">
+          <p class="lesson-num">Quiz &middot; up to 100 XP</p>
           <h2>Module 2 Quiz</h2>
-          <p>Score at least 4 out of 5 to earn the <strong>Model Trainer</strong> badge.</p>
+          <p>Score at least 4 out of 5 to earn the <strong>Prompt Pro</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
 
         <nav class="next-prev" aria-label="Module navigation">
-          <a class="btn secondary" href="module1.html">&larr; What Is AI?</a>
-          <a class="btn" href="module3.html">Next: Using AI Responsibly &rarr;</a>
+          <a class="btn secondary" href="module1.html">&larr; AI Fundamentals</a>
+          <a class="btn" href="module3.html">Next: Ethical AI Use &rarr;</a>
         </nav>
       </div>
     </div>
   </main>
 
+  <!--FOOTER:start-->
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; <span data-year>2027</span> NeuralPath. Built by TSA Team ID ______.</span>
-      <span><a href="about.html">About, sources and credits</a></span>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="images/logo.svg" alt="" width="28" height="28"> NeuralPath</div>
+          <p>A free, interactive AI learning portal for high school students. No account needed: your progress stays in your browser.</p>
+        </div>
+        <nav aria-label="Modules">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="module1.html">1. AI Fundamentals</a></li>
+            <li><a href="module2.html">2. Tools &amp; Techniques</a></li>
+            <li><a href="module3.html">3. Ethical AI Use</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <h2>More</h2>
+          <ul>
+            <li><a href="progress.html">Dashboard</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="about.html">About, sources and credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> NeuralPath &middot; Built for the TSA Webmaster event by Team ID ______</span>
+        <span>Hand-coded HTML, CSS and JavaScript</span>
+      </div>
     </div>
   </footer>
+  <!--FOOTER:end-->
 
   <script src="js/app.js"></script>
-  <script src="js/trainer.js"></script>
-  <script>
-    NP.initQuiz("m2", [
-      { q: "What is labeled data?", options: ["Data with stickers on it", "Examples that come with the correct answer", "Data that has been deleted", "Any data from the internet"], answer: 1, why: "Labels are the right answers the AI learns from, like a photo tagged \"dog.\"" },
-      { q: "During training, what does a model do after it checks its guess?", options: ["Shuts down", "Adjusts itself to be less wrong next time", "Deletes the data", "Asks a human every time"], answer: 1, why: "Training is a loop of guess, check, adjust, and repeat." },
-      { q: "Why do we test a model on data it has never seen?", options: ["To make it faster", "To see if it really learned the pattern instead of memorizing", "Because testing is required by law", "To make the data bigger"], answer: 1, why: "New data shows whether the model can generalize." },
-      { q: "A model scores 99% on its training data but 55% on new data. This is called...", options: ["Overfitting", "Perfect learning", "Labeling", "Generative AI"], answer: 0, why: "It memorized the training data instead of learning the general pattern." },
-      { q: "How does a nearest-neighbors model classify something new?", options: ["It picks randomly", "It looks at the most similar examples and goes with the majority", "It always picks the first class", "It asks the internet"], answer: 1, why: "It compares the new item to its closest training examples." }
-    ]);
-  </script>
+  <script src="js/prompt-builder.js"></script>
+  <script src="js/module2.js"></script>
 </body>
 </html>

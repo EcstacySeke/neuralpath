@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4338ca"/></marker></defs>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="10" y="40" width="110" height="70" rx="14" fill="#e0f2fe" stroke="#0e7490" stroke-width="2"/>
+    <text x="65" y="72" fill="#0c4a6e">1. Guess</text><text x="65" y="94" font-size="13" font-weight="400" fill="#334155">make a prediction</text>
+    <rect x="150" y="40" width="110" height="70" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="205" y="72" fill="#4c1d95">2. Check</text><text x="205" y="94" font-size="13" font-weight="400" fill="#334155">compare to label</text>
+    <rect x="290" y="40" width="110" height="70" rx="14" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+    <text x="345" y="72" fill="#831843">3. Adjust</text><text x="345" y="94" font-size="13" font-weight="400" fill="#334155">be less wrong</text>
+    <rect x="430" y="40" width="120" height="70" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="490" y="72" fill="#78350f">4. Repeat</text><text x="490" y="94" font-size="13" font-weight="400" fill="#334155">millions of times</text>
+  </g>
+  <g stroke="#4338ca" stroke-width="2.5" fill="none" marker-end="url(#ar)">
+    <line x1="122" y1="75" x2="146" y2="75"/><line x1="262" y1="75" x2="286" y2="75"/><line x1="402" y1="75" x2="426" y2="75"/>
+    <path d="M490 112 C490 165, 65 165, 65 116"/>
+  </g>
+  <text x="280" y="170" text-anchor="middle" font-size="13" fill="#334155">The finished pattern is called a model</text>
+</svg>

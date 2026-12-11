@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ecstacyseke.github.io/neuralpath/sitemap.xml

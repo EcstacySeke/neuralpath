@@ -45,7 +45,7 @@
 
   NP.initQuiz("m1", [
     { q: "What makes machine learning different from a regular program?", options: ["It runs faster", "It finds its own patterns from examples", "It never makes mistakes", "It doesn't need electricity"], answer: 1, why: "Machine learning learns rules from data instead of having every rule written by a person." },
-    { q: "Which type of AI exists today?", options: ["General AI (AGI)", "Narrow AI", "Conscious AI", "None of these"], answer: 1, why: "All current AI is narrow: it is built for specific tasks." },
+    { q: "A spam filter is an example of which type of AI?", options: ["General AI (AGI)", "Narrow AI", "Conscious AI", "None of these"], answer: 1, why: "A spam filter is built for one specific job, which makes it narrow AI." },
     { q: "A model scores 99% on its training data but 55% on new data. This is called...", options: ["Overfitting", "Perfect learning", "Labeling", "Generative AI"], answer: 0, why: "It memorized the training data instead of learning the general pattern." },
     { q: "At its core, how does a large language model write a response?", options: ["It copies a stored answer from a database", "It predicts the next token over and over", "A person types the answer in real time", "It always searches the web first"], answer: 1, why: "LLMs generate text one token at a time by predicting what is likely to come next." },
     { q: "Why can a chatbot give an answer that sounds confident but is wrong?", options: ["It is trying to trick you", "It predicts likely-sounding text, which is not the same as checking facts", "Chatbots are never wrong", "It only happens on weekends"], answer: 1, why: "Fluent text is not proof of accuracy, so important facts should be verified." }

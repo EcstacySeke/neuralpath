@@ -99,7 +99,7 @@
             <div class="type-card">
               <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
               <h4>Narrow AI</h4>
-              <p>Very good at one specific task. All AI that exists today is narrow AI.</p>
+              <p>Built to do one specific job very well. Most of the AI you use every day is narrow AI.</p>
               <span class="eg">Spam filters, face unlock</span>
             </div>
             <div class="type-card">
@@ -117,8 +117,8 @@
             <div class="type-card dashed">
               <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="24" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3"/><circle cx="16" cy="22" r="2.5" fill="currentColor"/><circle cx="24" cy="22" r="2.5" fill="currentColor"/><path d="M20 12V6" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="5" r="2.5" fill="currentColor"/></svg>
               <h4>General AI (AGI)</h4>
-              <p>A hypothetical AI that could learn any task a human can. It does not exist yet.</p>
-              <span class="eg">Science fiction (for now)</span>
+              <p>An AI that could learn and do any task a human can. Experts disagree about how close we are, and some argue today's chatbots already count.</p>
+              <span class="eg">Still being debated</span>
             </div>
           </div>
 
@@ -135,12 +135,12 @@
         <article class="card lesson" id="m1-l2">
           <p class="lesson-num">Lesson 2</p>
           <h2>How AI Learns</h2>
-          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Most AI uses <strong>labeled data</strong>, where each example comes with the right answer, like a photo tagged "dog." The details the AI pays attention to are called <strong>features</strong>, such as a fruit's size or sweetness.</p>
+          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Many AI systems learn from <strong>labeled data</strong>, where each example comes with the right answer, like a photo tagged "dog." (Chatbots are different: they learn by predicting the next word in huge amounts of text, as you'll see in Lesson 3.) The details the AI pays attention to are called <strong>features</strong>, such as a fruit's size or sweetness.</p>
           <figure class="diagram loop">
             <img src="images/training-loop.svg" alt="The training loop: 1. Guess, 2. Check against the right answer, 3. Adjust to be less wrong, 4. Repeat millions of times." width="560" height="180">
           </figure>
           <p><strong>Training</strong> repeats that loop over and over. The result is a <strong>model</strong>: the set of patterns the AI uses to make predictions on new examples it has never seen.</p>
-          <p>One simple method is <strong>nearest neighbors</strong>: to classify something new, the model finds the most similar examples it has already seen and goes with the majority. You'll train one yourself in the activity below.</p>
+          <p>An even simpler method is <strong>nearest neighbors</strong>. It skips the guess-and-adjust loop and just remembers its examples. To classify something new, it finds the most similar examples it has already seen and goes with the majority. You'll train one yourself in the activity below.</p>
           <p>Bigger AI systems, like the ones that recognize speech or write text, use <strong>neural networks</strong>: layers of connected math "neurons" that adjust millions or billions of connection strengths during training. The idea is the same, just at a much larger scale.</p>
           <div class="callout"><strong>Garbage in, garbage out:</strong> if the training data is wrong, messy, or missing important examples, the model learns the wrong patterns.</div>
           <button class="btn mark-done" data-mark="m1-l2">Mark section complete</button>

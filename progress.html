@@ -56,6 +56,7 @@
         <h2>Welcome! Your dashboard is empty for now.</h2>
         <p class="muted">Finish your first lesson to earn XP and your first badge. Everything you earn shows up here.</p>
         <a class="btn" href="module1.html">Start Module 1</a>
+        <p class="muted">Started on another device? <a href="#backup-h">Load your progress code</a>.</p>
       </div>
 
       <section class="card level-card" aria-labelledby="level-h">
@@ -126,6 +127,25 @@
           </div>
           <button class="btn secondary no-print" type="button" data-cert-print>Print or save as PDF</button>
         </div>
+      </section>
+
+      <section class="card backup" aria-labelledby="backup-h">
+        <h2 id="backup-h">Switching devices?</h2>
+        <p class="muted">There are no accounts, so your progress is saved only in this browser. To keep going on another computer or phone, copy your progress code here and paste it into this box on the other device.</p>
+        <div class="backup-grid">
+          <div class="backup-col">
+            <label for="backupOut">Your progress code</label>
+            <textarea id="backupOut" rows="3" readonly spellcheck="false" data-backup-out></textarea>
+            <button class="btn secondary small" type="button" data-backup-copy>Copy code</button>
+          </div>
+          <form class="backup-col" data-backup-form>
+            <label for="backupIn">Paste a code from another device</label>
+            <textarea id="backupIn" rows="3" spellcheck="false" autocomplete="off" required placeholder="NP2-..."></textarea>
+            <button class="btn small" type="submit">Load progress</button>
+          </form>
+        </div>
+        <p class="backup-msg" role="status" data-backup-msg></p>
+        <p class="muted small-print">Loading a code adds its progress to what is already here. It never removes anything. The code only holds your steps, scores, and badge dates, never your name.</p>
       </section>
 
       <p class="reset-row"><button class="link-btn danger" type="button" data-reset>Reset my progress</button></p>

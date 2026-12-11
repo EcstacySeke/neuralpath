@@ -53,6 +53,55 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* private mode: progress won't persist */ }
   }
 
+  /* ---------- progress code (move progress to another device; there are no accounts) ---------- */
+  const CODE_PREFIX = "NP2-";
+  function exportCode(p) {
+    const data = { v: 2, e: p.earned };
+    IDS.forEach(function (m) { data[m] = [p[m].lessons, p[m].demo ? 1 : 0, p[m].quiz]; });
+    return CODE_PREFIX + btoa(JSON.stringify(data));
+  }
+  // Returns a clean progress record, or null if the code is not valid. Nothing from the code is trusted as-is.
+  function importCode(text) {
+    const s = String(text || "").replace(/\s+/g, "");
+    if (s.indexOf(CODE_PREFIX) !== 0 || s.length > 4000) return null;
+    let d;
+    try { d = JSON.parse(atob(s.slice(CODE_PREFIX.length))); } catch (e) { return null; }
+    if (!d || typeof d !== "object" || d.v !== 2) return null;
+    const p = blank();
+    for (let i = 0; i < IDS.length; i++) {
+      const m = IDS[i], r = d[m];
+      if (!Array.isArray(r) || r.length !== 3 || !Array.isArray(r[0])) return null;
+      const okId = new RegExp("^" + m + "-l[1-3]$");
+      if (!r[0].every(function (l) { return typeof l === "string" && okId.test(l); })) return null;
+      if (!Number.isInteger(r[2]) || r[2] < 0 || r[2] > 5) return null;
+      p[m].lessons = r[0].filter(function (l, j) { return r[0].indexOf(l) === j; });
+      p[m].demo = r[1] === 1 || r[1] === true;
+      p[m].quiz = r[2];
+    }
+    if (d.e && typeof d.e === "object") {
+      BADGES.forEach(function (b) {
+        const t = d.e[b.id];
+        if (typeof t === "string" && t.length < 40 && !isNaN(Date.parse(t))) p.earned[b.id] = new Date(t).toISOString();
+      });
+    }
+    return p;
+  }
+  // Adds incoming progress to p. Never removes anything; keeps the earliest badge date.
+  function mergeProgress(p, q) {
+    IDS.forEach(function (m) {
+      q[m].lessons.forEach(function (l) { if (p[m].lessons.indexOf(l) < 0) p[m].lessons.push(l); });
+      p[m].demo = p[m].demo || q[m].demo;
+      p[m].quiz = Math.max(p[m].quiz, q[m].quiz);
+    });
+    BADGES.forEach(function (b) {
+      const a = p.earned[b.id], c = q.earned[b.id];
+      if (c && (!a || c < a)) p.earned[b.id] = c;
+      if (hasBadge(p, b.id) && !p.earned[b.id]) p.earned[b.id] = new Date().toISOString();
+      if (!hasBadge(p, b.id)) delete p.earned[b.id];
+    });
+    return p;
+  }
+
   /* ---------- derived stats ---------- */
   function moduleSteps(p, m) {
     const s = p[m];
@@ -283,6 +332,7 @@
     setAll("[data-xp-bar]", function (el) { el.style.setProperty("--p", lv.pct + "%"); });
     setAll("[data-xp-progress]", function (el) { el.setAttribute("aria-valuenow", lv.pct); });
     setAll("[data-empty]", function (el) { el.hidden = xp > 0; });
+    setAll("[data-backup-out]", function (el) { el.value = exportCode(p); });
 
     setAll("[data-module-status]", function (el) {
       const m = el.getAttribute("data-module-status");
@@ -565,6 +615,40 @@
       if (dlg) {
         dlg.addEventListener("close", function () { if (dlg.returnValue === "reset") doReset(); reset.focus(); });
       }
+    }
+
+    // Progress code: copy it here, paste it on another device
+    const copyBtn = document.querySelector("[data-backup-copy]");
+    const codeForm = document.querySelector("[data-backup-form]");
+    const codeMsg = document.querySelector("[data-backup-msg]");
+    const say = function (text, ok) { codeMsg.textContent = text; codeMsg.className = "backup-msg " + (ok ? "ok" : "bad"); };
+    if (copyBtn && codeForm && codeMsg) {
+      const out = document.querySelector("[data-backup-out]");
+      copyBtn.addEventListener("click", function () {
+        out.value = exportCode(load());
+        const copied = function () { say("Code copied. Paste it into the box on your other device.", true); };
+        const manual = function () { out.focus(); out.select(); say("Select the code and copy it (Ctrl+C or Cmd+C).", true); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(out.value).then(copied, manual);
+        else manual();
+      });
+      codeForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const box = codeForm.querySelector("textarea");
+        const incoming = importCode(box.value);
+        if (!incoming) {
+          say("That code didn't work. Copy the whole code, starting with NP2-, and try again.", false);
+          box.focus();
+          return;
+        }
+        const before = totalXP(load());
+        const merged = mergeProgress(load(), incoming);
+        save(merged);
+        box.value = "";
+        render();
+        const gained = totalXP(merged) - before;
+        say(gained > 0 ? "Progress loaded! You gained " + gained + " XP and now have " + totalXP(merged) + " XP."
+                       : "Progress loaded. Everything in that code was already on this device.", true);
+      });
     }
 
     // Certificate

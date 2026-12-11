@@ -556,6 +556,19 @@ figure.loop img { width: 100%; height: auto; }
 .ring-next { font-size: .88rem; font-weight: 700; color: var(--brand); }
 @media (max-width: 700px) { .rings { grid-template-columns: 1fr; } .ring-card { flex-direction: row; text-align: left; justify-content: flex-start; } .ring-card svg { width: 72px; height: 72px; flex-shrink: 0; } }
 .reset-row { text-align: center; margin: 0; }
+.backup h2 { margin-bottom: 8px; }
+.backup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 16px; }
+.backup-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; }
+.backup-col label { font-weight: 700; }
+.backup-col textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 2px solid #c4c9d8; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; word-break: break-all; }
+.backup-col textarea[readonly] { background: var(--bg); }
+.backup-col textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px var(--brand-light); }
+@media (max-width: 720px) { .backup-grid { grid-template-columns: minmax(0, 1fr); } .backup-col textarea { font-size: 16px; } }
+.backup-msg { margin: 12px 0 0; font-weight: 600; }
+.backup-msg:empty { display: none; }
+.backup-msg.ok { color: var(--good); }
+.backup-msg.bad { color: var(--bad); }
+.small-print { font-size: .9rem; margin: 10px 0 0; }
 .empty-state { text-align: center; padding: 8px 0 0; }
 
 /* Certificate */

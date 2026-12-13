@@ -60,7 +60,7 @@
       { q: "What does it mean when an AI system is biased?",
         o: ["It works better for some groups of people than others", "It shares its own opinions about politics and the news", "It was built by people who wanted it to be unfair"],
         a: 0, why: "Bias is when an AI system works better for some groups than others or treats people unfairly, even if no one meant it to." },
-      { q: "Which step does NIST suggest to reduce bias?",
+      { q: "Which step does NIST’s 2023 framework suggest to reduce bias?",
         o: ["Check only the AI’s average accuracy for everyone", "Let the AI make big decisions so no person adds bias", "Test how well the AI works for each group of people"],
         a: 2, why: "Testing each group, not just the average, shows who the AI works worse for, and NIST also says to keep humans in charge of important decisions." }
     ],
@@ -93,7 +93,7 @@
     slot.appendChild(head);
     const intro = document.createElement("p");
     intro.className = "check-intro";
-    intro.textContent = "Answer both to finish this lesson. You can try again as many times as you need.";
+    intro.textContent = "Answer both correctly to unlock Mark lesson complete. You can try again as many times as you need.";
     slot.appendChild(intro);
     const right = new Set();
 
@@ -101,7 +101,9 @@
       const qid = "check-" + id + "-q" + (i + 1);
       const d = document.createElement("div");
       d.className = "scenario";
-      d.innerHTML = "<h4 id=\"" + qid + "\"></h4><div class=\"opts\" role=\"group\" aria-labelledby=\"" + qid + "\"></div><p class=\"feedback\" aria-live=\"polite\"></p>";
+      // The live region is a wrapper that is always rendered: the empty .feedback inside it is hidden by CSS,
+      // so putting the live region on the wrapper means only its text changes and every answer is announced.
+      d.innerHTML = "<h4 id=\"" + qid + "\"></h4><div class=\"opts\" role=\"group\" aria-labelledby=\"" + qid + "\"></div><div class=\"check-live\" aria-live=\"polite\"><p class=\"feedback\"></p></div>";
       d.querySelector("h4").textContent = item.q;
       const opts = d.querySelector(".opts"), fb = d.querySelector(".feedback");
       item.o.forEach(function (txt, j) {
@@ -111,15 +113,16 @@
           const ok = j === item.a;
           opts.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); x.setAttribute("aria-pressed", "false"); });
           b.setAttribute("aria-pressed", "true");
+          void b.offsetWidth;   // restart the shake/pop animation even when the same button is clicked again
           b.classList.add(ok ? "right" : "wrong");
           fb.className = "feedback " + (ok ? "good" : "bad");
-          fb.textContent = (ok ? "Correct. " : "Not quite. ") + item.why;
+          fb.textContent = ok ? "Correct. " + item.why : "Not quite. Look back at this lesson and try another answer.";
           if (ok) right.add(i); else right.delete(i);
           if (right.size === questions.length) {
             slot.setAttribute("data-passed", "");
             document.dispatchEvent(new CustomEvent("np:check-passed", { detail: slot }));
           } else slot.removeAttribute("data-passed");
-          window.NP && NP.sfx && NP.sfx(ok ? "correct" : "wrong");
+          if (window.NP && NP.answer) NP.answer(ok, b); else if (window.NP && NP.sfx) NP.sfx(ok ? "correct" : "wrong");
         });
         opts.appendChild(b);
       });

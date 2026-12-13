@@ -4,7 +4,7 @@
 <style>
 .lost-t{font-size:20.5px;font-weight:700;fill:#1a1817}
 .lost-q{font-size:30px;font-weight:800;fill:#1a1817}
-.lost-wob{transform-box:fill-box;transform-origin:50% 100%;animation:lost-wob 3.6s ease-in-out infinite}
+.lost-wob{transform-box:fill-box;transform-origin:50% 100%;animation:lost-wob 3.6s ease-in-out 1}
 @keyframes lost-wob{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.lost-wob{animation:none}}
 </style>

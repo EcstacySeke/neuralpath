@@ -17,7 +17,7 @@
 .m1-cap,.m1-tag{fill:var(--ink,#1a1817);font-size:23px;font-style:normal}
 .m1-cap{font-weight:600}
 .m1-tag{font-weight:700}
-.m1-fly{animation:m1-bob 3s ease-in-out infinite}
+.m1-fly{animation:m1-bob 2.4s ease-in-out 2}
 @keyframes m1-bob{50%{transform:translate(3px,-5px)}}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>

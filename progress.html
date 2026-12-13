@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard: XP, levels and badges | NeuralPath</title>
+  <title>Dashboard: XP, levels, and badges | NeuralPath</title>
   <meta name="description" content="Your NeuralPath dashboard: XP, level, module progress, badges, and your completion certificate.">
   <!--HEAD:start-->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -11,15 +11,18 @@
   <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/progress.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuralPath">
-  <meta property="og:title" content="Dashboard: XP, levels and badges | NeuralPath">
+  <meta property="og:title" content="Dashboard: XP, levels, and badges | NeuralPath">
   <meta property="og:description" content="Your NeuralPath dashboard: XP, level, module progress, badges, and your completion certificate.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/progress.html">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
   <!--HEAD:end-->
 </head>
 <body>
@@ -36,10 +39,11 @@
           <li><a href="module3.html">Ethical AI Use</a></li>
           <li><a href="progress.html" aria-current="page">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About &amp; sources</a></li>
+          <li><a href="about.html">About &amp; references</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="xp-pill" href="progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
         <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -51,13 +55,13 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Your dashboard</h1>
-        <p class="lead">Your level, module progress, badges and certificate. Everything is saved in this browser, with no account.</p>
+        <p class="head-cta"><a class="btn" data-continue href="module1.html">Start Module 1</a></p>
         <div class="head-art" aria-hidden="true"><!--ART:headdash:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="art-headdash-title art-headdash-desc" class="headdash-art">
 <title id="art-headdash-title">Badges pinned to a board</title>
 <desc id="art-headdash-desc">Illustration: a cork board on legs with three round badge patches pinned to it, in teal, claret and orange, showing a blueberry, a strawberry and a check mark. Below them, a meter card with a lightning bolt is partly filled with XP. On the floor beside the board lies a rolled certificate tied with a claret bow.</desc>
 <style>
-.headdash-sway{transform-box:view-box;transform-origin:148px 60px;animation:headdash-sway 4s ease-in-out infinite}
-@keyframes headdash-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.headdash-sway{transform-box:view-box;transform-origin:148px 60px;animation:headdash-sway 4s ease-in-out 1}
+@keyframes headdash-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.headdash-sway{animation:none}}
 </style>
 <circle cx="236" cy="120" r="92" fill="#ffc9bb"/>
@@ -99,22 +103,19 @@
 
     <div class="wrap dash">
       <div class="card empty-state" data-empty>
-        <h2>Nothing here yet</h2>
-        <p class="muted">Complete your first lesson to earn XP and your first badge. Everything you earn shows up on this page.</p>
-        <div class="actions-row">
-          <a class="btn" href="module1.html">Start Module 1</a>
-          <a href="#backup-h">Load a progress code from another device</a>
-        </div>
+        <h2>No progress yet</h2>
+        <p class="muted">Finish your first lesson to earn XP. Your level, badges, and certificate show up here as you go. Everything is saved in this browser, with no account.</p>
+        <p class="actions-row"><a href="#backup-h">Load a progress code from another device</a></p>
       </div>
 
       <section class="card level-card" aria-labelledby="level-h">
-        <p class="level-fig"><b data-level-num>1</b><span>Level</span></p>
-        <div class="level-info">
-          <h2 id="level-h"><span data-level-name>Newcomer</span></h2>
-          <p class="xp-line"><strong data-xp>0</strong> of <span data-xp-max>630</span> XP in the course</p>
-          <p class="xp-next" data-xp-next>0 of 100 XP to Level 2, Learner</p>
-          <div class="progress xp" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-xp-progress><span data-xp-bar></span></div>
-        </div>
+        <h2 id="level-h" class="sr-only">Summary</h2>
+        <dl class="kpis">
+          <div class="kpi lv"><dt>Level</dt><dd><span class="kpi-v" data-level-num>1</span><span class="kpi-s" data-level-name>Newcomer</span></dd></div>
+          <div class="kpi"><dt>XP</dt><dd><span class="kpi-v"><span data-xp>0</span> <small>of <span data-xp-max>630</span></small></span><span class="kpi-s" data-xp-left>100 XP to Level 2</span><span class="kpi-delta" data-xp-delta hidden></span></dd></div>
+          <div class="kpi"><dt>Steps done</dt><dd><span class="kpi-v"><span data-steps>0</span> <small>of <span data-steps-max>15</span></small></span><span class="kpi-s"><span data-overall-pct>0%</span> of the course</span></dd></div>
+          <div class="kpi"><dt>Badges</dt><dd><span class="kpi-v"><span data-badge-n>0</span> <small>of 6</small></span><span class="kpi-s" data-cert-state>Certificate locked</span></dd></div>
+        </dl>
         <div class="track-wrap" data-level-track>
         <div class="track" role="img" aria-label="Level track: 0 of 630 XP">
           <span class="fill"></span>
@@ -128,49 +129,30 @@
       </section>
 
       <section class="card mods-card" aria-labelledby="mods-h">
-        <h2 id="mods-h">Modules <span class="count"><span data-overall-pct>0%</span> of the course done</span></h2>
+        <h2 id="mods-h">Modules</h2>
         <ul class="meters" data-module-meters></ul>
       </section>
 
-      <section aria-labelledby="badges-h">
-        <h2 id="badges-h">Badges <span class="count" data-badge-count>0 of 6</span></h2>
-        <div class="badge-shelf" data-badges></div>
-      </section>
-
-      <section class="card details-card" aria-labelledby="details-h">
-        <h2 id="details-h">Scores by module</h2>
-        <div class="table-scroll">
-          <table class="simple stack">
-            <caption class="sr-only">Lessons, activity, best quiz score and XP for each module</caption>
-            <thead><tr><th scope="col">Module</th><th scope="col">Lessons</th><th scope="col">Activity</th><th scope="col">Best quiz</th><th scope="col">XP</th></tr></thead>
-            <tbody data-progress-table></tbody>
-          </table>
-        </div>
-        <div class="xp-guide">
-          <h3>How XP is counted</h3>
-          <ul>
-            <li>Complete a lesson: <strong>20 XP</strong></li>
-            <li>Complete an activity: <strong>50 XP</strong></li>
-            <li>Each correct quiz answer: <strong>15 XP</strong></li>
-            <li>Pass a quiz (4 of 5 or better): <strong>25 XP</strong></li>
-          </ul>
-        </div>
+      <section class="card badges-card" aria-labelledby="badges-h">
+        <h2 id="badges-h">Badges <span class="count" data-badge-count>0 of 6 earned</span></h2>
+        <div class="badge-shelf" data-badges><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="First Step badge (locked)"><circle cx="50" cy="50" r="46.75" fill="#fff3ef" stroke="#574b47" stroke-width="2.5" stroke-dasharray="6.5 3.99"></circle><path d="M52 35c2-7 9-11 17-10-1 7-9 11-17 10z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><circle cx="49" cy="55" r="19" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><path d="M42.5 39l.5-6 3.5 2.5 2.5-4 2.5 4 3.5-2.5.5 6z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path></svg><div class="name">First Step</div><div class="how">Complete your first lesson</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Model Trainer badge (locked)"><circle cx="50" cy="50" r="46.75" fill="#fff3ef" stroke="#574b47" stroke-width="2.5" stroke-dasharray="6.5 3.99"></circle><path d="M24.4 25.4C41.2 39.1 53.2 59 76 74.1" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="27" cy="44" r="6.5" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="34" cy="61" r="6.5" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="50" cy="72" r="6.5" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><path d="M48 22l8 8-8 8-8-8z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><path d="M70 29l8 8-8 8-8-8z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><path d="M63 42l8 8-8 8-8-8z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path></svg><div class="name">Model Trainer</div><div class="how">Pass the Module 1 quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Prompt Pro badge (locked)"><circle cx="50" cy="50" r="46.75" fill="#fff3ef" stroke="#574b47" stroke-width="2.5" stroke-dasharray="6.5 3.99"></circle><path d="M30 21h40a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H41l-11 9v-9a8 8 0 0 1-8-8V29a8 8 0 0 1 8-8z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><path d="M30 29.5h1.5M40 29.5h24.5" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 38.1h1.5M40 38.1h12.5" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 46.7h1.5M40 46.7h26.5" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 55.3h1.5M40 55.3h18.5" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 63.9h1.5M40 63.9h6.5" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="name">Prompt Pro</div><div class="how">Pass the Module 2 quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Ethics Guardian badge (locked)"><circle cx="50" cy="50" r="46.75" fill="#fff3ef" stroke="#574b47" stroke-width="2.5" stroke-dasharray="6.5 3.99"></circle><path d="M38 74h24l-4-8H42z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><path d="M50 35v31" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M26 37l-7 17M26 37l7 17M74 37l-7 17M74 37l7 17" fill="none" stroke="#574b47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="22" y="33" width="56" height="5" rx="2.5" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></rect><circle cx="50" cy="32" r="4.5" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="26" cy="48" r="6.5" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><path d="M74 40.5l7.5 7.5-7.5 7.5-7.5-7.5z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><path d="M15 54h22a11 8 0 0 1-22 0z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><path d="M63 54h22a11 8 0 0 1-22 0z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path></svg><div class="name">Ethics Guardian</div><div class="how">Pass the Module 3 quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Perfect Score badge (locked)"><circle cx="50" cy="50" r="46.75" fill="#fff3ef" stroke="#574b47" stroke-width="2.5" stroke-dasharray="6.5 3.99"></circle><path d="M37 37l9 9 19-19" fill="none" stroke="#574b47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="25" cy="62.5" r="4.8" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="37.5" cy="62.5" r="4.8" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="50" cy="62.5" r="4.8" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="62.5" cy="62.5" r="4.8" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><circle cx="75" cy="62.5" r="4.8" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle></svg><div class="name">Perfect Score</div><div class="how">Get 5 out of 5 on any quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="AI Explorer badge (locked)"><circle cx="50" cy="50" r="46.75" fill="#fff3ef" stroke="#574b47" stroke-width="2.5" stroke-dasharray="6.5 3.99"></circle><circle cx="32" cy="42" r="12" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></circle><path d="M68 27l14 14-14 14-14-14z" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></path><rect x="37" y="45" width="26" height="27" rx="3" fill="#fff3ef" stroke="#574b47" stroke-width="2.2" stroke-linejoin="round"></rect><path d="M42 51h15M42 55.5h10M42 60h16M42 64.5h12M42 69h7" fill="none" stroke="#574b47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="name">AI Explorer</div><div class="how">Earn all 3 module badges</div></div></div>
       </section>
 
       <section class="card cert-section" data-cert aria-labelledby="cert-h">
         <h2 id="cert-h">Certificate of completion</h2>
-        <p data-cert-locked>Earn all three module badges to unlock your printable certificate.</p>
+        <p data-cert-locked>Locked. Earn all three module badges to get your printable certificate. Module badges so far: <strong><span data-mod-badges>0</span> of 3</strong>.</p>
         <form class="cert-form" data-cert-form hidden>
           <label for="certName">Name to print on your certificate</label>
           <div class="cert-row">
-            <input id="certName" type="text" maxlength="60" autocomplete="off" required>
+            <input id="certName" name="certName" type="text" maxlength="60" autocomplete="name" spellcheck="false" required aria-describedby="certMsg">
             <button class="btn" type="submit">Create certificate</button>
           </div>
+          <p class="cert-msg" id="certMsg" role="status"></p>
           <p class="muted">Your name is only used to draw the certificate on this page. It is not saved or sent anywhere.</p>
         </form>
         <div class="certificate" data-cert-output hidden>
           <div class="cert-inner">
-            <img src="images/logo.svg" alt="" width="56" height="56">
+            <div class="cert-patches" data-cert-patches><svg viewBox="0 0 100 100" width="56" height="56" role="img" aria-label="Model Trainer badge"><circle cx="50" cy="50" r="46" fill="#0d7680"></circle><path d="M15.82 19.22C40 34 52 62 85.24 79.57A46 46 0 0 0 15.82 19.22z" fill="#08535a"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><path d="M24.4 25.4C41.2 39.1 53.2 59 76 74.1" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="27" cy="44" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><circle cx="34" cy="61" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><circle cx="50" cy="72" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M48 22l8 8-8 8-8-8z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M70 29l8 8-8 8-8-8z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M63 42l8 8-8 8-8-8z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path></svg><svg viewBox="0 0 100 100" width="56" height="56" role="img" aria-label="Prompt Pro badge"><circle cx="50" cy="50" r="46" fill="#b85c00"></circle><path d="M30 21h40a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H41l-11 9v-9a8 8 0 0 1-8-8V29a8 8 0 0 1 8-8z" fill="#8a4500"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><rect x="27" y="26.5" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="26.5" width="31.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="35.1" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="35.1" width="19.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="43.7" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="43.7" width="33.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="52.3" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="52.3" width="25.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="60.9" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="60.9" width="13.5" height="6" rx="3" fill="#fff"></rect></svg><svg viewBox="0 0 100 100" width="56" height="56" role="img" aria-label="Ethics Guardian badge"><circle cx="50" cy="50" r="46" fill="#990f3d"></circle><path d="M8.58 70h82.84a46 46 0 0 1-82.84 0z" fill="#6d0b2b"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><path d="M38 74h24l-4-8H42z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M50 35v31" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M26 37l-7 17M26 37l7 17M74 37l-7 17M74 37l7 17" fill="none" stroke="#ffe3dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="22" y="33" width="56" height="5" rx="2.5" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></rect><circle cx="50" cy="32" r="4.5" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><circle cx="26" cy="48" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M74 40.5l7.5 7.5-7.5 7.5-7.5-7.5z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M15 54h22a11 8 0 0 1-22 0z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M63 54h22a11 8 0 0 1-22 0z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path></svg></div>
             <p class="cert-kicker">Certificate of completion</p>
             <p class="cert-name" data-cert-name></p>
             <p>has passed all three NeuralPath modules:<br><strong>AI Fundamentals, Tools &amp; Techniques, and Ethical AI Use</strong></p>
@@ -181,33 +163,56 @@
         </div>
       </section>
 
+      <section class="card details-card" aria-labelledby="details-h">
+        <h2 id="details-h">Scores by module</h2>
+        <div class="table-scroll">
+          <table class="simple stack">
+            <caption class="sr-only">Lessons, activity, best quiz score and XP for each module</caption>
+            <thead><tr><th scope="col">Module</th><th scope="col">Lessons</th><th scope="col">Activity</th><th scope="col">Best quiz</th><th scope="col" class="num">XP</th></tr></thead>
+            <tbody data-progress-table></tbody>
+          </table>
+        </div>
+        <details class="xp-guide">
+          <summary>How XP is counted</summary>
+          <ul>
+            <li>Complete a lesson: <strong>20 XP</strong></li>
+            <li>Complete an activity: <strong>50 XP</strong></li>
+            <li>Each correct quiz answer: <strong>15 XP</strong></li>
+            <li>Pass a quiz (4 of 5 or better): <strong>25 XP</strong></li>
+          </ul>
+        </details>
+      </section>
+
       <section class="card backup" aria-labelledby="backup-h">
         <h2 id="backup-h">Move your progress to another device</h2>
-        <p class="muted">There are no accounts, so your progress is saved only in this browser. To keep going on another computer or phone, copy your progress code here and paste it into the box on the other device.</p>
+        <p class="muted">There are no accounts, so your progress lives only in this browser. Copy your code here, then paste it into the box on the other device.</p>
         <div class="backup-grid">
-          <div class="backup-col">
+          <div class="backup-col" data-backup-own>
             <label for="backupOut">Your progress code</label>
             <textarea id="backupOut" rows="3" readonly spellcheck="false" data-backup-out></textarea>
             <button class="btn secondary small" type="button" data-backup-copy>Copy code</button>
           </div>
           <form class="backup-col" data-backup-form>
             <label for="backupIn">Paste a code from another device</label>
-            <textarea id="backupIn" rows="3" spellcheck="false" autocomplete="off" required placeholder="NP2-..."></textarea>
+            <textarea id="backupIn" name="code" rows="3" spellcheck="false" autocomplete="off" required placeholder="NP2-…"></textarea>
             <button class="btn small" type="submit">Load progress</button>
           </form>
         </div>
         <p class="backup-msg" role="status" data-backup-msg></p>
-        <p class="muted small-print">Loading a code adds its progress to what is already here. It never removes anything. The code only holds your steps, scores and badge dates, never your name.</p>
+        <details>
+          <summary>What a code holds</summary>
+          <p class="muted small-print">Loading a code adds its progress to what is already here. It never removes anything. The code only holds your steps, scores, and badge dates, never your name.</p>
+        </details>
       </section>
 
       <p class="reset-row"><button class="link-btn danger" type="button" data-reset>Reset progress</button></p>
-      <dialog class="confirm" id="resetDialog" aria-labelledby="reset-h">
+      <dialog class="confirm" id="resetDialog" aria-labelledby="reset-h" aria-describedby="reset-desc">
         <form method="dialog">
           <h2 id="reset-h">Reset all progress?</h2>
-          <p>This erases your XP, badges and quiz scores on this device. It cannot be undone.</p>
+          <p id="reset-desc">This erases your lessons, activities, quiz scores, XP, and badges on this device. It can’t be undone.</p>
           <div class="actions">
-            <button class="btn secondary" value="cancel">Cancel</button>
-            <button class="btn danger" value="reset">Reset progress</button>
+            <button type="submit" class="btn secondary" value="cancel">Cancel</button>
+            <button type="submit" class="btn danger" value="reset">Reset progress</button>
           </div>
         </form>
       </dialog>
@@ -235,13 +240,13 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, sources and credits</a></li>
+            <li><a href="about.html">About, references, and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
-        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
+        <span>Plain HTML, CSS, and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>

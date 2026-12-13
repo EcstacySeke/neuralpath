@@ -23,7 +23,7 @@
   const MAX_XP = IDS.length * (3 * XP.lesson + XP.demo + 5 * XP.perQuestion + XP.pass);
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Sound effects come from js/sfx.js (synthesized in the browser). Every call is safe if it is missing.
-  function sfx(name) { if (window.NPSound) window.NPSound.play(name); }
+  function sfx(name, opts) { if (window.NPSound) window.NPSound.play(name, opts); }
 
   const BADGES = [
     { id: "first", name: "First Step", how: "Complete your first lesson", done: "You completed your first lesson", color: "#e47b9c", icon: "berry" },
@@ -37,22 +37,64 @@
   /* ---------- storage ---------- */
   function blank() {
     const p = { earned: {} };
-    IDS.forEach(function (m) { p[m] = { lessons: [], demo: false, quiz: 0 }; });
+    IDS.forEach(function (m) { p[m] = { lessons: [], demo: false, quiz: 0, tried: false }; });
     return p;
   }
+  // Stored progress is checked with the same rules as an imported code, so a damaged or
+  // hand-edited record can't break the page or give more than the 630 XP the course allows
+  function clean(s) {
+    const p = blank();
+    if (!s || typeof s !== "object") return p;
+    IDS.forEach(function (m) {
+      const v = s[m];
+      if (!v || typeof v !== "object") return;
+      const okId = new RegExp("^" + m + "-l[1-3]$");
+      p[m].lessons = Array.isArray(v.lessons) ? v.lessons.filter(function (id, i, a) { return typeof id === "string" && okId.test(id) && a.indexOf(id) === i; }) : [];
+      p[m].demo = v.demo === true;
+      p[m].quiz = Number.isInteger(v.quiz) ? Math.max(0, Math.min(5, v.quiz)) : 0;
+      p[m].tried = v.tried === true;
+    });
+    if (s.earned && typeof s.earned === "object") {
+      BADGES.forEach(function (b) {
+        const t = s.earned[b.id];
+        if (typeof t === "string" && t.length < 40 && !isNaN(Date.parse(t))) p.earned[b.id] = new Date(t).toISOString();
+      });
+    }
+    return p;
+  }
+  // If the browser blocks storage, progress is kept in memory until the tab closes
+  let memo = null;
+  function readRaw() {
+    if (memo !== null) return memo;
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
   function load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY));
-      const p = blank();
-      if (saved) {
-        IDS.forEach(function (m) { if (saved[m]) Object.assign(p[m], saved[m]); });
-        if (saved.earned) p.earned = saved.earned;
-      }
-      return p;
-    } catch (e) { return blank(); }
+    try { return clean(JSON.parse(readRaw())); } catch (e) { return blank(); }
   }
   function save(p) {
-    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* private mode: progress won't persist */ }
+    const s = JSON.stringify(p);
+    try { localStorage.setItem(KEY, s); memo = null; }
+    catch (e) {
+      if (memo === null) setTimeout(function () { toast("<div>This browser is blocking saved data, so your progress will last only until you close this tab.</div>", "", "storage"); }, 0);
+      memo = s;
+    }
+  }
+
+  // The dashboard remembers what it last showed (steps and XP) in this browser
+  const SEEN_KEY = "neuralpath-dash-seen";
+  let visitSeen = null;   // read once per page view, so loading a code on the dashboard does not change "since your last visit"
+  function lastSeen() {
+    if (!visitSeen) { try { visitSeen = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) { visitSeen = {}; } }
+    return visitSeen;
+  }
+  function saveSeen(p, xp, badges) {
+    const segs = {};
+    IDS.forEach(function (m) {
+      const s = p[m];
+      segs[m] = [1, 2, 3].map(function (k) { return s.lessons.indexOf(m + "-l" + k) > -1 ? "on" : ""; })
+        .concat([s.demo ? "on" : "", s.quiz >= PASS ? "on" : ""]);
+    });
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify({ xp: xp, segs: segs, badges: badges || [], at: Date.now() })); } catch (e) { /* not saved */ }
   }
 
   /* ---------- progress code (move progress to another device; there are no accounts) ---------- */
@@ -249,6 +291,8 @@
   }
   const BOLT = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>';
   const ICO_TODO = '<svg class="ring-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CROSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
   const ICO_DONE = '<svg class="ring-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const MENU_ICONS = '<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
     '<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -258,43 +302,105 @@
   }
 
   /* ---------- toasts (queued, dismissible) ---------- */
-  function toast(html) {
+  function toastStack() {
     let stack = document.querySelector(".toast-stack");
     if (!stack) {
       stack = document.createElement("div");
       stack.className = "toast-stack";
-      stack.setAttribute("role", "status");
-      stack.setAttribute("aria-live", "polite");
       document.body.appendChild(stack);
     }
-    const t = document.createElement("div");
-    t.className = "toast";
-    t.innerHTML = html + '<button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>';
-    function close() {
-      if (!t.parentNode) return;
-      t.classList.add("out");
-      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, REDUCED ? 0 : 260);
+    return stack;
+  }
+  const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function closeToast(t) {
+    if (!t.parentNode || t.classList.contains("out")) return;
+    t.classList.add("out");
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, REDUCED ? 0 : 160);
+  }
+  // One hidden live region speaks each new message once (toasts and XP), without badge images or button labels
+  function liveLog() {
+    let log = document.querySelector(".np-live");
+    if (!log) {
+      log = document.createElement("div");
+      log.className = "np-live sr-only";
+      log.setAttribute("aria-live", "polite");
+      log.setAttribute("aria-relevant", "additions");
+      document.body.appendChild(log);
     }
+    return log;
+  }
+  function announce(text) {
+    const sr = document.createElement("p");
+    sr.textContent = text;
+    liveLog().appendChild(sr);
+    setTimeout(function () { sr.remove(); }, 6000);
+  }
+  // key (optional): a newer toast with the same key replaces the older one.
+  // At most one toast shows on a phone and two on a bigger screen; the oldest leaves first.
+  function toast(html, kind, key) {
+    const stack = toastStack();
+    if (key) stack.querySelectorAll('.toast[data-key="' + key + '"]').forEach(function (old) { old.remove(); });
+    const t = document.createElement("div");
+    t.className = "toast" + (kind ? " " + kind : "");
+    if (key) t.setAttribute("data-key", key);
+    t.innerHTML = html + '<button type="button" class="toast-close" aria-label="Dismiss notification">' + CLOSE_ICON + "</button>";
+    function onKey(e) { if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(); }
+    function dodge(e) {
+      if (t.contains(e.target) || !e.target.getBoundingClientRect) return;
+      const a = e.target.getBoundingClientRect(), r = t.getBoundingClientRect();
+      if (a.bottom > r.top && a.top < r.bottom && a.right > r.left && a.left < r.right) close();
+    }
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", dodge);
+      closeToast(t);
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", dodge);
     t.querySelector(".toast-close").addEventListener("click", close);
     stack.appendChild(t);
-    while (stack.children.length > 3) stack.removeChild(stack.firstChild);
-    setTimeout(close, 6000);
+    const said = t.querySelector("div");
+    announce(said ? said.textContent : t.textContent);
+    const max = window.matchMedia && window.matchMedia("(max-width: 560px)").matches ? 1 : 2;
+    const live = Array.prototype.filter.call(stack.querySelectorAll(".toast"), function (x) { return !x.classList.contains("out"); });
+    live.slice(0, Math.max(0, live.length - max)).forEach(closeToast);
+    // Closes by itself after 5 seconds (on phones, also when the page scrolls), but never while the pointer or keyboard focus is on it
+    let timer = setTimeout(close, 5000);
+    const hold = function () { clearTimeout(timer); };
+    const resume = function () { clearTimeout(timer); timer = setTimeout(close, 4000); };
+    // On a phone the toast sits over the lesson, so scrolling the page also puts it away
+    if (window.matchMedia && window.matchMedia("(max-width: 560px)").matches) {
+      const y0 = window.scrollY;
+      const onScroll = function () { if (Math.abs(window.scrollY - y0) > 80) { window.removeEventListener("scroll", onScroll); close(); } };
+      setTimeout(function () { if (t.isConnected) window.addEventListener("scroll", onScroll, { passive: true }); }, 400);
+    }
+    t.addEventListener("pointerenter", hold);
+    t.addEventListener("pointerleave", resume);
+    t.addEventListener("focusin", hold);
+    t.addEventListener("focusout", function (e) { if (!t.contains(e.relatedTarget)) resume(); });
   }
 
   /* ---------- badge celebration ---------- */
-  function confetti() {
+  // o (optional): { x, y, count, up } sets where the burst starts, how big it is and how hard it fires upward
+  function confetti(o) {
     if (REDUCED) return;
+    o = o || {};
     const cv = document.createElement("canvas");
     cv.className = "confetti"; cv.setAttribute("aria-hidden", "true");
-    const W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
+    const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.setAttribute("popover", "manual");
     document.body.appendChild(cv);
+    if (typeof cv.showPopover === "function") { try { cv.showPopover(); } catch (e) { /* older browsers: plain fixed canvas */ } }
     const ctx = cv.getContext("2d");
+    ctx.scale(dpr, dpr);
     const colors = ["#0d7680", "#b85c00", "#990f3d", "#e47b9c", "#1a1817"];
     const bits = [];
-    for (let i = 0; i < 140; i++) {
+    const ox = o.x != null ? o.x : W / 2, oy = o.y != null ? o.y : H * 0.42, up = o.up != null ? o.up : 14;
+    for (let i = 0; i < (o.count || 140); i++) {
       bits.push({
-        x: W / 2 + (Math.random() - 0.5) * 160, y: H * 0.42,
-        vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4,
+        x: ox + (Math.random() - 0.5) * (o.x != null ? 30 : 160), y: oy,
+        vx: o.dir ? o.dir * (4 + Math.random() * 9) : (Math.random() - 0.5) * 14, vy: -Math.random() * up - (up > 6 ? 4 : 0),
         s: Math.random() * 7 + 5, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
         c: colors[i % colors.length], round: i % 2 === 0
       });
@@ -322,27 +428,47 @@
       d = document.createElement("dialog");
       d.className = "celebrate";
       d.setAttribute("aria-labelledby", "celebrate-title");
+      d.setAttribute("aria-describedby", "celebrate-desc");
       document.body.appendChild(d);
-      d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+      d.addEventListener("click", function (e) {
+        if (e.target === d && performance.now() - Number(d.dataset.opened || 0) > 400) d.close();
+      });
       d.addEventListener("close", function () { sfx("close"); });
     }
-    const main = earned[0];
-    const others = earned.slice(1).map(function (b) { return b.name; });
+    // The course badge (all three modules) leads when it is earned, with the three module patches under it
+    const finale = earned.filter(function (b) { return b.id === "all"; })[0];
+    const main = finale || earned[0];
+    const others = earned.filter(function (b) { return b !== main; });
+    const row = function (list, cls) {
+      return '<ul class="patches ' + cls + '" role="list">' + list.map(function (b, i) {
+        return '<li style="--i:' + i + '">' + badgeSVG(b, 52) + "<span>" + b.name + "</span></li>";
+      }).join("") + "</ul>";
+    };
+    const mods = BADGES.filter(function (b) { return MODULES[b.id]; });
     d.innerHTML =
       '<div class="burst">' + badgeSVG(main, 130) + "</div>" +
-      '<p class="kicker">Badge earned</p>' +
-      '<h2 id="celebrate-title">' + main.name + "</h2>" +
-      "<p>" + main.done + ".</p>" +
-      (others.length ? "<p><strong>Also earned:</strong> " + others.join(", ") + "</p>" : "") +
+      '<h2 id="celebrate-title">' + (finale ? "Course complete" : main.name) + "</h2>" +
+      '<p id="celebrate-desc">Badge earned. ' + (finale ? main.name + ": " + main.done.charAt(0).toLowerCase() + main.done.slice(1) : main.done) + ".</p>" +
+      (finale ? row(mods, "mods") + "<p>Your certificate is unlocked. Add your name on the dashboard to print it.</p>" : "") +
+      (others.filter(function (b) { return !finale || !MODULES[b.id]; }).length
+        ? '<p class="also">Also earned</p>' + row(others.filter(function (b) { return !finale || !MODULES[b.id]; }), "also") : "") +
       (gained > 0 ? '<p class="xp-gain">+' + gained + " XP</p>" : "") +
-      (lvUp ? "<p>You reached a new level: <strong>" + lvUp + "</strong>.</p>" : "") +
-      '<div class="actions"><button type="button" class="btn" data-close>Keep learning</button>' +
-      '<a class="btn secondary" href="progress.html">Open your dashboard</a></div>';
+      (lvUp ? '<p class="lv-up"><span class="toast-lv" aria-hidden="true">' + lvUp.num + "</span><span>You reached <strong>Level " + lvUp.num + ": " + lvUp.name + "</strong>.</span></p>" : "") +
+      '<div class="actions">' +
+      (finale ? '<a class="btn" href="progress.html#cert-h">Get your certificate</a><button type="button" class="btn secondary" data-close>Keep learning</button>'
+              : '<button type="button" class="btn" data-close>Keep learning</button><a class="btn secondary" href="progress.html">Open your dashboard</a>') +
+      "</div>";
     d.querySelector("[data-close]").addEventListener("click", function () { d.close(); });
-    if (!d.open) d.showModal();
-    d.querySelector("[data-close]").focus();
+    if (!d.open) { d.showModal(); d.dataset.opened = performance.now(); }
+    (d.querySelector(".actions .btn") || d.querySelector("[data-close]")).focus();
     sfx("badge");
+    if (lvUp) setTimeout(function () { sfx("levelup"); }, 950);
     confetti();
+    // The finale gets a second burst from both sides
+    if (finale) setTimeout(function () {
+      confetti({ x: 0, y: window.innerHeight * 0.7, count: 70, up: 16, dir: 1 });
+      confetti({ x: window.innerWidth, y: window.innerHeight * 0.7, count: 70, up: 16, dir: -1 });
+    }, 600);
     return true;
   }
   function celebrate(before, after, sound) {
@@ -352,33 +478,115 @@
     const lvUp = lvAfter.num > lvBefore.num ? lvAfter.name : "";
     // Module badges get the big celebration; "First Step" alone just gets a toast
     const big = earned.filter(function (b) { return b.id !== "first"; });
-    if (big.length && showCelebration(big.concat(earned.filter(function (b) { return b.id === "first"; })), gained, lvUp)) return;
-    sfx(lvUp ? "levelup" : sound ? sound : gained > 0 ? "xp" : "");
-    if (gained > 0) xpFloat(gained);
+    if (big.length && showCelebration(big.concat(earned.filter(function (b) { return b.id === "first"; })), gained, lvUp ? lvAfter : null)) return;
+    // sound can be a name ("wrong"), { name: "step", n: 3 } for the module tune, or false for silence
+    const snd = sound && typeof sound === "object" ? sound : { name: sound || "" };
+    const done = snd.name === "step" && snd.n >= STEPS;
+    if (sound !== false) { if (snd.name) sfx(snd.name, snd); else if (gained > 0) sfx("xp"); }
+    if (lvUp) setTimeout(function () { sfx("levelup"); }, snd.name ? 380 : 0);
+    if (gained > 0) { xpFloat(gained); if (snd.name === "step") sparks(lastHit); }
+    // Finishing all five steps of a module completes its tune; confetti marks the moment
+    if (done && !lvUp) confetti();
     if (gained <= 0 && !earned.length) return;
+    // Plain XP gets the flying chip and the header count, not a toast (screen readers still hear it)
+    if (!lvUp && !earned.length && !done) { announce("+" + gained + " XP. You now have " + totalXP(after) + " XP."); return; }
+    if (lvUp) {
+      // Level up gets its own moment: a big level number in the toast and a burst from the XP pill
+      const pill = document.querySelector(".xp-pill");
+      const r = pill && pill.getBoundingClientRect();
+      confetti(r && r.width ? { x: r.left + r.width / 2, y: r.bottom, count: 70, up: 3 } : { count: 90 });
+      toast('<span class="toast-lv" aria-hidden="true">' + lvAfter.num + "</span><div><strong>Level " + lvAfter.num + ": " + lvUp + "</strong><br>" +
+        (earned.length ? "Badge earned: " + earned.map(function (b) { return b.name; }).join(" and ") + ". " : "") +
+        (gained > 0 ? "+" + gained + " XP. " : "") + '<a href="progress.html">Open your dashboard</a></div>', "level", "progress");
+      return;
+    }
     let msg = earned.length ? badgeSVG(earned[0], 40) : '<span class="toast-xp">' + BOLT + "</span>";
     msg += "<div>";
     if (earned.length) msg += "<strong>Badge earned: " + earned.map(function (b) { return b.name; }).join(" and ") + "</strong><br>";
     if (gained > 0) msg += "<strong>+" + gained + " XP.</strong> ";
-    if (lvUp) msg += "You reached a new level: <strong>" + lvUp + "</strong>. ";
+    if (snd.name === "step" && snd.n >= STEPS) msg += "Module complete. ";
     msg += '<a href="progress.html">Open your dashboard</a></div>';
-    toast(msg);
+    toast(msg, "", "progress");
   }
   // "+20 XP" floats up from the button that earned it
   let lastHit = null;
-  function xpFloat(gained) {
-    if (REDUCED || !lastHit || !document.body.contains(lastHit)) return;
-    const r = lastHit.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) return;
-    const f = document.createElement("span");
-    f.className = "xp-float"; f.setAttribute("aria-hidden", "true");
-    f.textContent = "+" + gained + " XP";
-    f.style.left = (r.left + r.width / 2) + "px";
-    f.style.top = (r.top + r.height / 2) + "px";
-    document.body.appendChild(f);
-    setTimeout(function () { f.remove(); }, 1300);
+  function onScreen(el) {
+    if (!el || !document.body.contains(el)) return null;
+    const r = el.getBoundingClientRect();
+    return r.bottom < 0 || r.top > window.innerHeight ? null : r;
   }
-  function update(fn, sound) {
+  let chips = 0;   // chips on screen right now, so a second one sits above the first
+  function floatChip(el, text, kind) {
+    const r = !REDUCED && onScreen(el);
+    if (!r) return null;
+    const f = document.createElement("span");
+    f.className = "xp-float" + (kind ? " " + kind : ""); f.setAttribute("aria-hidden", "true");
+    f.textContent = text;
+    f.style.left = (r.left + r.width / 2) + "px";
+    f.style.top = (r.top + r.height / 2 - chips * 34) + "px";
+    document.body.appendChild(f);
+    chips++;
+    setTimeout(function () { f.remove(); chips = Math.max(0, chips - 1); }, 1300);
+    return f;
+  }
+  // "+20 XP" rises from the button, then flies into the XP pill in the header, which counts up when it lands
+  let flight = 0;   // ms until a flying chip lands (render() waits this long before counting the pill up)
+  function xpFloat(gained) {
+    const pill = document.querySelector(".xp-pill");
+    const from = !REDUCED && onScreen(lastHit), to = pill && onScreen(pill);
+    if (!from || !to || typeof document.body.animate !== "function") { floatChip(lastHit, "+" + gained + " XP"); return; }
+    const f = document.createElement("span");
+    f.className = "xp-float flying"; f.setAttribute("aria-hidden", "true");
+    f.textContent = "+" + gained + " XP";
+    const x0 = from.left + from.width / 2, y0 = from.top + from.height / 2;
+    f.style.left = x0 + "px"; f.style.top = y0 + "px";
+    document.body.appendChild(f);
+    const dx = to.left + to.width / 2 - x0, dy = to.top + to.height / 2 - (y0 - 40);
+    f.animate([{ transform: "translate(-50%, -50%) scale(.7)", opacity: 0 }, { transform: "translate(-50%, calc(-50% - 40px)) scale(1.05)", opacity: 1 }],
+      { duration: 160, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" });
+    f.animate([{ transform: "translate(-50%, calc(-50% - 40px)) scale(1.05)", opacity: 1 },
+      { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), calc(-50% - 40px + " + dy.toFixed(1) + "px)) scale(.6)", opacity: 0.9 }],
+      { duration: 480, delay: 160, easing: "cubic-bezier(.77, 0, .175, 1)", fill: "forwards" });
+    flight = 640;
+    setTimeout(function () { f.remove(); }, 660);
+  }
+  // A ring of sparks flies out from the button that finished a step (in the module's colour)
+  function sparks(el) {
+    const r = !REDUCED && onScreen(el);
+    if (!r || typeof el.animate !== "function") return;
+    const color = getComputedStyle(el).getPropertyValue("--accent").trim() || "#990f3d";
+    const box = document.createElement("div");
+    box.className = "sparks"; box.setAttribute("aria-hidden", "true");
+    box.style.left = (r.left + r.width / 2) + "px"; box.style.top = (r.top + r.height / 2) + "px";
+    document.body.appendChild(box);
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("i");
+      const a = (i / 14) * Math.PI * 2 + Math.random() * 0.35;
+      const dx = Math.cos(a) * (r.width / 2 + 14 + Math.random() * 22), dy = Math.sin(a) * (r.height / 2 + 14 + Math.random() * 22);
+      s.style.background = i % 4 === 0 ? "#1a1817" : color;
+      box.appendChild(s);
+      s.animate([{ transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), calc(-50% + " + dy.toFixed(1) + "px)) scale(.3)", opacity: 0 }],
+        { duration: 560, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" });
+    }
+    setTimeout(function () { box.remove(); }, 640);
+  }
+  // Right answers in a row on this page lift the "correct" sound one note each. A wrong answer resets the streak.
+  // Clicking the right answer of a question you already got right does not grow the streak.
+  let streak = 0;
+  const scored = typeof WeakSet === "function" ? new WeakSet() : null;
+  function answer(ok, el) {
+    if (!ok) { streak = 0; sfx("wrong"); return 0; }
+    const q = el && el.closest ? el.closest(".scenario, .sort-item, fieldset, .check-q, [data-q]") || el : null;
+    if (q && scored && scored.has(q)) { sfx("correct", { n: Math.max(1, streak) }); return streak; }
+    if (q && scored) scored.add(q);
+    streak++;
+    sfx("correct", { n: streak });
+    if (streak === 3 || streak % 5 === 0) floatChip(el, streak + " in a row", "streak");
+    return streak;
+  }
+  // delay (ms, optional): progress is saved at once, but the celebration waits (used by the quiz tally)
+  function update(fn, sound, delay) {
     const before = load();
     const after = JSON.parse(JSON.stringify(before));
     fn(after);
@@ -387,14 +595,50 @@
       if (!hasBadge(after, b.id)) delete after.earned[b.id];
     });
     save(after);
-    celebrate(before, after, sound);
-    render();
+    const finish = function () { celebrate(before, after, sound); render(); };
+    if (delay) setTimeout(finish, delay); else finish();
   }
 
   /* ---------- rendering ---------- */
   function setAll(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
   let shownBadges = null;   // badges visible at the last render, so only new ones animate
   let lastXP = null;        // XP at the last render, so the header pill can bump when it grows
+  let shownSteps = null;    // which steps were done at the last render, so only a step finished now animates
+  function bumpPill(pill) {
+    if (REDUCED || !pill || typeof pill.animate !== "function") return;
+    pill.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }],
+      { duration: 250, easing: "cubic-bezier(.23, 1, .32, 1)" });
+  }
+  // The pill's XP number counts up to the new total with soft ticks. The real number is already in
+  // the page (for screen readers and copy/paste); the counting copy on top of it is hidden from them.
+  let rollRun = 0;
+  function rollPill(pill, from, to, levelChanged, wait) {
+    const num = pill && pill.querySelector(".xp-num");
+    if (REDUCED || !num || to <= from) return;
+    const run = ++rollRun;
+    num.querySelectorAll(".xp-roll").forEach(function (old) { old.remove(); });
+    const roll = document.createElement("span");
+    roll.className = "xp-roll"; roll.setAttribute("aria-hidden", "true");
+    roll.textContent = from + " XP";
+    num.appendChild(roll); num.classList.add("rolling");
+    const dur = 700;
+    let start = 0, lastTick = 0;
+    function frame(now) {
+      if (run !== rollRun || !roll.isConnected) { roll.remove(); if (run === rollRun) num.classList.remove("rolling"); return; }
+      if (!start) { start = now; bumpPill(pill); }
+      const t = Math.min(1, (now - start) / dur);
+      roll.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3))) + " XP";
+      if (t < 0.9 && now - lastTick > 75) { sfx("tick", { k: t }); lastTick = now; }
+      if (t < 1) requestAnimationFrame(frame);
+      else { roll.remove(); num.classList.remove("rolling"); }
+    }
+    setTimeout(function () { requestAnimationFrame(frame); }, wait || 0);
+    if (levelChanged && typeof pill.animate === "function") {
+      const lv = pill.querySelector(".xp-lv");
+      if (lv) lv.animate([{ transform: "translateY(70%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.3, 1.5, .5, 1)" });
+      pill.animate([{ boxShadow: "0 0 0 0 rgba(153, 15, 61, .55)" }, { boxShadow: "0 0 0 12px rgba(153, 15, 61, 0)" }], { duration: 800, easing: "ease-out", iterations: 2 });
+    }
+  }
 
   function render() {
     const p = load();
@@ -402,7 +646,8 @@
     const xp = totalXP(p);
     const lv = level(xp);
 
-    // XP pill in the header of every page: level, a small meter to the next level, and total XP
+    // XP pill in the header of every page (its markup is in the page, so nothing shifts when this runs).
+    // Its small meter is the same measure as the dashboard's track: XP out of the course total.
     let pill = document.querySelector(".xp-pill");
     const tools = document.querySelector(".site-header .header-tools");
     if (!pill && tools) {
@@ -410,16 +655,24 @@
       pill.className = "xp-pill"; pill.href = "progress.html";
       pill.innerHTML = '<span class="xp-lv"></span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span>' +
         '<span class="xp-num"></span><span class="sr-only xp-sr"></span>';
-      pill.addEventListener("animationend", function () { pill.classList.remove("bump"); });
       tools.insertBefore(pill, tools.firstChild);
     }
     if (pill) {
       // Visible text stays inside the accessible name (WCAG 2.5.3); the extra words are for screen readers
       pill.querySelector(".xp-lv").textContent = "Level " + lv.num;
-      pill.querySelector(".xp-meter i").style.setProperty("--p", lv.pct + "%");
+      pill.querySelector(".xp-meter i").style.setProperty("--p", Math.min(100, xp / MAX_XP * 100).toFixed(1) + "%");
       pill.querySelector(".xp-num").textContent = xp + " XP";
       pill.querySelector(".xp-sr").textContent = ". " + lv.name + ". Open your dashboard";
-      if (lastXP !== null && xp > lastXP && !REDUCED) { pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump"); }
+      pill.title = xp + " of " + MAX_XP + " XP. " + (lv.next ? (lv.next - xp) + " XP to Level " + (lv.num + 1) + "." : "Top level reached.");
+      if (lastXP !== null && xp > lastXP) {
+        // If a badge dialog is open, the pill is behind its backdrop: bump it when the dialog closes
+        const from = lastXP, lvChanged = level(from).num !== lv.num;
+        const wait = flight; flight = 0;
+        const go = function () { rollPill(pill, from, xp, lvChanged, wait); };
+        const dlg = document.querySelector("dialog.celebrate[open]");
+        if (dlg) dlg.addEventListener("close", go, { once: true });
+        else go();
+      }
     }
     lastXP = xp;
 
@@ -431,32 +684,62 @@
       track.setAttribute("aria-label", "Level track: " + xp + " of " + MAX_XP + " XP. Level " + lv.num + ", " + lv.name + ".");
       box.querySelectorAll(".tick").forEach(function (t, i) { t.classList.toggle("reached", LEVELS[i] && xp >= LEVELS[i].min); });
       const you = box.querySelector(".you");
-      if (you) you.textContent = "You: " + xp + " XP";
+      if (you) you.textContent = "You";
     });
 
-    // Dashboard: one meter per module (built once, then updated, so the fill animates)
+    // Dashboard: one row per module. Five segments (3 lessons, the activity, the quiz);
+    // a quiz taken but not passed gets a dashed segment and a "Retake" flag, so the problem shows where it is.
+    // What the dashboard showed last time, so steps finished since then fill in one by one
+    // and the XP figure can say how much was earned since that visit
+    const seen = document.querySelector("[data-module-meters]") ? lastSeen() : null;
+    let fresh = 0;
     setAll("[data-module-meters]", function (list) {
-      if (!list.children.length) {
-        list.innerHTML = IDS.map(function (m, i) {
-          return '<li style="--c:var(--' + m + ')"><a class="meter-name" href="' + MODULES[m].url + '"><span class="sw" aria-hidden="true"></span>' +
-            (i + 1) + ". " + MODULES[m].title + "</a>" +
-            '<div class="progress" role="progressbar" aria-label="Module ' + (i + 1) + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="' + m + '">' +
-            '<span data-module-bar="' + m + '"></span></div>' +
-            '<p class="meter-fig" data-meter-fig="' + m + '"></p></li>';
-        }).join("");
-      }
-      IDS.forEach(function (m) {
-        const fig = list.querySelector('[data-meter-fig="' + m + '"]');
-        const n = moduleSteps(p, m);
+      list.innerHTML = IDS.map(function (m, i) {
+        const s = p[m], url = MODULES[m].url, n = moduleSteps(p, m);
+        const parts = [1, 2, 3].map(function (k) { return s.lessons.indexOf(m + "-l" + k) > -1 ? "on" : ""; });
+        parts.push(s.demo ? "on" : "");
+        const failed = s.quiz < PASS && (s.tried || s.quiz > 0);
+        parts.push(s.quiz >= PASS ? "on" : failed ? "miss" : "");
+        const was = seen && seen.segs && seen.segs[m];
+        const marked = parts.map(function (c, k) {
+          if (c !== "on" || (was && was[k] === "on") || !seen) return c;
+          return 'on fresh" style="--i:' + (fresh++);
+        });
         let next = "";
-        const s = p[m];
-        for (let i = 1; i <= 3 && !next; i++) if (s.lessons.indexOf(m + "-l" + i) < 0) next = '<a class="meter-next" href="' + MODULES[m].url + "#" + m + "-l" + i + '">Next: Lesson ' + i + "</a>";
-        if (!next && !s.demo) next = '<a class="meter-next" href="' + MODULES[m].url + '#demo">Next: Activity</a>';
-        if (!next && s.quiz < PASS) next = '<a class="meter-next" href="' + MODULES[m].url + '#quiz">Next: Quiz</a>';
-        if (!next) next = '<span class="meter-next">Badge earned</span>';
-        fig.innerHTML = "<b>" + n + " of 5</b> steps, " + moduleXP(p, m) + " XP" + next;
-      });
+        for (let k = 1; k <= 3 && !next; k++) if (s.lessons.indexOf(m + "-l" + k) < 0) next = '<a class="meter-next" href="' + url + "#" + m + "-l" + k + '">Next: Lesson ' + k + "</a>";
+        if (!next && !s.demo) next = '<a class="meter-next" href="' + url + '#demo">Next: Activity</a>';
+        if (!next && !failed && s.quiz < PASS) next = '<a class="meter-next" href="' + url + '#quiz">Next: Quiz</a>';
+        const quiz = s.quiz >= PASS ? '<span class="meter-next">Quiz ' + s.quiz + " of 5. Badge earned</span>"
+          : failed ? '<a class="flag" href="' + url + '#quiz">Quiz ' + s.quiz + " of 5, need " + PASS + ". Retake</a>" : "";
+        return '<li class="' + m + '" style="--c:var(--' + m + ')"><a class="meter-name" href="' + url + '"><span class="sw" aria-hidden="true"></span>' +
+          (i + 1) + ". " + MODULES[m].title + "</a>" +
+          '<div class="seg" role="img" aria-label="Module ' + (i + 1) + ": " + n + ' of 5 steps done">' +
+          marked.map(function (c) { return '<span class="' + c + '"></span>'; }).join("") + "</div>" +
+          '<p class="meter-fig"><b>' + n + " of 5</b> steps, " + moduleXP(p, m) + " XP" + next + quiz + "</p></li>";
+      }).join("");
     });
+    if (seen) {
+      setAll("[data-xp-delta]", function (el) {
+        const d = xp - (seen.xp || 0);
+        el.hidden = !(seen.at && d > 0);
+        el.innerHTML = '<span aria-hidden="true" data-count>+' + d + ' XP since your last visit</span><span class="sr-only">+' + d + " XP since your last visit</span>";
+      });
+      setAll("[data-xp-delta]", function (el) {
+        const d = xp - (seen.xp || 0);
+        if (el.hidden || REDUCED || d <= 0) return;
+        const t0 = performance.now();
+        (function frame(now) {
+          const t = Math.min(1, (now - t0 - 300) / 600);
+          const c = el.querySelector("[data-count]");
+          if (t > 0 && c) c.textContent = "+" + Math.round(d * (1 - Math.pow(1 - t, 3))) + " XP since your last visit";
+          if (t < 1) requestAnimationFrame(frame);
+        })(t0);
+      });
+    }
+    const stepsDone = IDS.reduce(function (t, m) { return t + moduleSteps(p, m); }, 0);
+    setAll("[data-steps]", function (el) { el.textContent = stepsDone; });
+    setAll("[data-steps-max]", function (el) { el.textContent = STEPS * IDS.length; });
+    setAll("[data-xp-left]", function (el) { el.textContent = lv.next ? (lv.next - xp) + " XP to Level " + (lv.num + 1) : "Top level reached"; });
 
     setAll("[data-overall-bar]", function (el) { el.style.setProperty("--p", pct + "%"); });
     setAll("[data-overall-pct]", function (el) { el.textContent = pct + "%"; });
@@ -466,13 +749,14 @@
     setAll("[data-level-num]", function (el) { el.textContent = lv.num; });
     setAll("[data-level-name]", function (el) { el.textContent = lv.name; });
     setAll("[data-xp-next]", function (el) {
-      el.textContent = lv.next ? (xp - lv.min) + " of " + (lv.next - lv.min) + " XP to Level " + (lv.num + 1) + ", " + LEVELS[lv.num].name : "You reached the top level.";
+      el.textContent = lv.next ? (xp - lv.min) + " of " + (lv.next - lv.min) + " XP toward Level " + (lv.num + 1) + ", " + LEVELS[lv.num].name : "You reached the top level.";
     });
     setAll("[data-xp-bar]", function (el) { el.style.setProperty("--p", lv.pct + "%"); });
     setAll("[data-xp-progress]", function (el) { el.setAttribute("aria-valuenow", lv.pct); });
     setAll("[data-empty]", function (el) { el.hidden = xp > 0; });
-    document.body.classList.toggle("is-new", xp === 0);
-    setAll("[data-backup-out]", function (el) { el.value = exportCode(p); });
+    document.documentElement.classList.toggle("is-new", xp === 0);
+    document.documentElement.classList.toggle("has-progress", xp > 0);
+    setAll("[data-backup-out]", function (el) { try { el.value = exportCode(p); } catch (e) { el.value = ""; } });
 
     setAll("[data-module-status]", function (el) {
       const m = el.getAttribute("data-module-status");
@@ -490,13 +774,15 @@
       el.toggleAttribute("data-zero", n === 0);
       el.setAttribute("aria-valuenow", Math.round(n / STEPS * 100));
     });
-    setAll("[data-module-btn]", function (el) {
-      const n = moduleSteps(p, el.getAttribute("data-module-btn"));
-      el.textContent = n === 0 ? "Start module" : n >= STEPS ? "Review module" : "Continue";
-    });
-
     // "Continue where you left off"
     const nx = nextStep(p);
+    // Home course list: only the module you are on gets the filled button
+    setAll("[data-module-btn]", function (el) {
+      const m = el.getAttribute("data-module-btn"), k = IDS.indexOf(m) + 1;
+      const n = moduleSteps(p, m);
+      el.textContent = (n === 0 ? "Start" : n >= STEPS ? "Review" : "Continue") + " Module " + k;
+      el.classList.toggle("secondary", !nx || nx.m !== m);
+    });
     setAll("[data-continue]", function (el) {
       if (xp === 0) { el.textContent = "Start Module 1"; el.href = "module1.html"; }
       else if (nx) { el.textContent = "Continue: Module " + nx.n + ", " + nx.label; el.href = MODULES[nx.m].url + "#" + nx.hash; }
@@ -505,18 +791,25 @@
 
     const nowEarned = BADGES.filter(function (b) { return hasBadge(p, b.id); }).map(function (b) { return b.id; });
     setAll("[data-badges]", function (shelf) {
+      // Before any progress, the home page shows every badge in full colour as a preview of what you can earn
+      const preview = shelf.hasAttribute("data-preview") && xp === 0;
+      const was = !shownBadges && seen && seen.at && seen.badges;   // dashboard: badges shown at the last visit
       shelf.innerHTML = BADGES.map(function (b) {
         const earned = hasBadge(p, b.id);
-        const isNew = earned && shownBadges && shownBadges.indexOf(b.id) < 0;
+        const isNew = earned && ((shownBadges && shownBadges.indexOf(b.id) < 0) || (was && was.indexOf(b.id) < 0));
         const date = p.earned[b.id] ? "Earned " + fmtDate(p.earned[b.id]) : "Earned";
         return '<div class="badge ' + (earned ? "earned" : "locked") + (isNew ? " pop" : "") + '">' +
-          badgeSVG(b, 88, !earned) +
+          badgeSVG(b, 88, !earned && !preview) +
           '<div class="name">' + b.name + "</div>" +
           '<div class="how">' + (earned ? date : b.how) + "</div></div>";
       }).join("");
     });
     shownBadges = nowEarned;
-    setAll("[data-badge-count]", function (el) { el.textContent = nowEarned.length + " of " + BADGES.length; });
+    if (seen) saveSeen(p, xp, nowEarned);
+    setAll("[data-badge-count]", function (el) { el.textContent = nowEarned.length + " of " + BADGES.length + " earned"; });
+    setAll("[data-badge-n]", function (el) { el.textContent = nowEarned.length; });
+    setAll("[data-mod-badges]", function (el) { el.textContent = IDS.filter(function (m) { return p[m].quiz >= PASS; }).length; });
+    setAll("[data-cert-state]", function (el) { el.textContent = hasBadge(p, "all") ? "Certificate unlocked" : "Certificate locked"; });
 
     const table = document.querySelector("[data-progress-table]");
     if (table) {
@@ -524,7 +817,7 @@
         const s = p[m];
         return "<tr><th scope=\"row\"><a href=\"" + MODULES[m].url + "\">" + (i + 1) + ". " + MODULES[m].title + "</a></th>" +
           '<td data-label="Lessons">' + s.lessons.length + " of 3</td><td data-label=\"Activity\">" + (s.demo ? "Done" : "Not yet") + "</td>" +
-          '<td data-label="Best quiz">' + (s.quiz ? s.quiz + " of 5" : "Not taken") + '</td><td data-label="XP">' + moduleXP(p, m) + "</td></tr>";
+          '<td data-label="Best quiz">' + (s.quiz || s.tried ? s.quiz + " of 5" : "Not taken") + '</td><td class="num" data-label="XP">' + moduleXP(p, m) + "</td></tr>";
       }).join("");
     }
 
@@ -537,19 +830,42 @@
       const form = cert.querySelector("[data-cert-form]");
       if (lockMsg) lockMsg.hidden = unlocked;
       if (form) form.hidden = !unlocked;
-      if (!unlocked) { const out = cert.querySelector("[data-cert-output]"); if (out) out.hidden = true; }
+      // Locked: a faded preview of the certificate shows what you are working toward
+      const out = cert.querySelector("[data-cert-output]");
+      // The three module badge patches stand at the top of the certificate
+      const patches = cert.querySelector("[data-cert-patches]");
+      if (patches && !patches.firstChild) {
+        patches.innerHTML = BADGES.filter(function (b) { return MODULES[b.id]; }).map(function (b) { return badgeSVG(b, 56); }).join("");
+      }
+      if (out) {
+        const printBtn = out.querySelector("[data-cert-print]");
+        if (!unlocked) {
+          out.hidden = false; out.removeAttribute("data-made"); out.setAttribute("aria-hidden", "true");
+          out.querySelector("[data-cert-name]").textContent = "Your name";
+          out.querySelector("[data-cert-date]").textContent = "the day you finish";
+          out.querySelector("[data-cert-xp]").textContent = MAX_XP;
+          if (printBtn) printBtn.hidden = true;
+        } else {
+          out.removeAttribute("aria-hidden");
+          if (printBtn) printBtn.hidden = false;
+          if (!out.hasAttribute("data-made")) out.hidden = true;
+        }
+      }
     }
 
     // Module page: step list, mark buttons, module XP, best score
     const mod = document.body.getAttribute("data-module");
     if (mod && p[mod]) {
       const s = p[mod];
+      const before = shownSteps, now = {};
       setAll("[data-step]", function (li) {
         const id = li.getAttribute("data-step");
         const done = id === "demo" ? s.demo : id === "quiz" ? s.quiz >= PASS : s.lessons.indexOf(id) > -1;
+        now[id] = done;
         li.classList.toggle("done", done);
+        li.classList.toggle("just-done", !!(done && before && !before[id]));
         const dot = li.querySelector(".dot");
-        if (dot) { dot.textContent = done ? "✓" : ""; dot.setAttribute("aria-hidden", "true"); }
+        if (dot) { dot.innerHTML = done ? CHECK : ""; dot.setAttribute("aria-hidden", "true"); }
         const a = li.querySelector("a");
         if (a) {
           let sr = a.querySelector(".sr-only");
@@ -558,8 +874,10 @@
         }
       });
       setAll("[data-mark]", function (btn) {
-        const done = s.lessons.indexOf(btn.getAttribute("data-mark")) > -1;
+        const id = btn.getAttribute("data-mark");
+        const done = s.lessons.indexOf(id) > -1;
         btn.classList.toggle("done", done);
+        btn.classList.toggle("just-done", !!(done && before && !before[id]));
         btn.innerHTML = done ? ICO_DONE + "<span>Lesson complete</span>" : ICO_TODO + "<span>Mark lesson complete (+" + XP.lesson + " XP)</span>";
         if (done) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
         const row = btn.parentNode;
@@ -567,9 +885,10 @@
         if (undo) undo.hidden = !done;
         if (next) next.hidden = !done;
       });
+      shownSteps = now;
       setAll("[data-module-xp]", function (el) { el.textContent = moduleXP(p, mod); });
       const best = document.querySelector("[data-best-score]");
-      if (best) best.textContent = s.quiz ? "Your best score: " + s.quiz + "/5" : "";
+      if (best) best.textContent = s.quiz || s.tried ? "Your best score: " + s.quiz + " of 5" : "";
     }
   }
 
@@ -578,9 +897,9 @@
     const r = 26, c = 2 * Math.PI * r, off = c * (1 - score / total);
     const col = pass ? "#0d7680" : "#990f3d";
     return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" fill="#fff" stroke="' + (pass ? "#d6ecee" : "#f6d3de") + '" stroke-width="7"/>' +
-      '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' +
+      '<circle class="ring-fill" data-c="' + c.toFixed(2) + '" cx="32" cy="32" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' +
       c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 32 32)"' + (score === 0 ? ' stroke-opacity="0"' : "") + "/>" +
-      '<text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#1a1817">' + score + "/" + total + "</text></svg>";
+      '<text x="32" y="38" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1817">' + score + "/" + total + "</text></svg>";
   }
   function shuffled(n) {
     const order = [];
@@ -591,19 +910,23 @@
   function initQuiz(m, questions) {
     const form = document.querySelector("form.quiz");
     if (!form) return;
+    // Tally timers, so a retake mid-reveal stops the sounds and marks of the old attempt
+    let timers = [];
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
     // Options are shuffled on every attempt; each input keeps its original index as its value
     function build() {
+      form.classList.remove("graded");
       form.innerHTML = questions.map(function (q, i) {
         return '<fieldset data-q="' + i + '"><legend>' + (i + 1) + ". " + q.q + "</legend>" +
           shuffled(q.options.length).map(function (j) {
             return '<label><input type="radio" name="q' + i + '" value="' + j + '" required><span>' + q.options[j] +
-              '</span><span class="mark" aria-hidden="true"></span></label>';
+              '</span><span class="mark"></span></label>';
           }).join("") + '<p class="explain" hidden></p></fieldset>';
       }).join("") +
         '<div class="quiz-actions"><span class="quiz-count">Answered 0 of ' + questions.length + "</span>" +
         '<button class="btn" type="submit">Check my answers</button>' +
         '<button class="btn secondary" type="button" data-retake hidden>Retake quiz</button></div>' +
-        '<div class="quiz-result" tabindex="-1" aria-live="polite"></div><p class="best-score" data-best-score></p>';
+        '<div class="quiz-result"></div><p class="best-score" data-best-score></p>';
     }
     build();
     function answered() { return form.querySelectorAll("input:checked").length; }
@@ -612,6 +935,7 @@
     });
     form.addEventListener("click", function (e) {
       if (!e.target.closest("[data-retake]")) return;
+      clearTimers();
       build(); render();
       form.querySelector("fieldset").scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
       const first = form.querySelector("input"); if (first) first.focus({ preventScroll: true });
@@ -619,6 +943,9 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      // One grade per attempt: changing answers after seeing the marks needs a retake (new shuffle)
+      if (form.classList.contains("graded")) return;
+      clearTimers();
       let score = 0;
       const marks = questions.map(function (q, i) {
         const pick = form.querySelector('[data-q="' + i + '"] input:checked');
@@ -638,24 +965,60 @@
           lab.querySelector(".mark").textContent = "";
           // After a pass every right answer is shown. After a fail only your own picks are marked,
           // so a retake still takes thinking.
-          if (j === q.answer && (ok || passed)) { lab.classList.add("is-answer"); lab.querySelector(".mark").textContent = "✓"; }
-          else if (marks[i].pick === j) { lab.classList.add("picked-wrong"); lab.querySelector(".mark").textContent = "✗"; }
+          if (j === q.answer && (ok || passed)) { lab.classList.add("is-answer"); lab.querySelector(".mark").innerHTML = CHECK + '<span class="sr-only"> (correct answer)</span>'; }
+          else if (marks[i].pick === j) { lab.classList.add("picked-wrong"); lab.querySelector(".mark").innerHTML = CROSS + '<span class="sr-only"> (your answer, incorrect)</span>'; }
         });
         const ex = fs.querySelector(".explain");
         ex.hidden = false;
-        ex.textContent = ok ? "Correct. " + q.why : passed ? "Not quite. " + q.why : "Not quite. Reread the lesson this question comes from, then retake the quiz.";
+        const ln = Number(q.lesson);
+        if (!ok && !passed && ln >= 1 && ln <= 3) {
+          ex.innerHTML = 'Not quite. Reread <a href="#' + m + "-l" + ln + '">Lesson ' + ln + "</a>, then retake the quiz.";
+        } else {
+          ex.textContent = ok ? "Correct. " + q.why : passed ? "Not quite. " + q.why : "Not quite. Reread the lesson this question comes from, then retake the quiz.";
+        }
       });
       const result = form.querySelector(".quiz-result");
       const near = !passed && score === PASS - 1;
-      result.innerHTML = scoreRing(score, questions.length, passed) + "<div>You scored " + score + " out of " + questions.length + ". " +
+      result.innerHTML = scoreRing(score, questions.length, passed) + '<div><p class="quiz-msg" tabindex="-1"><strong>You scored ' + score + " out of " + questions.length + ".</strong> " +
         (passed ? "You passed and earned the badge." : near ? "One more right answer earns the badge. The options are shuffled each time you retake it."
-          : "You need " + PASS + " right to earn the badge. Check the questions marked wrong, reread those lessons, then retake the quiz.") + "</div>";
+          : "You need " + PASS + " right to earn the badge. Check the questions marked wrong, reread those lessons, then retake the quiz.") +
+        '</p><ol class="tally" aria-hidden="true">' + marks.map(function () { return "<li></li>"; }).join("") + "</ol></div>";
+      // The tally lights up one answer at a time: each right answer plays the next note of the module tune
+      // and fills the ring one step, so 5 out of 5 plays the whole tune. (With reduced motion the dots
+      // still light up in turn, without movement, so the sounds keep their rhythm.)
+      const pips = result.querySelectorAll(".tally li");
+      const ring = result.querySelector(".ring-fill");
+      const circ = ring ? Number(ring.getAttribute("data-c")) : 0;
+      const gap = 150;
+      let hits = 0;
+      if (ring) { ring.style.strokeDashoffset = circ; ring.removeAttribute("stroke-opacity"); }
+      marks.forEach(function (mk, i) {
+        timers.push(setTimeout(function () {
+          pips[i].className = mk.ok ? "hit" : "miss";
+          if (mk.ok) { hits++; sfx("pip", { n: hits }); if (ring) ring.style.strokeDashoffset = (circ * (1 - hits / marks.length)).toFixed(1); }
+          else sfx("miss");
+        }, 250 + i * gap));
+      });
+      const settle = 250 + marks.length * gap + 120;
+      if (ring && score === 0) timers.push(setTimeout(function () { ring.setAttribute("stroke-opacity", "0"); }, settle));
+      result.style.setProperty("--ring-delay", settle + "ms");
       result.classList.toggle("pass", passed);
       result.classList.toggle("fail", !passed);
-      form.querySelector("[data-retake]").hidden = false;
-      result.focus({ preventScroll: true });
+      form.classList.add("graded");
+      form.querySelectorAll("fieldset").forEach(function (f) { f.disabled = true; });
+      // Retake takes the place of the Check button, so it waits for the tally (a double-click can't hit it)
+      const retakeBtn = form.querySelector("[data-retake]");
+      retakeBtn.hidden = false; retakeBtn.disabled = true;
+      timers.push(setTimeout(function () { retakeBtn.disabled = false; }, settle + (passed ? 700 : 0)));
+      result.querySelector(".quiz-msg").focus({ preventScroll: true });
       result.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
-      update(function (p) { p[m].quiz = Math.max(p[m].quiz, score); }, passed ? "complete" : "wrong");
+      // A pass finishes a step (the badge dialog waits for the ring to settle); a fail stays quiet,
+      // because the tally already said which answers were wrong
+      const firstPass = passed && load()[m].quiz < PASS;
+      update(function (p) { p[m].quiz = Math.max(p[m].quiz, score); p[m].tried = true; },
+        firstPass ? { name: "step", n: moduleSteps(load(), m) + 1 } : passed ? "complete" : false, settle + (passed ? 650 : 0));
+      const retake = form.querySelector("[data-retake]");
+      retake.className = passed ? "btn secondary" : "btn";
     });
     render();
   }
@@ -665,10 +1028,14 @@
     PASS: PASS,
     toast: toast,
     sfx: sfx,
-    completeDemo: function (m) {
-      if (load()[m].demo) return;
-      update(function (p) { p[m].demo = true; }, "complete");
+    sparks: sparks,
+    // delay (ms, optional): the activity is saved at once, and only the celebration waits
+    completeDemo: function (m, delay) {
+      const now = load();
+      if (now[m].demo) return;
+      update(function (p) { p[m].demo = true; }, { name: "step", n: moduleSteps(now, m) + 1 }, delay || 0);
     },
+    answer: answer,
     initQuiz: initQuiz
   };
 
@@ -677,16 +1044,34 @@
     // Mobile menu: icon toggle, closes on Escape, outside click, or picking a link
     const toggle = document.querySelector(".nav-toggle");
     const nav = document.querySelector(".site-nav");
+    // If the full navigation does not fit in the header (larger text, text spacing, zoom), use the menu button instead
+    const hw = document.querySelector(".site-header .wrap"), hul = nav && nav.querySelector("ul");
+    if (hw && "ResizeObserver" in window) {
+      const root = document.documentElement;
+      const fit = function () {
+        if (window.innerWidth <= 1190) { root.classList.remove("nav-tight"); return; }
+        root.classList.remove("nav-tight");
+        if (hw.scrollWidth > hw.clientWidth + 1) root.classList.add("nav-tight");
+      };
+      const ro = new ResizeObserver(fit);
+      ro.observe(hw); if (hul) ro.observe(hul);
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
     if (toggle && nav) {
       toggle.innerHTML = MENU_ICONS + '<span class="label">Menu</span>';
       const label = toggle.querySelector(".label");
-      const setOpen = function (open) {
+      const setOpen = function (open, focusFirst) {
         if (open !== nav.classList.contains("open")) sfx(open ? "open" : "close");
         nav.classList.toggle("open", open);
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         label.textContent = open ? "Close" : "Menu";
+        if (open && focusFirst) { const first = nav.querySelector("a"); if (first) first.focus(); }
       };
-      toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+      toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("open"), true); });
+      nav.addEventListener("focusout", function (e) {
+        if (nav.classList.contains("open") && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) setOpen(false);
+      });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); toggle.focus(); }
       });
@@ -714,35 +1099,52 @@
       if (nextEl && nextEl.id) {
         const h = nextEl.querySelector("h2");
         const a = document.createElement("a");
-        a.className = "next-link"; a.href = "#" + nextEl.id; a.hidden = true;
+        a.className = "btn next-link"; a.href = "#" + nextEl.id; a.hidden = true;
         a.textContent = "Next: " + (h ? h.textContent : "the next section");
         row.appendChild(a);
       }
       // Lesson XP is earned, not self-reported: the lesson's check questions (or the
       // Module 1 sorter) must be answered correctly before the lesson can be marked complete.
+      // If the student tries too early, the hint appears right above the activity still to do,
+      // the page scrolls there and the activity flashes, so the reason is in view.
       const hint = document.createElement("p");
-      hint.className = "mark-hint"; hint.hidden = true; hint.setAttribute("role", "status");
+      hint.className = "mark-hint"; hint.hidden = true;
+      hint.id = "hint-" + btn.getAttribute("data-mark");
       row.appendChild(hint);
-      const gate = article && article.querySelector(".check, #sorter-box");
-      btn.addEventListener("click", function () {
+      const gates = article ? Array.prototype.slice.call(article.querySelectorAll(".check, #sorter-box, #spot")) : [];
+      let described = null;
+      // Marking swaps in Undo under the pointer, so the second click of a double-click is ignored
+      const tooSoon = function (e) { return !!e && e.detail > 1; };
+      const clearHint = function () {
+        hint.textContent = ""; hint.hidden = true; if (hint.parentNode !== row) row.appendChild(hint);
+        if (described) { described.removeAttribute("aria-describedby"); described = null; }
+      };
+      btn.addEventListener("click", function (e) {
         const id = btn.getAttribute("data-mark");
         if (load()[mod].lessons.indexOf(id) > -1) return;
-        if (gate && !gate.hasAttribute("data-passed")) {
-          hint.textContent = gate.id === "sorter-box"
-            ? "First sort every example correctly in the quick check above."
-            : "First answer both Check yourself questions above.";
+        const gate = gates.filter(function (g) { return !g.hasAttribute("data-passed"); })[0];
+        if (gate) {
+          hint.textContent = gate.id === "sorter-box" ? "First sort every example correctly in Check yourself, then mark the lesson complete."
+            : gate.id === "spot" ? "First find all 3 planted mistakes in Spot the hallucination, then mark the lesson complete."
+            : "First answer both Check yourself questions correctly, then mark the lesson complete.";
           hint.hidden = false;
-          NP.sfx("wrong");
+          gate.parentNode.insertBefore(hint, gate);
+          hint.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+          gate.classList.remove("flash"); void gate.offsetWidth; gate.classList.add("flash");
           const open = Array.prototype.filter.call(gate.querySelectorAll(".scenario"), function (sc) { return !sc.querySelector(".right"); })[0];
           const target = (open || gate).querySelector("button");
-          if (target) target.focus();
+          if (described) described.removeAttribute("aria-describedby");
+          if (target) { target.setAttribute("aria-describedby", hint.id); described = target; target.focus({ preventScroll: true }); }
+          else announce(hint.textContent);
           return;
         }
-        hint.hidden = true;
-        update(function (p) { p[mod].lessons.push(id); });
+        if (tooSoon(e)) return;
+        clearHint();
+        update(function (p) { p[mod].lessons.push(id); }, { name: "step", n: moduleSteps(load(), mod) + 1 });
       });
-      if (gate) document.addEventListener("np:check-passed", function (e) { if (e.detail === gate) hint.hidden = true; });
-      undo.addEventListener("click", function () {
+      if (gates.length) document.addEventListener("np:check-passed", function (e) { if (gates.indexOf(e.detail) > -1) clearHint(); });
+      undo.addEventListener("click", function (e) {
+        if (tooSoon(e)) return;
         const id = btn.getAttribute("data-mark");
         update(function (p) { const l = p[mod].lessons, i = l.indexOf(id); if (i > -1) l.splice(i, 1); });
         btn.focus();
@@ -781,10 +1183,16 @@
       };
       reset.addEventListener("click", function () {
         if (dlg && typeof dlg.showModal === "function") { dlg.returnValue = ""; dlg.showModal(); sfx("open"); }
-        else if (confirm("Reset all your progress, XP, and badges? This cannot be undone.")) doReset();
+        else if (confirm("Reset all your lessons, quiz scores, XP, and badges? This can’t be undone.")) doReset();
       });
       if (dlg) {
-        dlg.addEventListener("close", function () { if (dlg.returnValue === "reset") doReset(); reset.focus(); });
+        dlg.addEventListener("close", function () {
+          if (dlg.returnValue === "reset") {
+            doReset();
+            const h = document.querySelector("main h1");
+            if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+          } else reset.focus();
+        });
       }
     }
 
@@ -808,7 +1216,7 @@
         const incoming = importCode(box.value);
         if (!incoming) {
           sfx("wrong");
-          say("That code didn't work. Copy the whole code, starting with NP2-, and try again.", false);
+          say("That code didn’t work. Copy the whole code, starting with NP2-, and try again.", false);
           box.focus();
           return;
         }
@@ -829,21 +1237,34 @@
     if (certForm) {
       certForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = certForm.querySelector("input").value.trim();
-        if (!name) return;
+        const input = certForm.querySelector("input");
+        const name = input.value.trim();
+        const msg = certForm.querySelector(".cert-msg");
+        input.setAttribute("aria-invalid", name ? "false" : "true");
+        if (!name) { msg.textContent = "Type your name first."; input.value = ""; input.focus(); return; }
+        msg.textContent = "";
         const out = document.querySelector("[data-cert-output]");
         out.querySelector("[data-cert-name]").textContent = name;
         out.querySelector("[data-cert-date]").textContent =
           new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
         out.querySelector("[data-cert-xp]").textContent = totalXP(load());
-        out.hidden = false;
+        out.hidden = false; out.setAttribute("data-made", ""); out.setAttribute("tabindex", "-1");
         sfx("complete");
+        out.focus({ preventScroll: true });
         out.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
       });
       const printBtn = document.querySelector("[data-cert-print]");
       if (printBtn) {
-        printBtn.addEventListener("click", function () { document.body.classList.add("print-cert"); window.print(); });
-        window.addEventListener("afterprint", function () { document.body.classList.remove("print-cert"); });
+        printBtn.addEventListener("click", function () {
+          document.body.classList.add("print-cert");
+          window.print();
+          // The page goes back to normal at the next tap or key press after printing
+          setTimeout(function () {
+            const clear = function () { document.body.classList.remove("print-cert"); };
+            document.addEventListener("pointerdown", clear, { once: true });
+            document.addEventListener("keydown", clear, { once: true });
+          }, 0);
+        });
       }
     }
 
@@ -856,7 +1277,7 @@
         btn.title = on ? "Sound effects are on" : "Sound effects are off";
       };
       show();
-      btn.addEventListener("click", function () { if (window.NPSound.toggle()) sfx("tap"); });
+      btn.addEventListener("click", function () { if (window.NPSound.toggle()) sfx("correct", { n: 1 }); });
       window.addEventListener("npsoundchange", show);
     });
 
@@ -866,12 +1287,21 @@
       const hit = e.target.closest && e.target.closest("button, a, label, canvas");
       if (hit) lastHit = hit;
       const b = e.target.closest && e.target.closest("button");
-      if (!b || b.disabled || b.matches("[data-sound-toggle], .nav-toggle, .sort-item button, .scenario .opts button, [type='submit'], [data-mark], .toast-close")) return;
+      if (!b || b.disabled || b.matches("[data-sound-toggle], .nav-toggle, .sort-item button, .scenario .opts button, [type='submit'], [data-mark], .toast-close, #trainBtn, #testBtn, #pbScore, .celebrate [data-close], .spot-item")) return;
       sfx("tap");
     }, true);
 
     setAll("[data-year]", function (el) { el.textContent = new Date().getFullYear(); });
+    toastStack();
+    // First render: bars and meters start where they are instead of growing in
+    const root = document.documentElement;
+    root.classList.add("np-boot");
     render();
+    root.classList.add("np-ready");
+    // Back/Forward can restore this page from memory, and another tab can change progress
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { visitSeen = null; render(); } });
+    window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) render(); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("np-boot"); }); });
   }
 
   // The script sits at the end of <body>, so render right away (before first paint) to avoid layout shift

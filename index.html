@@ -15,11 +15,14 @@
   <meta property="og:description" content="NeuralPath is a free, interactive AI learning portal for high school students. Three hands-on modules on AI fundamentals, practical tools and prompting, and ethical AI use, with XP, levels, and badges. No login.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
   <!--HEAD:end-->
 </head>
 <body>
@@ -36,10 +39,11 @@
           <li><a href="module3.html">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About &amp; sources</a></li>
+          <li><a href="about.html">About &amp; references</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="xp-pill" href="progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
         <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -51,7 +55,7 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <h1>Learn how AI works and how to use it well.</h1>
+          <h1>Learn how AI works and how to use it well</h1>
           <p class="dek">Three short, hands-on modules for high school students: AI fundamentals, practical AI tools and techniques, and ethical AI use. Train a model, write better prompts, and learn where the lines are.</p>
           <div class="actions-row">
             <a class="btn" href="module1.html" data-continue>Start Module 1</a>
@@ -79,7 +83,7 @@
 .home-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .home-seam{fill:none;stroke:#b85c00;stroke-width:3;stroke-linecap:round}
 .home-qm{fill:var(--ink,#1a1817);font-size:28px;font-weight:800;font-style:normal}
-.home-q{animation:home-bob 2.8s ease-in-out infinite}
+.home-q{animation:home-bob 2.4s ease-in-out 2}
 @keyframes home-bob{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
@@ -148,7 +152,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2 id="course-h">The course</h2>
-          <p>Go in order or jump around. Each module has three lessons, one activity and a five-question quiz.</p>
+          <p>Go in order or jump around. Each module has three lessons, one activity, and a five-question quiz.</p>
         </div>
         <ol class="course">
           <li class="course-row m1">
@@ -162,38 +166,38 @@
             </div>
             <div class="course-side">
               <div class="progress" role="progressbar" aria-label="Module 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m1"><span data-module-bar="m1"></span></div>
-              <span class="status" data-module-status="m1">Not started</span>
-              <a class="btn" href="module1.html" data-module-btn="m1" aria-describedby="m1-title">Start module</a>
+              <span class="status" data-module-status="m1">5 steps to go</span>
+              <a class="btn" href="module1.html" data-module-btn="m1" aria-describedby="m1-title">Start Module 1</a>
             </div>
           </li>
           <li class="course-row m2">
             <span class="course-num" aria-hidden="true"><span>2</span></span>
             <div>
               <h3 id="m2-title">Tools &amp; Techniques</h3>
-              <p>Pick the right AI tool for the job, write clear prompts with the CRISP method, and use AI to learn instead of to cheat.</p>
+              <p>Pick the right AI tool for the job, write clear prompts with the CRISP method, and tell when AI helps you learn and when it crosses the line.</p>
               <ul class="course-lessons" aria-label="Module 2 lessons">
                 <li>Your AI toolbox</li><li>Prompting techniques</li><li>Using AI to learn</li><li>Activity: Prompt Builder</li>
               </ul>
             </div>
             <div class="course-side">
               <div class="progress" role="progressbar" aria-label="Module 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m2"><span data-module-bar="m2"></span></div>
-              <span class="status" data-module-status="m2">Not started</span>
-              <a class="btn" href="module2.html" data-module-btn="m2" aria-describedby="m2-title">Start module</a>
+              <span class="status" data-module-status="m2">5 steps to go</span>
+              <a class="btn secondary" href="module2.html" data-module-btn="m2" aria-describedby="m2-title">Start Module 2</a>
             </div>
           </li>
           <li class="course-row m3">
             <span class="course-num" aria-hidden="true"><span>3</span></span>
             <div>
               <h3 id="m3-title">Ethical AI Use</h3>
-              <p>Spot bias, catch made-up answers, cite AI honestly, protect your privacy and recognize deepfakes.</p>
+              <p>Spot bias, catch made-up answers, cite AI honestly, protect your privacy, and recognize deepfakes.</p>
               <ul class="course-lessons" aria-label="Module 3 lessons">
-                <li>Bias and fairness</li><li>Hallucinations and fact-checking</li><li>Honesty, privacy and deepfakes</li><li>Activity: What would you do?</li>
+                <li>Bias and fairness</li><li>Hallucinations and fact-checking</li><li>Honesty, privacy, and deepfakes</li><li>Activity: What would you do?</li>
               </ul>
             </div>
             <div class="course-side">
               <div class="progress" role="progressbar" aria-label="Module 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m3"><span data-module-bar="m3"></span></div>
-              <span class="status" data-module-status="m3">Not started</span>
-              <a class="btn" href="module3.html" data-module-btn="m3" aria-describedby="m3-title">Start module</a>
+              <span class="status" data-module-status="m3">5 steps to go</span>
+              <a class="btn secondary" href="module3.html" data-module-btn="m3" aria-describedby="m3-title">Start Module 3</a>
             </div>
           </li>
         </ol>
@@ -238,10 +242,10 @@
     <section class="band white" aria-labelledby="badges-h">
       <div class="wrap">
         <div class="band-head">
-          <h2 id="badges-h">Badges <span class="count" data-badge-count>0 of 6</span></h2>
-          <p>Pass a module quiz to earn its badge. Earn all three module badges to unlock a printable certificate.</p>
+          <h2 id="badges-h">Badges you can earn <span class="count" data-badge-count>0 of 6 earned</span></h2>
+          <p>Pass a module quiz to earn its badge. Earn all three module badges to get a printable certificate.</p>
         </div>
-        <div class="badge-shelf" data-badges></div>
+        <div class="badge-shelf" data-badges data-preview><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="First Step badge"><circle cx="50" cy="50" r="46" fill="#e47b9c"></circle><path d="M8.58 70h82.84a46 46 0 0 1-82.84 0z" fill="#c9577c"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><path d="M52 35c2-7 9-11 17-10-1 7-9 11-17 10z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><circle cx="49" cy="55" r="19" fill="#0d7680" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M41.56 70.95A17.6 17.6 0 0 1 41.56 39.05A26 26 0 0 0 41.56 70.95z" fill="#7cc3c8"></path><path d="M42.5 39l.5-6 3.5 2.5 2.5-4 2.5 4 3.5-2.5.5 6z" fill="#1a1817" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path></svg><div class="name">First Step</div><div class="how">Complete your first lesson</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Model Trainer badge"><circle cx="50" cy="50" r="46" fill="#0d7680"></circle><path d="M15.82 19.22C40 34 52 62 85.24 79.57A46 46 0 0 0 15.82 19.22z" fill="#08535a"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><path d="M24.4 25.4C41.2 39.1 53.2 59 76 74.1" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="27" cy="44" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><circle cx="34" cy="61" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><circle cx="50" cy="72" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M48 22l8 8-8 8-8-8z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M70 29l8 8-8 8-8-8z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M63 42l8 8-8 8-8-8z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path></svg><div class="name">Model Trainer</div><div class="how">Pass the Module 1 quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Prompt Pro badge"><circle cx="50" cy="50" r="46" fill="#b85c00"></circle><path d="M30 21h40a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H41l-11 9v-9a8 8 0 0 1-8-8V29a8 8 0 0 1 8-8z" fill="#8a4500"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><rect x="27" y="26.5" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="26.5" width="31.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="35.1" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="35.1" width="19.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="43.7" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="43.7" width="33.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="52.3" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="52.3" width="25.5" height="6" rx="3" fill="#fff"></rect><rect x="27" y="60.9" width="7" height="6" rx="2" fill="#f2a65a"></rect><rect x="36.5" y="60.9" width="13.5" height="6" rx="3" fill="#fff"></rect></svg><div class="name">Prompt Pro</div><div class="how">Pass the Module 2 quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Ethics Guardian badge"><circle cx="50" cy="50" r="46" fill="#990f3d"></circle><path d="M8.58 70h82.84a46 46 0 0 1-82.84 0z" fill="#6d0b2b"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><path d="M38 74h24l-4-8H42z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M50 35v31" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M26 37l-7 17M26 37l7 17M74 37l-7 17M74 37l7 17" fill="none" stroke="#ffe3dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="22" y="33" width="56" height="5" rx="2.5" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></rect><circle cx="50" cy="32" r="4.5" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><circle cx="26" cy="48" r="6.5" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M74 40.5l7.5 7.5-7.5 7.5-7.5-7.5z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M15 54h22a11 8 0 0 1-22 0z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><path d="M63 54h22a11 8 0 0 1-22 0z" fill="#fff" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path></svg><div class="name">Ethics Guardian</div><div class="how">Pass the Module 3 quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="Perfect Score badge"><circle cx="50" cy="50" r="46" fill="#f2a65a"></circle><path d="M4 50h92a46 46 0 0 1-6.76 24H10.76A46 46 0 0 1 4 50z" fill="#dc8a3c"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><path d="M37 37l9 9 19-19" fill="none" stroke="#1a1817" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path d="M37 37l9 9 19-19" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="25" cy="62.5" r="4.8" fill="#1a1817"></circle><circle cx="37.5" cy="62.5" r="4.8" fill="#1a1817"></circle><circle cx="50" cy="62.5" r="4.8" fill="#1a1817"></circle><circle cx="62.5" cy="62.5" r="4.8" fill="#1a1817"></circle><circle cx="75" cy="62.5" r="4.8" fill="#1a1817"></circle></svg><div class="name">Perfect Score</div><div class="how">Get 5 out of 5 on any quiz</div></div><div class="badge locked"><svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="AI Explorer badge"><circle cx="50" cy="50" r="46" fill="#1a1817"></circle><path d="M6.87 66h86.26a46 46 0 0 1-86.26 0z" fill="#2f2a28"></path><circle cx="50" cy="50" r="46" fill="none" stroke="#1a1817" stroke-width="4"></circle><circle cx="50" cy="50" r="39.5" fill="none" stroke="#ffe3dc" stroke-width="1.8" stroke-dasharray="3.1 2.07"></circle><circle cx="32" cy="42" r="12" fill="#7cc3c8" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></circle><path d="M68 27l14 14-14 14-14-14z" fill="#e47b9c" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></path><rect x="37" y="45" width="26" height="27" rx="3" fill="#f2a65a" stroke="#1a1817" stroke-width="2.4" stroke-linejoin="round"></rect><path d="M42 51h15M42 55.5h10M42 60h16M42 64.5h12M42 69h7" fill="none" stroke="#1a1817" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="name">AI Explorer</div><div class="how">Earn all 3 module badges</div></div></div>
       </div>
     </section>
 
@@ -254,8 +258,8 @@
         </div>
         <div class="sheet">
           <h2>Why we built NeuralPath</h2>
-          <p class="muted">AI is already part of school. We want every student to understand how it works, use it to learn, and know where the lines are. Lesson facts link to their sources.</p>
-          <a class="btn secondary" href="about.html">About, sources and credits</a>
+          <p class="muted">AI is already part of school. In a Pew Research Center survey from fall 2024, 26% of U.S. teens ages 13 to 17 said they had used ChatGPT for schoolwork, double the 13% in 2023. We built NeuralPath so you can understand how AI works and use it honestly. Lesson facts link to their sources.</p>
+          <a class="btn secondary" href="about.html#sources">About and references</a>
         </div>
       </div>
     </section>
@@ -282,13 +286,13 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, sources and credits</a></li>
+            <li><a href="about.html">About, references, and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
-        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
+        <span>Plain HTML, CSS, and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>

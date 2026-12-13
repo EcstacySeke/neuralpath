@@ -1,7 +1,7 @@
 /* NeuralPath - Module 3, Lesson 2 activity: "Spot the hallucination" (js/spot.js).
    Loaded after style.css and uses only its tokens. The transcript is a loose printed sheet: white
-   paper, a 2px ink border, square corners, on a flat offset plane of the module's ink, like the
-   takeaways box. Flags are claret pen marks.
+   paper, a 2px ink border, square corners, on a flat 6px ink offset (the one offset shadow this
+   activity uses). Flags are claret pen marks.
    Results: teal means you were right, claret means you were wrong; solid tags mark the planted
    mistakes, outlined tags mark true items. Every state also has its own icon and words. */
 
@@ -15,25 +15,18 @@
 .spot [hidden] { display: none !important; }
 
 /* ---------- Heading and instructions ---------- */
-.spot-kicker {
-  display: flex; align-items: center; gap: 9px; margin: 0 0 8px;
-  font-weight: 700; font-size: .98rem; color: var(--ink-2);
-}
-.spot-kicker::before {
-  content: ""; width: 10px; height: 10px; flex-shrink: 0; transform: rotate(45deg); background: var(--m3);
-}
 .spot .spot-title { margin: 0 0 .4em; font-size: 1.4rem; }
 .spot-intro { margin: 0 0 18px; max-width: 62ch; }
 
 /* ---------- The printed sheet ---------- */
 .spot-sheet {
   position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 0;
-  box-shadow: 6px 6px 0 var(--m3); margin: 0 6px 26px 0;
+  box-shadow: 6px 6px 0 var(--ink); margin: 0 6px 26px 0;
 }
 .spot-sheet-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0;
   padding: 9px 16px; border-bottom: 2px solid var(--ink);
-  font-size: .86rem; font-weight: 700; color: var(--ink-2); line-height: 1.4;
+  font-size: .86rem; font-weight: 600; color: var(--ink-2); line-height: 1.4;
 }
 .spot-sheet-head span:first-child { color: var(--ink); }
 .spot-body { padding: 18px clamp(10px, 2.4vw, 20px) 10px; }
@@ -43,7 +36,7 @@
 }
 
 /* Speakers */
-.spot-who { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 800; font-size: .92rem; line-height: 1.3; }
+.spot-who { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 600; font-size: .92rem; line-height: 1.3; }
 .spot-av { flex-shrink: 0; }
 .spot-av-user { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--ink); background: var(--tint); }
 .spot-av-ai {
@@ -74,14 +67,14 @@
 }
 .spot-box svg { width: 16px; height: 16px; }
 .spot-text { min-width: 0; overflow-wrap: anywhere; }
-.spot-cite { font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.spot-cite { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .spot-cites .spot-item { font-size: .95rem; }
 
 /* Flagged: a claret tint, a wavy pen mark under the words, a filled box and the word "Flagged" */
 .spot-flagtag {
   display: none; align-items: center; gap: 4px; margin-left: 8px; padding: 0 7px 0 5px; vertical-align: 1px;
   border: 1.5px solid var(--claret); color: var(--claret); background: var(--paper);
-  font-size: .8rem; font-weight: 800; line-height: 1.5; white-space: nowrap;
+  font-size: .8rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
 }
 .spot-flagtag svg { width: 13px; height: 13px; }
 .spot-item[aria-pressed="true"] { background: var(--claret-t); }
@@ -110,7 +103,7 @@
 .spot-how b { color: var(--ink); }
 .spot-tag {
   display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; padding: 0 8px 0 5px; vertical-align: 1px;
-  border: 2px solid; font-size: .82rem; font-weight: 800; line-height: 1.45; white-space: nowrap;
+  border: 2px solid; font-size: .82rem; font-weight: 600; line-height: 1.45; white-space: nowrap;
 }
 .spot-tag svg { width: 14px; height: 14px; }
 .is-found .spot-tag { background: var(--teal); border-color: var(--teal); color: var(--paper); }
@@ -120,7 +113,7 @@
 
 .spot-sub {
   margin: 14px 0 4px; padding: 12px 0 0 var(--spot-pad); border-top: 1.5px solid var(--rule);
-  font-weight: 800; font-size: .92rem;
+  font-weight: 600; font-size: .92rem;
 }
 
 /* ---------- Check, score, try again ---------- */
@@ -133,7 +126,7 @@
 .spot-score.is-perfect { background: var(--teal-t); }
 .spot-score-h {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 6px;
-  font-weight: 800; font-size: 1.3rem; line-height: 1.25; font-variant-numeric: tabular-nums;
+  font-weight: 600; font-size: 1.3rem; line-height: 1.25; font-variant-numeric: tabular-nums;
 }
 .spot-tally { display: inline-flex; gap: 6px; }
 .spot-tally-box { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid; color: var(--paper); }
@@ -154,7 +147,7 @@
   margin: 0; padding: 10px 14px 8px; border: 2px solid var(--ink); border-radius: 0;
   background: var(--paper);
 }
-.spot-card-t { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--claret); font-weight: 800; line-height: 1.3; }
+.spot-card-t { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--claret); font-weight: 600; line-height: 1.3; }
 .spot-card-p {
   margin: 0; font-size: .92rem; color: var(--ink-2); line-height: 26px;
   background: repeating-linear-gradient(transparent 0 25px, var(--rule) 25px 26px);
@@ -163,7 +156,6 @@
 /* ---------- Phones ---------- */
 @media (max-width: 560px) {
   .spot { --spot-pad: 6px; --spot-gap: 10px; }
-  .spot-sheet { box-shadow: 4px 4px 0 var(--m3); margin-right: 4px; }
   .spot-sheet-head { padding: 7px 12px; }
   .spot-sheet-foot { padding: 10px 12px 12px; }
   .spot-bubble { max-width: 92%; }
@@ -171,17 +163,16 @@
   .spot-actions .btn { flex: 1 1 auto; }
 }
 
-/* ---------- Motion: marks stamp onto the paper (off when reduced motion is on) ---------- */
+/* ---------- Motion: marks stamp onto the paper once (off when reduced motion is on) ----------
+   The overshoot comes from --ease-pop, so the keyframes only go from lifted to pressed. */
 @media (prefers-reduced-motion: no-preference) {
-  .spot-item[aria-pressed="true"] .spot-box svg { animation: spot-stamp .32s var(--spring); }
-  .spot-note .spot-tag, .spot-tally-box { animation: spot-stamp .45s var(--spring) both; }
-  .spot-tally-box:nth-child(2) { animation-delay: .08s; }
-  .spot-tally-box:nth-child(3) { animation-delay: .16s; }
+  .spot-item[aria-pressed="true"] .spot-box svg { animation: spot-stamp var(--dur-2) var(--ease-pop); }
+  .spot-note .spot-tag { animation: spot-stamp var(--dur-2) var(--ease-pop) both; }
+  .spot-tally-box { animation: spot-stamp var(--dur-3) var(--ease-pop) both; animation-delay: calc(200ms + var(--i, 0) * 160ms); }
 }
 @keyframes spot-stamp {
-  0% { opacity: 0; transform: scale(1.6) rotate(-10deg); }
-  60% { opacity: 1; transform: scale(.94) rotate(2deg); }
-  100% { opacity: 1; transform: none; }
+  from { opacity: 0; transform: scale(1.6) rotate(-10deg); }
+  to { opacity: 1; transform: none; }
 }
 
 @media print {

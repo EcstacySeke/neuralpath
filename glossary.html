@@ -15,11 +15,14 @@
   <meta property="og:description" content="Plain-language definitions of key artificial intelligence terms for high school students.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/glossary.html">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
   <!--HEAD:end-->
 </head>
 <body>
@@ -36,10 +39,11 @@
           <li><a href="module3.html">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html" aria-current="page">Glossary</a></li>
-          <li><a href="about.html">About &amp; sources</a></li>
+          <li><a href="about.html">About &amp; references</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="xp-pill" href="progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
         <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -54,7 +58,7 @@
         <p class="lead">Plain-language definitions of the AI terms in this course. Search for a word or show one module at a time.</p>
         <div class="search">
           <label for="gSearch" class="sr-only">Search the glossary</label>
-          <input id="gSearch" type="search" placeholder="Search terms, like “bias” or “token”" autocomplete="off">
+          <input id="gSearch" type="search" name="q" placeholder="Search terms, like “bias” or “token”…" autocomplete="off">
         </div>
         <div class="filter-row" role="group" aria-label="Show terms from">
           <button type="button" aria-pressed="true" data-filter="all">All modules</button>
@@ -62,13 +66,13 @@
           <button type="button" aria-pressed="false" data-filter="2">Module 2: Tools &amp; Techniques</button>
           <button type="button" aria-pressed="false" data-filter="3">Module 3: Ethical AI Use</button>
         </div>
-        <p class="muted" id="gCount" aria-live="polite"></p>
+        <p class="muted" id="gCount" aria-live="polite">Showing 27 of 27 terms</p>
         <div class="head-art" aria-hidden="true"><!--ART:headgloss:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="art-headgloss-title art-headgloss-desc" class="headgloss-art">
 <title id="art-headgloss-title">A box of labeled word cards</title>
 <desc id="art-headgloss-desc">Illustration: a claret card box labeled A to Z holds a row of pastel index cards. One card is pulled up to be read. It shows a blueberry, a title line and a luggage tag label that reads Model. A magnifying glass leans against the box, ready to look up a word.</desc>
 <style>
 .headgloss-t{font-size:21px;font-weight:700;fill:#1a1817}
-.headgloss-lift{animation:headgloss-lift 3.6s ease-in-out infinite}
+.headgloss-lift{animation:headgloss-lift 3.6s ease-in-out 1}
 @keyframes headgloss-lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.headgloss-lift{animation:none}}
 </style>
@@ -125,61 +129,61 @@
           <a href="#g-p">P</a>
           <a href="#g-t">T</a>
         </nav>
-        <section class="g-group" aria-labelledby="g-a">
+        <section class="g-group">
           <h2 class="g-letter" id="g-a">A</h2>
           <dl class="glossary">
-            <div class="term" id="term-ai-use-statement" data-m="3"><dt>AI use statement</dt><dd>A short note explaining which AI tool you used on an assignment and how you used it, so your teacher knows what is your own work.</dd></div>
             <div class="term" id="term-accuracy" data-m="1"><dt>Accuracy</dt><dd>The percent of test examples a model gets right.</dd></div>
+            <div class="term" id="term-ai-use-statement" data-m="3"><dt>AI use statement</dt><dd>A short note explaining which AI tool you used on an assignment and how you used it, so your teacher knows what is your own work.</dd></div>
             <div class="term" id="term-algorithm" data-m="1"><dt>Algorithm</dt><dd>A step-by-step set of instructions a computer follows to solve a problem.</dd></div>
             <div class="term" id="term-artificial-intelligence" data-m="1"><dt>Artificial intelligence (AI)</dt><dd>Technology that lets computers do tasks that usually need human thinking, like recognizing images, understanding language, or making predictions.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-b">
+        <section class="g-group">
           <h2 class="g-letter" id="g-b">B</h2>
           <dl class="glossary">
-            <div class="term" id="term-bias" data-m="3"><dt>Bias</dt><dd>When an AI system treats some people or situations unfairly, usually because its training data was unbalanced or reflected human unfairness.</dd></div>
+            <div class="term" id="term-bias" data-m="3"><dt>Bias</dt><dd>When an AI system works better for some groups than others, or treats people unfairly, often because its training data was unbalanced or reflected human unfairness.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-c">
+        <section class="g-group">
           <h2 class="g-letter" id="g-c">C</h2>
           <dl class="glossary">
             <div class="term" id="term-chatbot" data-m="1"><dt>Chatbot</dt><dd>A program you talk to in everyday language. Modern chatbots are powered by large language models.</dd></div>
-            <div class="term" id="term-crisp" data-m="2"><dt>CRISP</dt><dd>A five-part method for writing prompts: Context, Role, Instruction, Specifics, and Presentation.</dd></div>
             <div class="term" id="term-context" data-m="2"><dt>Context</dt><dd>Background information you give an AI in a prompt, such as your grade level, class, or goal, so its answer fits your situation.</dd></div>
+            <div class="term" id="term-crisp" data-m="2"><dt>CRISP</dt><dd>A five-part method for writing prompts: Context, Role, Instruction, Specifics, and Presentation.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-d">
+        <section class="g-group">
           <h2 class="g-letter" id="g-d">D</h2>
           <dl class="glossary">
             <div class="term" id="term-data" data-m="1"><dt>Data</dt><dd>The examples an AI learns from: text, images, sounds, numbers, or clicks.</dd></div>
             <div class="term" id="term-deepfake" data-m="3"><dt>Deepfake</dt><dd>A realistic fake image, video, or voice recording made with AI, often showing someone saying or doing something they never did.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-f">
+        <section class="g-group">
           <h2 class="g-letter" id="g-f">F</h2>
           <dl class="glossary">
             <div class="term" id="term-feature" data-m="1"><dt>Feature</dt><dd>A measurable detail the AI pays attention to, like a fruit’s size or an email’s sender.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-g">
+        <section class="g-group">
           <h2 class="g-letter" id="g-g">G</h2>
           <dl class="glossary">
             <div class="term" id="term-generative-ai" data-m="1"><dt>Generative AI</dt><dd>AI that creates new content, such as text, images, music, or code, based on patterns it learned.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-h">
+        <section class="g-group">
           <h2 class="g-letter" id="g-h">H</h2>
           <dl class="glossary">
             <div class="term" id="term-hallucination" data-m="3"><dt>Hallucination</dt><dd>When an AI states something false or made up as if it were true, such as a fake quote or a source that does not exist.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-i">
+        <section class="g-group">
           <h2 class="g-letter" id="g-i">I</h2>
           <dl class="glossary">
             <div class="term" id="term-iteration" data-m="2"><dt>Iteration</dt><dd>Improving a result step by step. In prompting, it means reading the AI’s answer and then refining your request.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-l">
+        <section class="g-group">
           <h2 class="g-letter" id="g-l">L</h2>
           <dl class="glossary">
             <div class="term" id="term-label" data-m="1"><dt>Label</dt><dd>The correct answer attached to a training example, like “spam” or “not spam.”</dd></div>
@@ -187,27 +191,27 @@
             <div class="term" id="term-lateral-reading" data-m="3"><dt>Lateral reading</dt><dd>Fact-checking a claim by opening new tabs to see what other trusted sources say about it, instead of trusting one source alone.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-m">
+        <section class="g-group">
           <h2 class="g-letter" id="g-m">M</h2>
           <dl class="glossary">
             <div class="term" id="term-machine-learning" data-m="1"><dt>Machine learning</dt><dd>A type of AI where computers learn patterns from data instead of following only hand-written rules.</dd></div>
             <div class="term" id="term-model" data-m="1"><dt>Model</dt><dd>The result of training: the learned patterns an AI uses to make predictions.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-n">
+        <section class="g-group">
           <h2 class="g-letter" id="g-n">N</h2>
           <dl class="glossary">
             <div class="term" id="term-nearest-neighbors" data-m="1"><dt>Nearest neighbors</dt><dd>A simple machine learning method that classifies something new by looking at the most similar examples it has seen.</dd></div>
             <div class="term" id="term-neural-network" data-m="1"><dt>Neural network</dt><dd>A type of model made of layers of connected math “neurons” that adjust their connections during training.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-o">
+        <section class="g-group">
           <h2 class="g-letter" id="g-o">O</h2>
           <dl class="glossary">
             <div class="term" id="term-overfitting" data-m="1"><dt>Overfitting</dt><dd>When a model memorizes its training data so closely that it performs poorly on new data.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-p">
+        <section class="g-group">
           <h2 class="g-letter" id="g-p">P</h2>
           <dl class="glossary">
             <div class="term" id="term-privacy" data-m="3"><dt>Privacy</dt><dd>Keeping personal information safe. Information you type into an AI tool may be stored, so never share private details.</dd></div>
@@ -215,7 +219,7 @@
             <div class="term" id="term-prompt-engineering" data-m="2"><dt>Prompt engineering</dt><dd>The skill of writing clear, specific prompts that get useful results.</dd></div>
           </dl>
         </section>
-        <section class="g-group" aria-labelledby="g-t">
+        <section class="g-group">
           <h2 class="g-letter" id="g-t">T</h2>
           <dl class="glossary">
             <div class="term" id="term-token" data-m="1"><dt>Token</dt><dd>A small chunk of text, such as a word or part of a word, that a language model reads and writes.</dd></div>
@@ -251,13 +255,13 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, sources and credits</a></li>
+            <li><a href="about.html">About, references, and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
-        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
+        <span>Plain HTML, CSS, and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>

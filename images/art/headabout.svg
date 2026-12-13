@@ -2,7 +2,7 @@
 <title id="art-headabout-title">Our notes and sources</title>
 <desc id="art-headabout-desc">Illustration: a teal clipboard holds a checklist with three teal check marks, with a pencil tucked under its clip. Next to it stand three books. A note card with a blueberry and a strawberry sketch sticks out of one book, like a source we kept for later.</desc>
 <style>
-.headabout-rock{transform-box:view-box;transform-origin:230px 150px;animation:headabout-rock 4.2s ease-in-out infinite}
+.headabout-rock{transform-box:view-box;transform-origin:230px 150px;animation:headabout-rock 4.2s ease-in-out 1}
 @keyframes headabout-rock{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.headabout-rock{animation:none}}
 </style>

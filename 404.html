@@ -9,18 +9,19 @@
   <!--HEAD:start-->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#ffe3dc">
-  <link rel="canonical" href="https://ecstacyseke.github.io/neuralpath/404.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuralPath">
   <meta property="og:title" content="Page not found | NeuralPath">
   <meta property="og:description" content="This page does not exist. Head back to the NeuralPath home page.">
-  <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/404.html">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/neuralpath/images/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/neuralpath/fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/neuralpath/css/style.css">
+  <script src="/neuralpath/js/boot.js"></script>
   <!--HEAD:end-->
 </head>
 <body>
@@ -37,10 +38,11 @@
           <li><a href="/neuralpath/module3.html">Ethical AI Use</a></li>
           <li><a href="/neuralpath/progress.html">Dashboard</a></li>
           <li><a href="/neuralpath/glossary.html">Glossary</a></li>
-          <li><a href="/neuralpath/about.html">About &amp; sources</a></li>
+          <li><a href="/neuralpath/about.html">About &amp; references</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="xp-pill" href="/neuralpath/progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
         <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -55,7 +57,7 @@
           <h1>Page not found</h1>
           <p class="lead">This page isn’t here. Like a strawberry in the blueberry crate, the link may be in the wrong place. Your XP and badges are still saved in this browser.</p>
           <div class="actions-row">
-            <a class="btn" href="/neuralpath/index.html" data-continue>Go to the home page</a>
+            <a class="btn" href="/neuralpath/index.html">Go to the home page</a>
             <a class="btn secondary" href="/neuralpath/glossary.html">Search the glossary</a>
             <a href="/neuralpath/progress.html">Open your dashboard</a>
           </div>
@@ -67,7 +69,7 @@
 <style>
 .lost-t{font-size:20.5px;font-weight:700;fill:#1a1817}
 .lost-q{font-size:30px;font-weight:800;fill:#1a1817}
-.lost-wob{transform-box:fill-box;transform-origin:50% 100%;animation:lost-wob 3.6s ease-in-out infinite}
+.lost-wob{transform-box:fill-box;transform-origin:50% 100%;animation:lost-wob 3.6s ease-in-out 1}
 @keyframes lost-wob{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.lost-wob{animation:none}}
 </style>
@@ -122,13 +124,13 @@
           <ul>
             <li><a href="/neuralpath/progress.html">Dashboard</a></li>
             <li><a href="/neuralpath/glossary.html">Glossary</a></li>
-            <li><a href="/neuralpath/about.html">About, sources and credits</a></li>
+            <li><a href="/neuralpath/about.html">About, references, and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
-        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="/neuralpath/about.html#ai-use">How we used AI</a></span>
+        <span>Plain HTML, CSS, and JavaScript, with no site builder or template. <a href="/neuralpath/about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>

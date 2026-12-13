@@ -3,8 +3,8 @@
 <desc id="art-m2-desc">Illustration of the CRISP method. In a big chat window, a prompt is built from five snap-together blocks labeled C, R, I, S and P, for context, role, instruction, specifics and presentation. The reply below it is a short, useful answer marked with a check. A pencil leans against the window.</desc>
 <style>
 .m2-l{font-size:33px;font-weight:800}
-.m2-snap{animation:m2-snap 4.8s cubic-bezier(.3,.7,.4,1) infinite}
-@keyframes m2-snap{0%,62%,100%{transform:translateY(0)}74%{transform:translateY(-16px)}86%{transform:translateY(0)}91%{transform:translateY(-3px)}95%{transform:translateY(0)}}
+.m2-snap{animation:m2-snap 1.8s cubic-bezier(.3,.7,.4,1) .6s 1 both}
+@keyframes m2-snap{0%,100%{transform:translateY(0)}35%{transform:translateY(-16px)}65%{transform:translateY(0)}80%{transform:translateY(-3px)}90%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.m2-snap{animation:none}}
 </style>
 <rect x="18" y="362" width="524" height="30" rx="6" fill="#b85c00" stroke="#1a1817" stroke-width="3"/><rect x="8" y="350" width="544" height="16" rx="6" fill="#f2a65a" stroke="#1a1817" stroke-width="3"/>

@@ -2,7 +2,9 @@
    A chat transcript, printed on paper: a student's homework question and a chatbot's answer with
    6 claims and 2 sources. Two claims and one source were made up on purpose. Students flag what
    they think is wrong, check their answers, and see how to confirm each item with a trusted source.
-   Practice only: it awards no XP and saves nothing. Renders into <div class="spot" id="spot">. */
+   It awards no XP and saves nothing itself, but finding all 3 mistakes without flagging anything true
+   sets data-passed on the activity, which unlocks "Mark lesson complete" for Lesson 2 (app.js checks it).
+   Renders into <div class="spot" id="spot">. */
 (function () {
   "use strict";
 
@@ -47,7 +49,7 @@
       how: "Find it by searching NASA’s site yourself instead of trusting a link from the chatbot." },
     { id: "fakecite", fake: true, n: "2",
       html: "Whitfield, M. A., &amp; Okafor, D. (2019). Rethinking the Apollo 11 recovery timeline. <i>Journal of Space History Research, 14</i>(3), 201–219.",
-      why: "Fake source: we made up this article, its authors and the journal for this activity. It looks real on purpose, because invented sources usually do. It also backs up the wrong splashdown date, which is a warning sign.",
+      why: "Fake source: we made up this article, its authors, and the journal for this activity. It looks real on purpose, because invented sources usually do. It also backs up the wrong splashdown date, which is a warning sign.",
       how: "Search the exact title and journal in your school library’s databases. If you can’t find the article anywhere, don’t trust it or the claim it supports." }
   ];
 
@@ -77,8 +79,8 @@
     return '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">' + ICON[name] + "</svg>";
   }
 
-  function sfx(name) {
-    if (window.NP && window.NP.sfx) window.NP.sfx(name);
+  function sfx(name, opts) {
+    if (window.NP && window.NP.sfx) window.NP.sfx(name, opts);
   }
 
   function plural(n, one, many) { return n === 1 ? one : many; }
@@ -105,10 +107,9 @@
     var fakes = items.filter(function (it) { return it.fake; }).length;
 
     root.innerHTML =
-      '<p class="spot-kicker">Try it yourself</p>' +
       '<h3 class="spot-title" id="spot-title">Spot the hallucination</h3>' +
       '<p class="spot-intro">A student asked a chatbot for help with history homework. We planted ' + fakes +
-        " mistakes in its answer: 2 false claims and 1 fake source. Tap or click each sentence or source you think is wrong, then check your answers.</p>" +
+        " mistakes in its answer: 2 false claims and 1 fake source. Tap or click each sentence or source you think is wrong, then check your answers. Find all 3 to unlock Mark lesson complete.</p>" +
       // A real form: "Check my answers" is its submit button, like the module quiz. (app.js gives every
       // other button a soft tap sound; submit buttons are left to play their own right or wrong sound.)
       '<form class="spot-form" novalidate>' +
@@ -145,7 +146,7 @@
       '<div class="spot-result" aria-live="polite" aria-atomic="true"></div>' +
       '<section class="spot-panel" aria-labelledby="spot-panel-h">' +
         '<h4 id="spot-panel-h">Sources you can check</h4>' +
-        "<p>Open a new tab and look things up here instead of asking the chatbot again. Fact-checkers call this lateral reading.</p>" +
+        "<p>Open a new tab and look these up yourself instead of asking the chatbot again. Fact-checkers call this lateral reading.</p>" +
         '<ul class="spot-cards" role="list">' +
           CARDS.map(function (c) {
             return '<li class="spot-card"><p class="spot-card-t">' + c.title + '</p><p class="spot-card-p">' + c.by + "</p></li>";
@@ -218,7 +219,7 @@
       }
       var tally = "";
       for (var i = 0; i < fakes; i++) {
-        tally += '<span class="spot-tally-box ' + (i < found ? "is-found" : "is-missed") + '">' + icon(i < found ? "check" : "alert") + "</span>";
+        tally += '<span class="spot-tally-box ' + (i < found ? "is-found" : "is-missed") + '" style="--i:' + i + '">' + icon(i < found ? "check" : "alert") + "</span>";
       }
       result.innerHTML =
         '<div class="spot-score' + (perfect ? " is-perfect" : "") + '">' +
@@ -226,7 +227,22 @@
           '<p class="spot-score-d">' + lines.join(" ") + "</p>" +
         "</div>";
 
-      sfx(perfect ? "correct" : "wrong");
+      // The tally boxes fill in one by one, each found mistake a note higher; a perfect result
+      // lands on the "complete" chord and unlocks the lesson. Misses get the soft "miss", never a buzzer.
+      for (var k = 0; k < fakes; k++) {
+        (function (k) {
+          setTimeout(function () { if (k < found) sfx("pip", { n: k + 1 }); else sfx("miss"); }, 200 + k * 160);
+        })(k);
+      }
+      setTimeout(function () {
+        if (perfect) sfx("complete");
+        else if (falseFlags) sfx("miss");
+      }, 200 + fakes * 160 + 60);
+      if (perfect && !root.hasAttribute("data-passed")) {
+        root.setAttribute("data-passed", "");
+        document.dispatchEvent(new CustomEvent("np:check-passed", { detail: root }));
+        if (window.NP && window.NP.sparks) setTimeout(function () { window.NP.sparks(result.querySelector(".spot-tally")); }, 200 + fakes * 160);
+      }
       count.hidden = true;
       checkBtn.hidden = true;
       retryBtn.hidden = false;

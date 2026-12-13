@@ -17,7 +17,7 @@
 .home-ln{fill:none;stroke:var(--ink,#1a1817);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .home-seam{fill:none;stroke:#b85c00;stroke-width:3;stroke-linecap:round}
 .home-qm{fill:var(--ink,#1a1817);font-size:28px;font-weight:800;font-style:normal}
-.home-q{animation:home-bob 2.8s ease-in-out infinite}
+.home-q{animation:home-bob 2.4s ease-in-out 2}
 @keyframes home-bob{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>

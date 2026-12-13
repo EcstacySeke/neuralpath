@@ -2,7 +2,7 @@
    Every sound is built live with the Web Audio API: oscillators (pure tones), volume envelopes
    (fade in, fade out) and filtered noise (the "air" in a whoosh). There are no audio files to
    download. Students can switch sounds off, and that choice is saved in this browser.
-   Use: NPSound.play("correct"), NPSound.toggle(), NPSound.enabled(). */
+   Use: NPSound.play("correct"), NPSound.play("step", { n: 3 }), NPSound.toggle(), NPSound.enabled(). */
 (function () {
   "use strict";
 
@@ -79,24 +79,79 @@
      Each recipe is a function (ctx, out, t): it schedules notes on audio context ctx, connects them
      to node out and starts at time t (seconds). The same recipe works in a normal AudioContext
      (speakers) or an OfflineAudioContext (rendered to numbers, which is how the sounds were tested). */
+  const C3 = 130.8;   // a low root note under the big chords
   const N = { A3: 220, D4: 293.7, G4: 392, C5: 523.3, E5: 659.3, G5: 784, B5: 987.8,
               C6: 1046.5, E6: 1318.5, G6: 1568, C7: 2093, E7: 2637, G7: 3136 };
   const MAJOR = [N.C5, N.E5, N.G5, N.C6];   // C major chord, low to high
+  // Each step of a module plays the next note of this rising tune (C D E G A),
+  // so finishing all five steps finishes the tune.
+  const TUNE = [N.C5, 587.3, N.E5, N.G5, 880];
+  // Semitones of the pentatonic scale. In a streak each right answer plays one step higher;
+  // after five steps the pattern starts again (every fifth answer in a row adds a twinkle).
+  const PENTA = [0, 2, 4, 7, 9];
+  function up(f, n) { const k = (Math.max(1, n || 1) - 1) % PENTA.length; return f * Math.pow(2, PENTA[k] / 12); }
 
   const RECIPES = {
     // Button or answer pick: a tiny soft "pop" that slides down in pitch.
     tap: (ctx, out, t) => tone(ctx, out, t, { f: 900, to: 600, d: 0.06, g: 0.22 }),
 
-    // Right answer: two bright notes going up (E5 then B5).
-    correct: (ctx, out, t) => {
-      chime(ctx, out, t, N.E5, 0.16, 0.36);
-      chime(ctx, out, t + 0.09, N.B5, 0.3, 0.36);
+    // Right answer: two bright notes going up (E5 then B5). o.n = answers right in a row:
+    // each one in a streak plays a step higher, and every fifth in a row adds a small twinkle.
+    correct: (ctx, out, t, o) => {
+      const n = (o && o.n) || 1;
+      chime(ctx, out, t, up(N.E5, n), 0.16, 0.36);
+      chime(ctx, out, t + 0.09, up(N.B5, n), 0.3, 0.36);
+      if (n % 5 === 0) [N.E7, N.G7, N.C7 * 2].forEach((f, i) => tone(ctx, out, t + 0.2 + i * 0.06, { f: f / 2, d: 0.12, g: 0.06 }));
     },
 
-    // Wrong answer: two low, mellow notes going down. Gentle, not a buzzer.
+    // One answer revealed as right in the quiz tally (o.n = 1 to 5): a plucked note of the module tune,
+    // so a perfect quiz plays the whole tune.
+    pip: (ctx, out, t, o) => {
+      const f = TUNE[Math.max(1, Math.min(5, (o && o.n) || 1)) - 1];
+      tone(ctx, out, t, { f: f, d: 0.14, g: 0.3 });
+      tone(ctx, out, t, { f: f * 2, d: 0.08, g: 0.06 });
+    },
+
+    // The trained model's guess for a mystery fruit: a two-note chirp, lower for blueberry,
+    // higher for strawberry (o.kind = "blueberry" or "strawberry").
+    chirp: (ctx, out, t, o) => {
+      const hi = o && o.kind === "strawberry";
+      tone(ctx, out, t, { f: hi ? N.E5 : N.G4, d: 0.09, g: 0.22 });
+      tone(ctx, out, t + 0.07, { f: hi ? 880 : N.C5, d: 0.16, g: 0.24 });
+    },
+
+    // One step of a module done (o.n = 1 to 5): a coin blip, then the next note of the module tune.
+    // Step 5 plays the whole tune back fast and lands on a chord.
+    step: (ctx, out, t, o) => {
+      const n = Math.max(1, Math.min(5, (o && o.n) || 1));
+      tone(ctx, out, t, { type: "triangle", f: N.G6, d: 0.05, g: 0.14 });
+      if (n < 5) {
+        chime(ctx, out, t + 0.05, TUNE[n - 1], 0.34, 0.34);
+        tone(ctx, out, t + 0.05, { f: TUNE[n - 1] * 1.5, d: 0.22, g: 0.06 });   // a soft fifth above
+      } else {
+        TUNE.forEach((f, i) => chime(ctx, out, t + 0.05 + i * 0.07, f, 0.18, 0.22));
+        MAJOR.concat(N.E6).forEach(f => chime(ctx, out, t + 0.42, f, 0.7, 0.11));
+        noise(ctx, out, t + 0.42, { type: "bandpass", f: 5000, to: 7500, q: 1.5, d: 0.5, a: 0.04, g: 0.12 });
+      }
+    },
+
+    // A very soft tick, used while a number counts up. o.k (0 to 1) raises the pitch as the count rises.
+    tick: (ctx, out, t, o) => tone(ctx, out, t, { type: "triangle", f: 1760 * Math.pow(2, ((o && o.k) || 0) * 5 / 12), d: 0.03, g: 0.05 }),
+
+    // A quieter miss than "wrong", used when quiz results are revealed one answer at a time.
+    miss: (ctx, out, t) => tone(ctx, out, t, { type: "triangle", f: N.D4, to: 262, d: 0.16, g: 0.2, h: 0.03 }),
+
+    // The trained model's guesses sweep across the chart: a rising whoosh with a soft tone (0.5 s).
+    sweep: (ctx, out, t) => {
+      noise(ctx, out, t, { f: 400, to: 3200, d: 0.5, a: 0.12, g: 0.55 });
+      tone(ctx, out, t, { f: 330, to: 660, d: 0.45, a: 0.1, g: 0.1 });
+      chime(ctx, out, t + 0.42, N.G5, 0.3, 0.24);
+    },
+
+    // Wrong answer: two low, soft notes going down. Gentle, not a buzzer, and quieter than a right answer.
     wrong: (ctx, out, t) => {
-      tone(ctx, out, t, { type: "triangle", f: N.D4, d: 0.16, g: 0.32, h: 0.04 });
-      tone(ctx, out, t + 0.13, { type: "triangle", f: N.A3, to: 205, d: 0.26, g: 0.32, h: 0.05 });
+      tone(ctx, out, t, { f: N.D4, d: 0.16, g: 0.15, h: 0.04 });
+      tone(ctx, out, t + 0.13, { f: N.A3, to: 205, d: 0.24, g: 0.15, h: 0.04 });
     },
 
     // XP earned: a quick coin-like blip and a higher sparkle (B5 then E6).
@@ -110,21 +165,24 @@
       MAJOR.forEach((f, i) => chime(ctx, out, t + i * 0.075, f, i === 3 ? 0.45 : 0.22, 0.3));
     },
 
-    // Badge unlocked: two pickup notes, a full chord, and high twinkles on top (about 0.9 s).
+    // Badge unlocked: the module tune played back fast, then a full chord over a low root note,
+    // with high twinkles and a sparkle on top (about 1.4 s). The biggest sound on the site.
     badge: (ctx, out, t) => {
-      tone(ctx, out, t, { type: "triangle", f: N.G4, d: 0.12, g: 0.24 });
-      tone(ctx, out, t + 0.1, { type: "triangle", f: N.C5, d: 0.12, g: 0.24 });
-      MAJOR.forEach(f => chime(ctx, out, t + 0.2, f, 0.7, 0.14));
+      TUNE.forEach((f, i) => chime(ctx, out, t + i * 0.07, f, 0.18, 0.22));
+      const land = t + 0.38;
+      tone(ctx, out, land, { f: C3, d: 1.0, g: 0.24, a: 0.01 });
+      MAJOR.concat(N.E6).forEach(f => chime(ctx, out, land, f, 0.8, 0.15));
       [N.C7, N.G6, N.E7, N.C7, N.G7, N.E7].forEach((f, i) =>
-        tone(ctx, out, t + 0.26 + i * 0.07, { f: f, d: 0.14, g: 0.06 }));
-      noise(ctx, out, t + 0.22, { type: "bandpass", f: 5000, to: 7000, q: 1.5, d: 0.55, a: 0.05, g: 0.16 });
+        tone(ctx, out, land + 0.06 + i * 0.07, { f: f, d: 0.14, g: 0.06 }));
+      noise(ctx, out, land + 0.02, { type: "bandpass", f: 5000, to: 7500, q: 1.5, d: 0.6, a: 0.04, g: 0.16 });
     },
 
-    // Level up: a rising slide with a whoosh, landing on a big major chord.
+    // Level up: a rising slide with a whoosh, landing on a big major chord with a low note under it.
     levelup: (ctx, out, t) => {
       tone(ctx, out, t, { type: "triangle", f: 220, to: 880, d: 0.32, g: 0.22, a: 0.03, h: 0.2 });
       noise(ctx, out, t, { f: 500, to: 4000, d: 0.32, a: 0.15, g: 0.35 });
-      MAJOR.concat(N.E6).forEach(f => chime(ctx, out, t + 0.28, f, 0.55, 0.12));
+      tone(ctx, out, t + 0.28, { f: C3 * 1.5, d: 0.8, g: 0.22, a: 0.01 });
+      MAJOR.concat(N.E6).forEach(f => chime(ctx, out, t + 0.28, f, 0.7, 0.16));
     },
 
     // Dialog or menu opening: a soft airy whoosh that rises.
@@ -175,7 +233,7 @@
     }
   }
 
-  function play(name) {
+  function play(name, opts) {
     try {
       if (!on || !Object.prototype.hasOwnProperty.call(RECIPES, name)) return;
       // Before the first click or key press the browser would block sound anyway, so skip it.
@@ -189,7 +247,9 @@
         ctx = new AC();
       }
       wake();
-      RECIPES[name](ctx, ctx.destination, ctx.currentTime + 0.01);
+      // Paused audio and no tap in progress: the sound would only pile up and play late, so skip it
+      if (ctx.state === "suspended" && navigator.userActivation && !navigator.userActivation.isActive) return;
+      RECIPES[name](ctx, ctx.destination, ctx.currentTime + 0.01, opts || {});
     } catch (e) { /* sound is a nice extra: it must never break the page */ }
   }
 

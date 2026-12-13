@@ -118,7 +118,7 @@
       nouns: "project projects research topic topics questions question sources source history ideas idea",
       extra: "",
       placeholders: {
-        context: "e.g. I’m a 9th grader in World History. We’re starting a research project on…",
+        context: "e.g. I’m a 9th grader in world history. We’re starting a research project on…",
         role: "e.g. Act as a school librarian who…",
         instruction: "e.g. Suggest 5 focused research questions about…",
         specifics: "e.g. Only suggest topics a 9th grader could research in 2 weeks…",
@@ -401,8 +401,10 @@
     "instead": 1, "i": 1, "i'll": 1, "i'd": 1, "how": 1, "can't": 1, "cannot": 1, "shouldn't": 1 };
 
   function findCheating(text) {
-    var lower = clean(text).toLowerCase();
-    var found = [];
+    var orig = clean(text);
+    var lower = orig.toLowerCase();
+    var same = orig.length === lower.length;   // so a match can be quoted back in the student's own capitals
+    var found = [], seen = [];
     CHEAT_PATTERNS.forEach(function (re) {
       re.lastIndex = 0;
       var m;
@@ -410,7 +412,7 @@
         var before = lower.slice(Math.max(0, m.index - 40), m.index).split(/[.,;:!?\n]/).pop();
         var prev = (before.match(/[a-z']+/g) || []).slice(-3);
         var skip = prev.some(function (w) { return SKIP_BEFORE[w]; });
-        if (!skip && found.indexOf(m[0]) === -1) found.push(m[0]);
+        if (!skip && seen.indexOf(m[0]) === -1) { seen.push(m[0]); found.push(same ? orig.slice(m.index, m.index + m[0].length) : m[0]); }
         if (m[0].length === 0) re.lastIndex++;
       }
     });
@@ -570,6 +572,7 @@
   var rubric = document.getElementById("pbRubric");
   var scored = false;
   var chipRows = {};
+  var undoValues = null;   // the boxes' text before "Clear boxes", until Undo or the next change
 
   function currentTaskKey() {
     var picked = root.querySelector('input[name="pbTask"]:checked');
@@ -688,11 +691,41 @@
     });
   }
 
-  // Grow each box to fit its text, so tapped starters stay visible on phones.
-  function autosize(field) {
-    field.style.height = "auto";
-    var border = field.offsetHeight - field.clientHeight;
-    field.style.height = (field.scrollHeight + border) + "px";
+  // Grow each box to fit its text, so tapped starters stay visible on phones. CSS field-sizing does this
+  // where it is supported; this fallback reads before it writes, and only resets the height (a
+  // write-read-write) when the text got shorter.
+  var FIELD_SIZING = !!(window.CSS && CSS.supports && CSS.supports("field-sizing", "content"));
+  var borderY = null, lastLen = {};
+  function autosize(field, reset) {
+    if (FIELD_SIZING) return;
+    var shrink = reset || field.value.length < (lastLen[field.id] || 0);
+    lastLen[field.id] = field.value.length;
+    if (borderY === null) borderY = field.offsetHeight - field.clientHeight;
+    if (shrink) field.style.height = "auto";
+    var want = field.scrollHeight + borderY;
+    if (shrink || want > field.offsetHeight) field.style.height = want + "px";
+  }
+
+  /* ---------- Keep the student's work while this tab is open (sessionStorage, never sent anywhere) ---------- */
+  var STORE = "np-pb-";
+  function save(key, value) {
+    try {
+      if (value) sessionStorage.setItem(STORE + key, value);
+      else sessionStorage.removeItem(STORE + key);
+    } catch (e) { /* storage is off: the work just isn't kept after a reload */ }
+  }
+  function saved(key) {
+    try { return sessionStorage.getItem(STORE + key); } catch (e) { return null; }
+  }
+  function restoreWork() {
+    var task = saved("task");
+    var radio = task && TASKS[task] && root.querySelector('input[name="pbTask"][value="' + task + '"]');
+    if (radio) radio.checked = true;
+    PARTS.forEach(function (p) {
+      var v = saved(p.key);
+      if (v != null) fields[p.key].value = v;
+      if (fields[p.key].value) autosize(fields[p.key], true);
+    });
   }
 
   /* ---------- Scoring ---------- */
@@ -804,8 +837,8 @@
     var pass = r.total >= PASS_SCORE && !flagged;
     results.classList.toggle("pass", pass);
     results.classList.toggle("flagged", flagged);
-    scoreNum.textContent = r.total;
-    meterBar.style.width = r.total + "%";
+    countUp(r.total, pass);
+    meterBar.style.setProperty("--p", r.total / 100);
 
     // Ethics warning
     ethicsBox.textContent = "";
@@ -880,11 +913,32 @@
     else msg = "Not yet. You need " + PASS_SCORE + " to complete the activity. Start with the notes below.";
     status.className = "feedback pb-status" + (pass ? " is-pass" : "");
     setStatus(msg, "Score: " + r.total + " out of 100.");
-    if (window.NP && typeof window.NP.sfx === "function") window.NP.sfx(pass ? "correct" : flagged ? "wrong" : "tap");
-
+    // Sounds: the score ticks up (countUp). A prompt that asks AI to do the work gets a soft "miss".
+    // A first pass finishes the activity when the count lands, and the module step sound plays then.
+    if (flagged && window.NP && typeof window.NP.sfx === "function") window.NP.sfx("miss");
     if (pass && window.NP && typeof window.NP.completeDemo === "function") {
-      window.NP.completeDemo("m2");
+      window.NP.completeDemo("m2", COUNT_MS);
     }
+  }
+
+  // The big score counts up from 0 with soft ticks that rise in pitch; passing the 80 line adds a blip.
+  // (The real score is announced at once through the status line, so this is only visual.)
+  var COUNT_MS = 600, countRun = 0;
+  function countUp(total, pass) {
+    var run = ++countRun;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !window.requestAnimationFrame || total <= 0) { scoreNum.textContent = total; return; }
+    var t0 = performance.now(), lastTick = 0, crossed = false;
+    var sound = window.NP && typeof window.NP.sfx === "function" ? window.NP.sfx : function () {};
+    (function frame(now) {
+      if (run !== countRun) return;
+      var t = Math.min(1, (now - t0) / COUNT_MS);
+      var v = Math.round(total * (1 - Math.pow(1 - t, 3)));
+      scoreNum.textContent = v;
+      if (!crossed && pass && v >= PASS_SCORE) { crossed = true; sound("xp"); }
+      else if (t < 0.95 && now - lastTick > 70) { sound("tick", { k: v / 100 }); lastTick = now; }
+      if (t < 1) window.requestAnimationFrame(frame);
+    })(t0);
   }
 
   /* ---------- One strong version (shown after scoring) ---------- */
@@ -908,9 +962,23 @@
   }
 
   /* ---------- Copy to clipboard (with fallbacks) ---------- */
-  function setCopyStatus(msg) {
+  // undo: optional function. When given, a real "Undo" button follows the message.
+  var statusTimer = 0;
+  function setCopyStatus(msg, undo) {
+    if (!undo) undoValues = null;   // any other message ends the chance to undo
+    window.clearTimeout(statusTimer);
     copyStatus.textContent = "";
-    window.setTimeout(function () { copyStatus.textContent = msg; }, 60);
+    // Cleared first, then filled, so screen readers announce the message even if it repeats
+    statusTimer = window.setTimeout(function () {
+      copyStatus.textContent = msg;
+      if (undo) {
+        var b = el("button", "link-btn", "Undo");
+        b.type = "button";
+        b.addEventListener("click", undo);
+        copyStatus.appendChild(document.createTextNode(" "));
+        copyStatus.appendChild(b);
+      }
+    }, 60);
   }
   function legacyCopy(text) {
     var active = document.activeElement;
@@ -992,14 +1060,19 @@
 
   /* ---------- Wiring ---------- */
   root.querySelectorAll('input[name="pbTask"]').forEach(function (radio) {
-    radio.addEventListener("change", applyTask);
+    radio.addEventListener("change", function () {
+      save("task", currentTaskKey());
+      applyTask();
+    });
   });
   PARTS.forEach(function (p) {
     fields[p.key].addEventListener("input", function () {
+      save(p.key, fields[p.key].value);
       autosize(fields[p.key]);
       updateChips(p.key);
       renderPreview();
       if (scored) stale.hidden = false;
+      if (undoValues) setCopyStatus("");   // typing again replaces what "Clear boxes" kept
     });
   });
   scoreBtn.addEventListener("click", function () {
@@ -1007,18 +1080,39 @@
     showReport(scorePrompt());
   });
   copyBtn.addEventListener("click", copyPrompt);
-  clearBtn.addEventListener("click", function () {
+  // "Clear boxes" keeps the old text so one Undo can bring it back
+  function setAll(values) {
     PARTS.forEach(function (p) {
-      fields[p.key].value = "";
-      autosize(fields[p.key]);
+      fields[p.key].value = values[p.key] || "";
+      save(p.key, fields[p.key].value);
+      autosize(fields[p.key], true);
       updateChips(p.key);
     });
     renderPreview();
     if (scored) stale.hidden = false;
-    setCopyStatus("");
-    fields.context.focus();
+  }
+  function undoClear() {
+    var values = undoValues;
+    if (!values) return;
+    setAll(values);
+    setCopyStatus("Boxes restored.");
+    clearBtn.focus();   // the Undo button is gone now; keep focus next to where it was
+  }
+  clearBtn.addEventListener("click", function () {
+    var old = {}, any = false;
+    PARTS.forEach(function (p) { old[p.key] = fields[p.key].value; if (old[p.key]) any = true; });
+    setAll({});
+    if (any) {
+      undoValues = old;
+      // Focus stays on this button, so Undo is the next Tab stop
+      setCopyStatus("Boxes cleared.", undoClear);
+    } else {
+      setCopyStatus("");
+      fields.context.focus();
+    }
   });
 
+  restoreWork();   // before the task is applied, so the chips and preview match the restored text
   renderRubric();
   applyTask();
 })();

@@ -55,7 +55,13 @@
       var any = g.querySelector(".term:not([hidden])");
       g.hidden = !any;
       var link = document.querySelector('.letter-index a[href="#' + g.querySelector(".g-letter").id + '"]');
-      if (link) { link.classList.toggle("off", !any); if (any) link.removeAttribute("tabindex"); else link.setAttribute("tabindex", "-1"); }
+      if (link) {
+        // A letter with no matching terms is not a link while it is off
+        link.classList.toggle("off", !any);
+        if (!link.getAttribute("data-href")) link.setAttribute("data-href", link.getAttribute("href"));
+        if (any) { link.setAttribute("href", link.getAttribute("data-href")); link.removeAttribute("aria-disabled"); }
+        else { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); }
+      }
     });
     if (index) index.hidden = !!q || shown === 0;
     count.textContent = fuzzy ? "No exact match. Showing " + shown + " close " + (shown === 1 ? "match" : "matches") + " for “" + input.value.trim() + "”"
@@ -66,21 +72,33 @@
       none.querySelector("[data-suggest]").textContent = mod !== "all" ? "Try all modules, or a shorter word." : "Try a shorter word.";
     }
   }
+  // Keep the module filter (?m=) and the search text (?q=) in the address, so a filtered list can be shared
+  function syncURL() {
+    if (!(window.history && history.replaceState)) return;
+    var url = new URL(location.href);
+    var q = input.value.trim();
+    if (mod === "all") url.searchParams.delete("m"); else url.searchParams.set("m", mod);
+    if (q) url.searchParams.set("q", q); else url.searchParams.delete("q");
+    try { history.replaceState(null, "", url); } catch (e) { /* too many updates: the list still filters */ }
+  }
   function setMod(m, push) {
     mod = names[m] ? m : "all";
     chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filter") === mod ? "true" : "false"); });
-    if (push && window.history && history.replaceState) {
-      var url = new URL(location.href);
-      if (mod === "all") url.searchParams.delete("m"); else url.searchParams.set("m", mod);
-      history.replaceState(null, "", url);
-    }
+    if (push) syncURL();
     filter();
   }
   chips.forEach(function (b) {
     b.addEventListener("click", function () { setMod(b.getAttribute("data-filter"), true); });
   });
   none.querySelector("[data-show-all]").addEventListener("click", function () { input.value = ""; setMod("all", true); input.focus(); });
-  input.addEventListener("input", filter);
-  var start = new URLSearchParams(location.search).get("m");
-  setMod(start || "all", false);
+  var urlTimer = 0;
+  input.addEventListener("input", function () {
+    filter();
+    // Update the address after a short pause, not on every keystroke
+    window.clearTimeout(urlTimer);
+    urlTimer = window.setTimeout(syncURL, 300);
+  });
+  var params = new URLSearchParams(location.search);
+  if (params.get("q")) input.value = params.get("q");
+  setMod(params.get("m") || "all", false);
 })();

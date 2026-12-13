@@ -3,7 +3,7 @@
 <desc id="art-headgloss-desc">Illustration: a claret card box labeled A to Z holds a row of pastel index cards. One card is pulled up to be read. It shows a blueberry, a title line and a luggage tag label that reads Model. A magnifying glass leans against the box, ready to look up a word.</desc>
 <style>
 .headgloss-t{font-size:21px;font-weight:700;fill:#1a1817}
-.headgloss-lift{animation:headgloss-lift 3.6s ease-in-out infinite}
+.headgloss-lift{animation:headgloss-lift 3.6s ease-in-out 1}
 @keyframes headgloss-lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.headgloss-lift{animation:none}}
 </style>

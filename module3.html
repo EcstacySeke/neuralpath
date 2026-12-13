@@ -15,11 +15,14 @@
   <meta property="og:description" content="Module 3: AI bias, hallucinations and fact-checking, citing AI honestly, privacy, and deepfakes. Practice making responsible choices.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/module3.html">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
   <!--HEAD:end-->
   <link rel="stylesheet" href="css/spot.css">
 </head>
@@ -37,10 +40,11 @@
           <li><a href="module3.html" aria-current="page">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About &amp; sources</a></li>
+          <li><a href="about.html">About &amp; references</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="xp-pill" href="progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
         <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -116,7 +120,7 @@
         <ol>
           <li data-step="m3-l1"><a href="#m3-l1"><span class="dot"></span>Bias and fairness</a></li>
           <li data-step="m3-l2"><a href="#m3-l2"><span class="dot"></span>Hallucinations and fact-checking</a></li>
-          <li data-step="m3-l3"><a href="#m3-l3"><span class="dot"></span>Honesty, privacy and deepfakes</a></li>
+          <li data-step="m3-l3"><a href="#m3-l3"><span class="dot"></span>Honesty, privacy, and deepfakes</a></li>
           <li data-step="demo"><a href="#demo"><span class="dot"></span>Activity: What would you do?</a></li>
           <li data-step="quiz"><a href="#quiz"><span class="dot"></span>Quiz</a></li>
         </ol>
@@ -126,9 +130,9 @@
       <div class="module-content">
         <article class="lesson" id="m3-l1">
           <header class="lesson-head">
-            <p class="lesson-kicker">Lesson 1 of 3, about 4 minutes</p>
             <h2>Bias and fairness</h2>
             <p class="dek">AI learns from data made by people, so it can repeat human unfairness or miss whole groups of people.</p>
+            <p class="lesson-meta">Lesson 1 of 3, about 4 min</p>
             <div class="goals"><h3>By the end you can</h3><ul>
               <li>Explain what bias means in AI.</li>
               <li>Use the Gender Shades study to show how unbalanced data leads to uneven results.</li>
@@ -137,7 +141,7 @@
           </header>
 
           <h3>What bias means in AI</h3>
-          <p>AI learns from data made by people, so it can pick up people’s unfairness, or simply miss whole groups of people. When an AI system works better for some groups than others, or treats people unfairly, that is called <strong>bias</strong>.<sup class="cite"><a href="#m3-ref-1" id="m3-cite-1a">1</a></sup></p>
+          <p>When an AI system works better for some groups than others, or treats people unfairly, that is called <strong>bias</strong>.<sup class="cite"><a href="#m3-ref-1" id="m3-cite-1a">1</a></sup> It often starts with the data: people made it, so it can carry their unfairness or leave out whole groups.</p>
           <figure class="fig">
             <!--ART:biasdata:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" role="img" aria-labelledby="bd-title bd-desc" class="bd-art art-lg">
 <title id="bd-title">Example: unbalanced training data leads to uneven accuracy</title>
@@ -267,12 +271,12 @@
           <p>Remember the rule from Module 1: garbage in, garbage out. If the training data is missing examples, the AI will be weaker on exactly those cases.</p>
 
           <h3>A real case: the Gender Shades study</h3>
-          <p>In 2018, researchers Joy Buolamwini and Timnit Gebru tested commercial face-analysis systems from major tech companies. For lighter-skinned men, the systems were wrong no more than 0.8% of the time. For darker-skinned women, error rates reached as high as 34.7%.<sup class="cite"><a href="#m3-ref-2" id="m3-cite-2a">2</a></sup> One big reason: the photos used to build and test such systems included far fewer darker-skinned faces.<sup class="cite"><a href="#m3-ref-2" id="m3-cite-2b">2</a></sup></p>
-          <p>After the study was published, several companies updated their systems. A follow-up study found that the companies it named released new versions within seven months, and all of them had smaller gaps between groups.<sup class="cite"><a href="#m3-ref-3" id="m3-cite-3a">3</a></sup></p>
-          <aside class="note"><b>Error rate:</b> the percent of cases an AI gets wrong. An error rate of 34.7% means the system was wrong about 1 in 3 times.</aside>
+          <p>In 2018, researchers Joy Buolamwini and Timnit Gebru tested commercial face-analysis systems from major tech companies. For lighter-skinned men, the systems were wrong no more than 0.8% of the time. For darker-skinned women, error rates reached as high as 34.7%.<sup class="cite"><a href="#m3-ref-2" id="m3-cite-2a">2</a></sup> One likely reason: popular face photo sets were mostly lighter-skinned. Two that the researchers checked were about 80% and 86% lighter-skinned.<sup class="cite"><a href="#m3-ref-2" id="m3-cite-2b">2</a></sup></p>
+          <p>After the study was published, the three companies it tested released new versions within seven months. A follow-up study found that all three had smaller gaps between groups.<sup class="cite"><a href="#m3-ref-3" id="m3-cite-3a">3</a></sup></p>
+          <div class="note" role="note"><b>Error rate:</b> the percent of cases an AI gets wrong. An error rate of 34.7% means the system was wrong about 1 in 3 times.</div>
 
           <h3>Ways to reduce bias</h3>
-          <p>These steps match advice from the U.S. National Institute of Standards and Technology (NIST):<sup class="cite"><a href="#m3-ref-1" id="m3-cite-1b">1</a></sup></p>
+          <p>These steps match advice in the 2023 AI Risk Management Framework from the U.S. National Institute of Standards and Technology (NIST):<sup class="cite"><a href="#m3-ref-1" id="m3-cite-1b">1</a></sup></p>
           <ul>
             <li>Train on data that includes many different kinds of people and situations.</li>
             <li>Test how well the AI works for <em>each</em> group, not just on average.</li>
@@ -282,18 +286,18 @@
 
           <div class="takeaways"><h3>Key takeaways</h3><ul>
             <li>Bias is when an AI system works better for some groups than others, or treats people unfairly.</li>
-            <li>In the Gender Shades study, error rates ranged from 0.8% for lighter-skinned men to as high as 34.7% for darker-skinned women.</li>
+            <li>In the Gender Shades study, the systems were wrong up to 0.8% of the time for lighter-skinned men but up to 34.7% of the time for darker-skinned women.</li>
             <li>Diverse data, testing for each group, and human oversight all help reduce bias.</li>
           </ul></div>
           <div class="check" data-check="m3-l1"></div>
-          <button class="btn mark-done" data-mark="m3-l1">Mark lesson complete</button>
+          <button type="button" class="btn mark-done" data-mark="m3-l1">Mark lesson complete</button>
         </article>
 
         <article class="lesson" id="m3-l2">
           <header class="lesson-head">
-            <p class="lesson-kicker">Lesson 2 of 3, about 4 minutes</p>
             <h2>Hallucinations and fact-checking</h2>
             <p class="dek">Chatbots sometimes state false things with total confidence, so you need a quick, reliable way to check them.</p>
+            <p class="lesson-meta">Lesson 2 of 3, about 4 min</p>
             <div class="goals"><h3>By the end you can</h3><ul>
               <li>Explain what an AI hallucination is.</li>
               <li>Describe a real case where trusting a hallucination caused harm.</li>
@@ -305,7 +309,7 @@
           <p>Chatbots predict which words are likely to come next. Usually that produces helpful answers, but sometimes they write things that sound confident and are completely wrong, like fake facts, quotes, statistics, or sources. This is called a <strong>hallucination</strong>.<sup class="cite"><a href="#m3-ref-4" id="m3-cite-4a">4</a></sup></p>
 
           <h3>A real case: the made-up court cases</h3>
-          <p>In 2023, lawyers in a New York federal case submitted a legal brief that cited several court decisions a chatbot had suggested. The cases did not exist. The judge fined the lawyers $5,000, and the story made national news.<sup class="cite"><a href="#m3-ref-5" id="m3-cite-5a">5</a></sup> Checking each case in a legal database would have caught the problem in minutes.</p>
+          <p>In 2023, lawyers in a New York federal case filed court papers that cited several court decisions a chatbot had suggested. The cases did not exist. The judge fined the lawyers $5,000 for submitting the fake cases and then standing by them after the court raised questions.<sup class="cite"><a href="#m3-ref-5" id="m3-cite-5a">5</a></sup> Checking each case in a legal database would have caught the problem in minutes.</p>
 
           <h3>How to fact-check an AI answer</h3>
           <figure class="fig">
@@ -399,10 +403,10 @@
           <ol>
             <li><strong>Spot the claims.</strong> Names, dates, numbers, quotes, and sources are the most likely to be wrong.</li>
             <li><strong>Find a trusted source.</strong> Use a textbook, your school library’s databases, or official sites (like .gov or a museum). Open a new tab and see what <em>other</em> sources say. Fact-checkers call this <em>lateral reading</em>.<sup class="cite"><a href="#m3-ref-6" id="m3-cite-6a">6</a></sup></li>
-            <li><strong>Compare the details.</strong> Click every link the AI gives. Make sure the source exists and actually says what the AI claims.</li>
+            <li><strong>Compare the details.</strong> Click every link the AI gives. Make sure the source exists and says what the AI claims.</li>
             <li><strong>Keep, fix, or drop it.</strong> Only use what you could confirm.</li>
           </ol>
-          <aside class="note"><b>Why lateral reading works:</b> In one study, professional fact-checkers left a website to see what other sources said about it. They reached better conclusions in a fraction of the time it took history professors and college students, who mostly stayed on the page.<sup class="cite"><a href="#m3-ref-6" id="m3-cite-6b">6</a></sup></aside>
+          <div class="note" role="note"><b>Why lateral reading works:</b> In one study, professional fact-checkers left a website to see what other sources said about it. They reached better conclusions in a fraction of the time it took history professors and college students, who mostly stayed on the page.<sup class="cite"><a href="#m3-ref-6" id="m3-cite-6b">6</a></sup></div>
 
           <div class="spot" id="spot"></div>
           <p class="small muted">The true facts in this activity match NASA’s Apollo 11 mission page and Britannica’s Apollo 11 article.<sup class="cite"><a href="#m3-ref-11" id="m3-cite-11a">11</a>, <a href="#m3-ref-12" id="m3-cite-12a">12</a></sup></p>
@@ -413,14 +417,14 @@
             <li>Treat AI like a helpful classmate, not an encyclopedia: spot the claims, find a trusted source, compare, then keep, fix, or drop.</li>
           </ul></div>
           <div class="check" data-check="m3-l2"></div>
-          <button class="btn mark-done" data-mark="m3-l2">Mark lesson complete</button>
+          <button type="button" class="btn mark-done" data-mark="m3-l2">Mark lesson complete</button>
         </article>
 
         <article class="lesson" id="m3-l3">
           <header class="lesson-head">
-            <p class="lesson-kicker">Lesson 3 of 3, about 5 minutes</p>
-            <h2>Honesty, privacy and deepfakes</h2>
+            <h2>Honesty, privacy, and deepfakes</h2>
             <p class="dek">Using AI responsibly means being honest about it, protecting private information, and never using it to fake or hurt real people.</p>
+            <p class="lesson-meta">Lesson 3 of 3, about 5 min</p>
             <div class="goals"><h3>By the end you can</h3><ul>
               <li>Write an AI use statement and cite AI in MLA or APA style.</li>
               <li>Name the kinds of information you should never put into an AI tool.</li>
@@ -436,12 +440,12 @@
           <p>If you quote or use something an AI generated, cite it. Here is the basic pattern from two common styles (always use the style your teacher asks for).</p>
           <div class="compare">
             <div class="compare-col">
-              <h3>MLA style</h3>
+              <h4>MLA style</h4>
               <p class="example">“Your prompt” prompt. <em>Tool name</em>, version (if shown), Company, date you used it, web address.</p>
               <p>“Quiz me on the causes of World War I” prompt. <em>ChatGPT</em>, OpenAI, 11 Dec. 2026, chatgpt.com.</p>
             </div>
             <div class="compare-col">
-              <h3>APA style</h3>
+              <h4>APA style</h4>
               <p class="example">Company. (Year). <em>Tool name</em> (Version, if shown) [Large language model]. Web address</p>
               <p>OpenAI. (2026). <em>ChatGPT</em> [Large language model]. https://chatgpt.com</p>
             </div>
@@ -454,7 +458,7 @@
           <h3>Watch for deepfakes, and never make them</h3>
           <p>AI can create realistic fake photos, voices, and videos called <strong>deepfakes</strong>. Before you believe or share something shocking, check where it came from and whether trusted news sources confirm it.</p>
           <p>Never create fake images or audio of real people. It can seriously hurt them, and some deepfakes are illegal. For example, a 2025 federal law, the TAKE IT DOWN Act, makes it a crime to post real or AI-made intimate images of someone without their consent. Since May 2026, websites must take those images down within 48 hours after the person asks.<sup class="cite"><a href="#m3-ref-10" id="m3-cite-10a">10</a></sup></p>
-          <aside class="note"><b>Who enforces it:</b> The Federal Trade Commission (FTC) enforces the 48-hour takedown rule for websites and apps.<sup class="cite"><a href="#m3-ref-10" id="m3-cite-10b">10</a></sup> If something like this happens to you or a friend, tell a trusted adult right away.</aside>
+          <div class="note" role="note"><b>Who enforces it:</b> The Federal Trade Commission (FTC) enforces the 48-hour takedown rule for websites and apps.<sup class="cite"><a href="#m3-ref-10" id="m3-cite-10b">10</a></sup> If something like this happens to you or a friend, tell a trusted adult right away.</div>
 
           <h3>Questions to discuss in class</h3>
           <ul>
@@ -469,12 +473,11 @@
             <li>Never make deepfakes of real people. Posting intimate images of someone without consent, real or AI-made, can be a federal crime.</li>
           </ul></div>
           <div class="check" data-check="m3-l3"></div>
-          <button class="btn mark-done" data-mark="m3-l3">Mark lesson complete</button>
+          <button type="button" class="btn mark-done" data-mark="m3-l3">Mark lesson complete</button>
         </article>
 
         <article class="lesson" id="demo">
-          <p class="lesson-kicker">Activity, worth 50 XP</p>
-          <h2>What would you do?</h2>
+          <h2>What would you do? <span class="count">50 XP</span></h2>
           <p>Pick the most responsible choice for each situation. Handle all 6 correctly to complete the activity.</p>
           <div id="scenarios"></div>
           <div class="dots" id="scenDots" aria-hidden="true"></div>
@@ -482,8 +485,7 @@
         </article>
 
         <article class="lesson" id="quiz">
-          <p class="lesson-kicker">Quiz, worth up to 100 XP</p>
-          <h2>Module 3 quiz</h2>
+          <h2>Module 3 quiz <span class="count">Up to 100 XP</span></h2>
           <p>Score at least 4 out of 5 to earn the <strong>Ethics Guardian</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
@@ -493,7 +495,7 @@
           <ol>
             <li id="m3-ref-1">National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a> <a class="backref" href="#m3-cite-1a">Back to text<span class="sr-only"> for source 1</span></a></li>
             <li id="m3-ref-2">Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research, 81</em>, 77&ndash;91. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a> <a class="backref" href="#m3-cite-2a">Back to text<span class="sr-only"> for source 2</span></a></li>
-            <li id="m3-ref-3">Raji, I. D., &amp; Buolamwini, J. (2019). Actionable auditing: Investigating the impact of publicly naming biased performance results of commercial AI products. In <em>Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society</em> (pp. 429&ndash;435). Association for Computing Machinery. <a href="https://www.media.mit.edu/publications/actionable-auditing-investigating-the-impact-of-publicly-naming-biased-performance-results-of-commercial-ai-products/">https://www.media.mit.edu/publications/actionable-auditing-investigating-the-impact-of-publicly-naming-biased-performance-results-of-commercial-ai-products/</a> <a class="backref" href="#m3-cite-3a">Back to text<span class="sr-only"> for source 3</span></a></li>
+            <li id="m3-ref-3">Raji, I. D., &amp; Buolamwini, J. (2019). Actionable auditing: Investigating the impact of publicly naming biased performance results of commercial AI products. In <em>Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society</em> (pp. 429&ndash;435). Association for Computing Machinery. <a href="https://doi.org/10.1145/3306618.3314244">https://doi.org/10.1145/3306618.3314244</a> <a class="backref" href="#m3-cite-3a">Back to text<span class="sr-only"> for source 3</span></a></li>
             <li id="m3-ref-4">OpenAI. (2025, September 5). <em>Why language models hallucinate</em>. <a href="https://openai.com/index/why-language-models-hallucinate/">https://openai.com/index/why-language-models-hallucinate/</a> <a class="backref" href="#m3-cite-4a">Back to text<span class="sr-only"> for source 4</span></a></li>
             <li id="m3-ref-5">Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/</a> <a class="backref" href="#m3-cite-5a">Back to text<span class="sr-only"> for source 5</span></a></li>
             <li id="m3-ref-6">Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <em>Teachers College Record, 121</em>(11), 1&ndash;40. <a href="https://doi.org/10.1177/016146811912101102">https://doi.org/10.1177/016146811912101102</a> <a class="backref" href="#m3-cite-6a">Back to text<span class="sr-only"> for source 6</span></a></li>
@@ -508,7 +510,7 @@
 
         <nav class="next-prev" aria-label="Module navigation">
           <a class="btn secondary" href="module2.html">Back: Tools &amp; Techniques</a>
-          <a class="btn" href="progress.html">See your dashboard</a>
+          <a class="btn" href="progress.html">Open your dashboard</a>
         </nav>
       </div>
     </div>
@@ -535,13 +537,13 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, sources and credits</a></li>
+            <li><a href="about.html">About, references, and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
-        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
+        <span>Plain HTML, CSS, and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>

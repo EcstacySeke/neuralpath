@@ -15,11 +15,14 @@
   <meta property="og:description" content="Module 1: what AI is, how machine learning works, and how chatbots generate answers. Train your own AI model in the browser.">
   <meta property="og:url" content="https://ecstacyseke.github.io/neuralpath/module1.html">
   <meta property="og:image" content="https://ecstacyseke.github.io/neuralpath/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NeuralPath: an interactive AI learning portal for high school students">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
   <!--HEAD:end-->
 </head>
 <body data-module="m1">
@@ -36,10 +39,11 @@
           <li><a href="module3.html">Ethical AI Use</a></li>
           <li><a href="progress.html">Dashboard</a></li>
           <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About &amp; sources</a></li>
+          <li><a href="about.html">About &amp; references</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <a class="xp-pill" href="progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
         <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -80,7 +84,7 @@
 .m1-cap,.m1-tag{fill:var(--ink,#1a1817);font-size:23px;font-style:normal}
 .m1-cap{font-weight:600}
 .m1-tag{font-weight:700}
-.m1-fly{animation:m1-bob 3s ease-in-out infinite}
+.m1-fly{animation:m1-bob 2.4s ease-in-out 2}
 @keyframes m1-bob{50%{transform:translate(3px,-5px)}}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
@@ -138,9 +142,9 @@
       <div class="module-content">
         <article class="lesson" id="m1-l1">
           <header class="lesson-head">
-            <p class="lesson-kicker">Lesson 1 of 3, about 5 minutes</p>
             <h2>What AI is (and isn’t)</h2>
             <p class="dek">AI lets computers do tasks that usually take human thinking, and most AI today gets its skills from examples instead of from rules a person wrote.</p>
+            <p class="lesson-meta">Lesson 1 of 3, about 5 min</p>
             <div class="goals"><h3>By the end you can</h3><ul>
               <li>Explain what AI is in one sentence.</li>
               <li>Tell how a regular program and machine learning get their rules.</li>
@@ -150,10 +154,10 @@
 
           <h3>What counts as AI?</h3>
           <p><strong>Artificial intelligence (AI)</strong> is technology that lets computers do tasks that usually need human thinking: recognizing faces, understanding speech, translating languages, making predictions, or writing text.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1a">1</a></sup></p>
-          <aside class="note"><b>Where the name comes from:</b> Computer scientist John McCarthy coined the term “artificial intelligence” in 1955. It appeared in a proposal for a summer research workshop at Dartmouth College.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1b">1</a>, <a href="#m1-ref-2" id="m1-cite-2a">2</a></sup></aside>
+          <div class="note" role="note"><b>Where the name comes from:</b> Computer scientist John McCarthy coined the term “artificial intelligence” in 1955. It appeared in a proposal for a summer research workshop at Dartmouth College.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1b">1</a>, <a href="#m1-ref-2" id="m1-cite-2a">2</a></sup></div>
 
           <h3>Where the rules come from</h3>
-          <p>The big difference between AI and a regular program is <em>where the rules come from</em>. In a regular program, a person writes every rule. In <strong>machine learning</strong>, one of the most important ways AI is built today, the computer finds its own rules by studying lots of examples.<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3a">3</a></sup></p>
+          <p>The big difference between AI and a regular program is <em>where the rules come from</em>. In a regular program, a person writes every rule. In <strong>machine learning</strong>, one of the most important ways AI is built today, the computer finds its own rules by studying lots of examples.<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3a">3</a></sup> A step-by-step list of rules like the one a person writes is called an <strong>algorithm</strong>.</p>
           <figure class="fig">
             <!--ART:rulesml:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="rm-title rm-desc" class="rm-art art-lg">
 <title id="rm-title">Regular programming versus machine learning</title>
@@ -263,19 +267,19 @@
           </figure>
           <div class="compare">
             <div class="compare-col">
-              <h3>Regular program</h3>
+              <h4>Regular program</h4>
               <p>A person writes every rule.</p>
               <p class="example">“If the temperature is over 75&deg;F, turn on the AC.”</p>
             </div>
             <div class="compare-col highlight">
-              <h3>Machine learning</h3>
+              <h4>Machine learning</h4>
               <p>The computer finds its own rules from thousands of examples.</p>
               <p class="example">Show it 10,000 photos labeled “cat” or “dog” and it learns to tell them apart.</p>
             </div>
           </div>
 
           <h3>Types of AI you’ll hear about</h3>
-          <p>People sort AI in two different ways, so one tool can fit both. A chatbot is narrow AI that is also generative.</p>
+          <p>People sort AI in two different ways, so one tool can fit both. An image generator, for example, is narrow AI that is also generative.</p>
           <div class="type-groups">
             <div class="type-group">
               <p class="type-axis">By how much it can do</p>
@@ -310,7 +314,7 @@
           </div>
 
           <div class="quick-check" id="sorter-box">
-            <h3>Quick check: AI or not?</h3>
+            <h3>Check yourself: AI or not?</h3>
             <p>Does each technology learn from data, or just follow fixed rules a person wrote?</p>
             <div id="sorter"></div>
             <div class="dots" id="sortDots" aria-hidden="true"></div>
@@ -322,14 +326,14 @@
             <li>A regular program follows rules a person wrote. Machine learning finds its own rules from examples.</li>
             <li>Most of the AI you use every day is narrow AI, built for one job. Experts still debate general AI (AGI).</li>
           </ul></div>
-          <button class="btn mark-done" data-mark="m1-l1">Mark lesson complete</button>
+          <button type="button" class="btn mark-done" data-mark="m1-l1">Mark lesson complete</button>
         </article>
 
         <article class="lesson" id="m1-l2">
           <header class="lesson-head">
-            <p class="lesson-kicker">Lesson 2 of 3, about 4 minutes</p>
             <h2>How AI learns</h2>
             <p class="dek">A model is only as good as the examples it learns from.</p>
+            <p class="lesson-meta">Lesson 2 of 3, about 4 min</p>
             <div class="goals"><h3>By the end you can</h3><ul>
               <li>Explain what data, labels, and features are.</li>
               <li>Describe the guess, check, and adjust loop that trains many models.</li>
@@ -340,7 +344,7 @@
           <h3>It starts with data</h3>
           <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Many AI systems learn from <strong>labeled data</strong>, where each example comes with the right answer, like a photo tagged “dog.”<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3b">3</a></sup> The details the AI pays attention to are called <strong>features</strong>, such as a fruit’s size or sweetness.</p>
           <p>Chatbots are different. They learn by predicting the next word in huge amounts of text, as you’ll see in <a href="#m1-l3">Lesson 3</a>.</p>
-          <aside class="note"><b>Example:</b> In a spam filter, each email is one example. Its label is “spam” or “not spam.” Its features might include who sent it and which words it uses.</aside>
+          <div class="note" role="note"><b>Example:</b> In a spam filter, each email is one example. Its label is “spam” or “not spam.” Its features might include who sent it and which words it uses.</div>
 
           <h3>The training loop</h3>
           <figure class="fig loop">
@@ -431,7 +435,7 @@
 
           <h3>Scaling up: neural networks</h3>
           <p>Bigger AI systems, like the ones that recognize speech or write text, use <strong>neural networks</strong>: layers of connected math “neurons” that adjust millions or billions of connection strengths during training.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6a">6</a></sup> The idea is the same, just at a much larger scale.</p>
-          <aside class="note"><b>Did you know?</b> Neural networks are an old idea. Researchers first proposed them in the 1940s. They became far more useful once fast graphics chips, first built for video games, made it practical to train much bigger networks.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6b">6</a></sup></aside>
+          <div class="note" role="note"><b>Did you know?</b> Neural networks are an old idea. Researchers first proposed them in the 1940s. They became far more useful once fast graphics chips, first built for video games, made it practical to train much bigger networks.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6b">6</a></sup></div>
 
           <h3>Garbage in, garbage out</h3>
           <p>A model can only be as good as the examples it learns from. If the training data is wrong, messy, or missing important examples, the model learns the wrong patterns. In <a href="module3.html">Module 3</a>, you’ll see how this can make AI unfair.</p>
@@ -442,14 +446,14 @@
             <li>Bad or missing data teaches a model the wrong patterns: garbage in, garbage out.</li>
           </ul></div>
           <div class="check" data-check="m1-l2"></div>
-          <button class="btn mark-done" data-mark="m1-l2">Mark lesson complete</button>
+          <button type="button" class="btn mark-done" data-mark="m1-l2">Mark lesson complete</button>
         </article>
 
         <article class="lesson" id="m1-l3">
           <header class="lesson-head">
-            <p class="lesson-kicker">Lesson 3 of 3, about 4 minutes</p>
-            <h2>Testing and how chatbots work</h2>
+            <h2>Testing and chatbots</h2>
             <p class="dek">Testing shows whether a model learned the pattern. Chatbots pick likely words, so they can sound sure and still be wrong.</p>
+            <p class="lesson-meta">Lesson 3 of 3, about 4 min</p>
             <div class="goals"><h3>By the end you can</h3><ul>
               <li>Explain accuracy and overfitting.</li>
               <li>Describe how a chatbot writes an answer one token at a time.</li>
@@ -465,8 +469,8 @@
           </ul>
 
           <h3>How a chatbot writes an answer</h3>
-          <p>Chatbots run on <strong>large language models (LLMs)</strong>. An LLM was trained on a huge amount of text to do one thing: <strong>predict the next word</strong> (technically, the next small chunk of text called a <em>token</em>).<sup class="cite"><a href="#m1-ref-8" id="m1-cite-8a">8</a></sup> It writes an answer one token at a time, each time picking a likely next piece based on everything before it.</p>
-          <aside class="note"><b>Token:</b> a small chunk of text that a language model reads and writes. A token can be a whole word, part of a word, or even a single character.<sup class="cite"><a href="#m1-ref-8" id="m1-cite-8b">8</a></sup></aside>
+          <p>Chatbots run on <strong>large language models (LLMs)</strong>. An LLM was trained on a huge amount of text to <strong>predict the next word</strong> (technically, the next small chunk of text called a <em>token</em>).<sup class="cite"><a href="#m1-ref-8" id="m1-cite-8a">8</a></sup> It writes an answer one token at a time, each time picking a likely next piece based on everything before it.</p>
+          <div class="note" role="note"><b>Token:</b> a small chunk of text that a language model reads and writes. A token can be a whole word, part of a word, or even a single character.<sup class="cite"><a href="#m1-ref-8" id="m1-cite-8b">8</a></sup></div>
           <figure class="fig">
             <div class="token-demo" role="img" aria-label="Example of next-word prediction: after 'The capital of France is', the model rates Paris 92 percent likely, Lyon 3 percent, and 'a' 2 percent.">
               <span class="tok">The</span><span class="tok">capital</span><span class="tok">of</span><span class="tok">France</span><span class="tok">is</span><span class="tok next">Paris <small>92%</small></span><span class="tok alt">Lyon <small>3%</small></span><span class="tok alt">a <small>2%</small></span>
@@ -484,16 +488,16 @@
             <li>No AI model is 100% accurate. Treat AI output as a first draft to check, not a final answer.</li>
           </ul></div>
           <div class="check" data-check="m1-l3"></div>
-          <button class="btn mark-done" data-mark="m1-l3">Mark lesson complete</button>
+          <button type="button" class="btn mark-done" data-mark="m1-l3">Mark lesson complete</button>
         </article>
 
         <article class="lesson" id="demo">
-          <p class="lesson-kicker">Activity, worth 50 XP</p>
-          <h2>Train a fruit sorter</h2>
-          <p>Teach a nearest-neighbors model to tell <strong class="c-blue">blueberries (circles)</strong> from <strong class="c-pink">strawberries (diamonds)</strong>. Choose a fruit, then click the chart to add examples. Left to right is <em>size</em>; bottom to top is <em>sweetness</em>. Add at least 4 of each, then press <strong>Train</strong>. No time? Use <strong>Load example data</strong>.</p>
+          <h2>Train a fruit sorter <span class="count">50 XP</span></h2>
+          <p>Teach a nearest-neighbors model to tell <strong class="c-blue">blueberries (circles)</strong> from <strong class="c-pink">strawberries (diamonds)</strong>. Choose a fruit, then click the chart to add examples. Left to right is <em>size</em>; bottom to top is <em>sweetness</em>. Add at least 4 of each, press <strong>Train</strong>, then <strong>Test a mystery fruit</strong> 3 times to finish. Each time, guess what your AI will say before it answers. Nearest neighbors skips the guess-and-adjust loop, so here, training means saving your examples and shading the chart by what they predict. No time? Use <strong>Load example data</strong>.</p>
           <div class="trainer">
             <div>
-              <canvas id="trainCanvas" width="480" height="480" tabindex="0" role="img" aria-describedby="canvasHelp" aria-label="Training chart with no examples yet."></canvas>
+              <canvas id="trainCanvas" width="480" height="480" tabindex="0" role="application" aria-roledescription="training chart" aria-describedby="canvasHelp" aria-label="Training chart with no examples yet."></canvas>
+              <p id="cursorLive" class="sr-only" aria-live="polite"></p>
               <p class="hint" id="canvasHelp">Keyboard: focus the chart, move the cursor with the arrow keys, and press Enter or Space to add the selected fruit. Press B or S to switch fruit.</p>
               <details class="slider-add">
                 <summary>No mouse? Add examples with sliders</summary>
@@ -515,8 +519,15 @@
               </div>
               <button type="button" class="btn" id="trainBtn" aria-disabled="true">Train</button>
               <button type="button" class="btn secondary" id="testBtn" aria-disabled="true">Test a mystery fruit</button>
+              <div class="predict" id="predictBox" role="group" aria-labelledby="predictQ" hidden>
+                <p id="predictQ">What will your AI guess?</p>
+                <div class="predict-pick">
+                  <button type="button" class="a" data-guess="0"><span class="shape" aria-hidden="true"></span>Blueberry</button>
+                  <button type="button" class="b" data-guess="1"><span class="shape" aria-hidden="true"></span>Strawberry</button>
+                </div>
+              </div>
               <button type="button" class="btn secondary" id="sampleBtn">Load example data</button>
-              <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+              <button type="button" class="btn secondary" id="clearBtn">Clear chart</button>
               <p class="stat" id="counts">Blueberries: 0, strawberries: 0</p>
               <p class="stat" id="acc" aria-live="polite"></p>
               <p class="feedback" id="trainMsg" aria-live="polite"></p>
@@ -526,8 +537,7 @@
         </article>
 
         <article class="lesson" id="quiz">
-          <p class="lesson-kicker">Quiz, worth up to 100 XP</p>
-          <h2>Module 1 quiz</h2>
+          <h2>Module 1 quiz <span class="count">Up to 100 XP</span></h2>
           <p>Score at least 4 out of 5 to earn the <strong>Model Trainer</strong> badge. Each correct answer is worth 15 XP, plus a 25 XP bonus for passing. Retry as many times as you want; your best score counts.</p>
           <form class="quiz"></form>
         </article>
@@ -538,7 +548,7 @@
             <li id="m1-ref-1">Manning, C. (2020, September). <em>Artificial intelligence definitions</em>. Stanford Institute for Human-Centered Artificial Intelligence. <a href="https://hai-production.s3.amazonaws.com/files/2020-09/AI-Definitions-HAI.pdf">https://hai-production.s3.amazonaws.com/files/2020-09/AI-Definitions-HAI.pdf</a> <a class="backref" href="#m1-cite-1a">Back to text<span class="sr-only"> for source 1</span></a></li>
             <li id="m1-ref-2">McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. <em>AI Magazine, 27</em>(4), 12&ndash;14. <a href="https://ojs.aaai.org/index.php/aimagazine/article/view/1904">https://ojs.aaai.org/index.php/aimagazine/article/view/1904</a> <a class="backref" href="#m1-cite-2a">Back to text<span class="sr-only"> for source 2</span></a></li>
             <li id="m1-ref-3">Brown, S. (2021, April 21). <em>Machine learning, explained</em>. MIT Sloan School of Management. <a href="https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained">https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained</a> <a class="backref" href="#m1-cite-3a">Back to text<span class="sr-only"> for source 3</span></a></li>
-            <li id="m1-ref-4">Ag&uuml;era y Arcas, B., &amp; Norvig, P. (2023, October). Artificial general intelligence is already here. <em>Noema Magazine</em>. <a href="https://noemamag.com/artificial-general-intelligence-is-already-here">https://noemamag.com/artificial-general-intelligence-is-already-here</a> <a class="backref" href="#m1-cite-4a">Back to text<span class="sr-only"> for source 4</span></a></li>
+            <li id="m1-ref-4">Ag&uuml;era y Arcas, B., &amp; Norvig, P. (2023, October 10). Artificial general intelligence is already here. <em>Noema Magazine</em>. <a href="https://noemamag.com/artificial-general-intelligence-is-already-here">https://noemamag.com/artificial-general-intelligence-is-already-here</a> <a class="backref" href="#m1-cite-4a">Back to text<span class="sr-only"> for source 4</span></a></li>
             <li id="m1-ref-5">IBM. (n.d.). <em>What is the k-nearest neighbors (KNN) algorithm?</em> IBM Think. Retrieved December 11, 2026, from <a href="https://www.ibm.com/think/topics/knn">https://www.ibm.com/think/topics/knn</a> <a class="backref" href="#m1-cite-5a">Back to text<span class="sr-only"> for source 5</span></a></li>
             <li id="m1-ref-6">Hardesty, L. (2017, April 14). Explained: Neural networks. <em>MIT News</em>. <a href="https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414">https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414</a> <a class="backref" href="#m1-cite-6a">Back to text<span class="sr-only"> for source 6</span></a></li>
             <li id="m1-ref-7">Google for Developers. (n.d.). Overfitting. In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/overfitting/overfitting">https://developers.google.com/machine-learning/crash-course/overfitting/overfitting</a> <a class="backref" href="#m1-cite-7a">Back to text<span class="sr-only"> for source 7</span></a></li>
@@ -576,13 +586,13 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, sources and credits</a></li>
+            <li><a href="about.html">About, references, and credits</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> NeuralPath. Built for the TSA Webmaster event by Team ID ______.</span>
-        <span>Plain HTML, CSS and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
+        <span>Plain HTML, CSS, and JavaScript, with no site builder or template. <a href="about.html#ai-use">How we used AI</a></span>
       </div>
     </div>
   </footer>

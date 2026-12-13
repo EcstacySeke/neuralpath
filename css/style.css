@@ -1028,12 +1028,79 @@ main:has(.doc) .page-head { --s1: var(--m2); --s2: var(--teal); }
 @keyframes zoom { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
 @keyframes flash { 0%, 30% { background-color: var(--claret-t); } 100% { background-color: transparent; } }
 
-/* Page-to-page transitions in browsers that support them */
+/* ---------- Press feel ----------
+   Every control dips fast when pressed (60 ms) and springs back with a small overshoot when let go.
+   app.js adds .is-pressed on pointer down and keeps it at least 120 ms, so even a quick tap is seen. */
+.btn { transition: transform 340ms var(--ease-pop), box-shadow 340ms var(--ease-pop), background-color var(--dur-1) ease; }
+.btn.is-pressed:not(:disabled):not([aria-disabled="true"]) { transform: translateY(4px); box-shadow: 0 0 0 var(--bd); transition-duration: 60ms; transition-timing-function: var(--ease-out); }
+.sort-item button { transition: transform 320ms var(--ease-pop), box-shadow 320ms var(--ease-pop), background-color var(--dur-1) ease; }
+.sort-item button.is-pressed { transform: translateY(3px); box-shadow: none; transition-duration: 60ms; transition-timing-function: var(--ease-out); }
+/* Small controls shrink a little */
+.chip-btn, .xp-pill, .nav-toggle, .class-pick button, .filter-row button, .toast-close {
+  transition: transform 360ms var(--ease-pop), background-color var(--dur-1) ease, color var(--dur-1) ease;
+}
+.chip-btn:active, .xp-pill:active, .nav-toggle:active, .class-pick button:active, .filter-row button:active, .toast-close:active,
+.chip-btn.is-pressed, .xp-pill.is-pressed, .nav-toggle.is-pressed, .class-pick button.is-pressed, .filter-row button.is-pressed, .toast-close.is-pressed {
+  transform: scale(.94); transition-duration: 60ms; transition-timing-function: var(--ease-out);
+}
+/* Wide choices (answers, flags) shrink less, so the text barely moves */
+.quiz label, .scenario .opts button, .predict-pick button, .spot-item {
+  transition: transform 360ms var(--ease-pop), border-color var(--dur-1) ease, background-color var(--dur-1) ease;
+}
+.quiz label:active, .scenario .opts button:active, .predict-pick button:active, .spot-item:active,
+.quiz label.is-pressed, .scenario .opts button.is-pressed, .predict-pick button.is-pressed, .spot-item.is-pressed {
+  transform: scale(.985); transition-duration: 60ms, var(--dur-1), var(--dur-1); transition-timing-function: var(--ease-out), ease, ease;
+}
+.quiz fieldset:disabled label { transform: none; }
+/* Links in menus nudge down a pixel and spring back */
+.site-nav a, .steps li a, .letter-index a, .doc-toc .toc a, .brand { transition: background-size var(--dur-1) var(--ease-out), color var(--dur-1) ease, background-color var(--dur-1) ease, translate 320ms var(--ease-pop); }
+.site-nav a:active, .steps li a:active, .letter-index a:active, .doc-toc .toc a:active, .brand:active,
+.site-nav a.is-pressed, .steps li a.is-pressed, .letter-index a.is-pressed, .doc-toc .toc a.is-pressed, .brand.is-pressed { translate: 0 2px; transition-duration: var(--dur-1), var(--dur-1), var(--dur-1), 60ms; }
+
+/* A picked answer gives a small bounce, and its radio dot pops in */
+.quiz label:has(input:checked) { animation: pick 320ms var(--ease-pop); }
+.quiz input[type="radio"]:checked { animation: dot-pop 300ms var(--ease-pop); }
+.scenario .opts button.right { animation: pick 320ms var(--ease-pop); }
+@keyframes pick { 0% { scale: 1; } 45% { scale: 1.015; } 100% { scale: 1; } }
+@keyframes dot-pop { from { scale: .4; } to { scale: 1; } }
+.sparks.small i { width: 6px; height: 6px; }
+.sparks.small i:nth-child(even) { width: 5px; height: 5px; }
+
+/* Fold-out sections open and close smoothly, with a chevron that turns (browsers without support just snap) */
+details { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow-y: clip; transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete; }
+details[open]::details-content { block-size: auto; }
+details > summary { list-style: none; display: flex; align-items: center; gap: 10px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: ""; flex: none; width: 8px; height: 8px; margin: 0 2px 3px;
+  border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  rotate: -45deg; transition: rotate 320ms var(--ease-pop);
+}
+details[open] > summary::before { rotate: 45deg; margin-bottom: 4px; }
+
+/* Glossary: terms that come back after a search or filter fade in instead of popping */
+.np-live .glossary .term, .np-live .g-group { transition: opacity var(--dur-2) var(--ease-out), translate 320ms var(--ease-out); }
+@starting-style { .np-live .glossary .term, .np-live .g-group { opacity: 0; translate: 0 6px; } }
+
+/* Scroll reveal (set up by app.js): blocks below the first screen rise into place once, groups one item at a time */
+.rv { opacity: 0; translate: 0 18px; transition: opacity 500ms var(--ease-out), translate 640ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
+.rv-kids > * { opacity: 0; translate: 0 16px; transition: opacity 450ms var(--ease-out), translate 600ms var(--ease-out); transition-delay: calc(var(--rv-d, 0ms) + var(--k, 0) * 70ms); }
+.rv.rv-in, .rv-kids.rv-in > * { opacity: 1; translate: none; }
+.rv-kids > :nth-child(2) { --k: 1; } .rv-kids > :nth-child(3) { --k: 2; } .rv-kids > :nth-child(4) { --k: 3; }
+.rv-kids > :nth-child(5) { --k: 4; } .rv-kids > :nth-child(6) { --k: 5; } .rv-kids > :nth-child(n+7) { --k: 6; }
+/* The home page's XP bars grow from the left as their sheet arrives, one after another */
+.rv .bars .bar i { scale: 0 1; transform-origin: left center; transition: scale 600ms var(--ease-out); transition-delay: calc(var(--rv-d, 0ms) + 140ms + var(--k, 0) * 90ms); }
+.rv.rv-in .bars .bar i { scale: 1 1; }
+.bars li:nth-child(2) { --k: 1; } .bars li:nth-child(3) { --k: 2; } .bars li:nth-child(4) { --k: 3; }
+@media print { .rv, .rv-kids > * { opacity: 1 !important; translate: none !important; } .rv .bars .bar i { scale: 1 1 !important; } }
+
+/* Page-to-page transitions in browsers that support them: the header stays put, the page fades and lifts in */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: var(--dur-1) var(--ease-out) both vt-out; }
 ::view-transition-new(root) { animation: var(--dur-2) var(--ease-out) both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 10px; } }
 /* First paint: numbers and bars start where they are, they don't grow in */
 .np-boot .track .fill, .np-boot .progress > span, .np-boot .xp-meter i { transition: none !important; }
 
@@ -1043,6 +1110,7 @@ main:has(.doc) .page-head { --s1: var(--m2); --s2: var(--teal); }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .refs li:target, .lesson :target, .term:target, .flash { animation: flash 1.5s linear !important; }
   .toast, .celebrate[open], .confirm[open], .quiz-result, .toast-lv, .spot-score { animation: np-fade 150ms ease-out both !important; }
+  .rv, .rv-kids > * { opacity: 1 !important; translate: none !important; }
 }
 
 /* ---------- Print: only the certificate when printing from the dashboard ---------- */

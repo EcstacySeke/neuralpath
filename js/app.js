@@ -513,6 +513,7 @@
   function onScreen(el) {
     if (!el || !document.body.contains(el)) return null;
     const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return null;   // hidden: no box to start from
     return r.bottom < 0 || r.top > window.innerHeight ? null : r;
   }
   let chips = 0;   // chips on screen right now, so a second one sits above the first
@@ -550,24 +551,30 @@
     flight = 640;
     setTimeout(function () { f.remove(); }, 660);
   }
-  // A ring of sparks flies out from the button that finished a step (in the module's colour)
-  function sparks(el) {
+  // A ring of sparks flies out from the button that finished a step (in the module's colour).
+  // small: a quicker burst of 8 from the spot that was pressed (used for each right answer)
+  let lastPoint = null;   // where the last press went down: { x, y, t }
+  function sparks(el, small) {
     const r = !REDUCED && onScreen(el);
     if (!r || typeof el.animate !== "function") return;
     const color = getComputedStyle(el).getPropertyValue("--accent").trim() || "#990f3d";
     const box = document.createElement("div");
-    box.className = "sparks"; box.setAttribute("aria-hidden", "true");
-    box.style.left = (r.left + r.width / 2) + "px"; box.style.top = (r.top + r.height / 2) + "px";
+    box.className = "sparks" + (small ? " small" : ""); box.setAttribute("aria-hidden", "true");
+    const pt = lastPoint && performance.now() - lastPoint.t < 1500 && lastPoint.x >= r.left && lastPoint.x <= r.right && lastPoint.y >= r.top && lastPoint.y <= r.bottom ? lastPoint : null;
+    box.style.left = (small && pt ? pt.x : r.left + r.width / 2) + "px"; box.style.top = (small && pt ? pt.y : r.top + r.height / 2) + "px";
     document.body.appendChild(box);
-    for (let i = 0; i < 14; i++) {
+    const count = small ? 8 : 14;
+    for (let i = 0; i < count; i++) {
       const s = document.createElement("i");
-      const a = (i / 14) * Math.PI * 2 + Math.random() * 0.35;
-      const dx = Math.cos(a) * (r.width / 2 + 14 + Math.random() * 22), dy = Math.sin(a) * (r.height / 2 + 14 + Math.random() * 22);
+      const a = (i / count) * Math.PI * 2 + Math.random() * 0.35;
+      const reach = small ? 22 + Math.random() * 20 : 0;
+      const dx = small ? Math.cos(a) * reach : Math.cos(a) * (r.width / 2 + 14 + Math.random() * 22);
+      const dy = small ? Math.sin(a) * reach : Math.sin(a) * (r.height / 2 + 14 + Math.random() * 22);
       s.style.background = i % 4 === 0 ? "#1a1817" : color;
       box.appendChild(s);
       s.animate([{ transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
         { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), calc(-50% + " + dy.toFixed(1) + "px)) scale(.3)", opacity: 0 }],
-        { duration: 560, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" });
+        { duration: small ? 460 : 560, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" });
     }
     setTimeout(function () { box.remove(); }, 640);
   }
@@ -582,6 +589,7 @@
     if (q && scored) scored.add(q);
     streak++;
     sfx("correct", { n: streak });
+    sparks(el, true);
     if (streak === 3 || streak % 5 === 0) floatChip(el, streak + " in a row", "streak");
     return streak;
   }
@@ -1281,14 +1289,85 @@
       window.addEventListener("npsoundchange", show);
     });
 
-    // Remember what was pressed (for the XP float) and give buttons a soft tap sound.
-    // Answer buttons and quiz submits play their own right/wrong sounds instead.
+    // Press feel. Every control dips while it is held down (.is-pressed, kept for at least 120 ms so even a
+    // quick tap shows) and springs back when let go. With a mouse its sound plays the moment the button goes
+    // down; on touch screens it plays on the tap itself, so starting a scroll on a button stays silent.
+    const PRESS = ".btn, .chip-btn, .xp-pill, .nav-toggle, .sort-item button, .scenario .opts button, .class-pick button, " +
+      ".predict-pick button, .filter-row button, .toast-close, .quiz label, .site-nav a, .steps li a, .letter-index a, " +
+      ".doc-toc .toc a, .link-btn, .brand, .spot-item";
+    // These play their own sound when clicked (right or wrong, a finished step, a dialog, a fold-out)
+    const OWN = "[data-sound-toggle], .nav-toggle, .sort-item button, .scenario .opts button, .predict-pick button, [data-guess], " +
+      "[type='submit'], [data-mark], .toast-close, #trainBtn, #testBtn, #pbScore, .celebrate [data-close], .spot-item, summary";
+    const inactive = function (el) { return el.disabled || el.getAttribute("aria-disabled") === "true" || el.classList.contains("off"); };
+    // Which sound a control makes: picks from a set play a note for their place in the set (1st, 2nd, ...)
+    function pressSound(el) {
+      if (el.matches(OWN) || inactive(el)) return null;
+      if (el.matches(".quiz label")) {
+        const input = el.querySelector("input");
+        if (!input || input.matches(":disabled")) return null;   // a graded question is locked by its fieldset
+        const all = el.closest("fieldset") ? Array.prototype.slice.call(el.closest("fieldset").querySelectorAll("label")) : [el];
+        return ["select", { n: all.indexOf(el) + 1 }];
+      }
+      if (el.matches(".filter-row button, .class-pick button")) {
+        return ["select", { n: Array.prototype.indexOf.call(el.parentNode.children, el) + 1 }];
+      }
+      if (el.matches("button, .btn, .chip-btn, .xp-pill")) return ["tap"];
+      if (el.matches("a[href]")) return ["tock"];
+      return null;
+    }
+    let held = null, heldAt = 0, sounded = null, soundedAt = 0;
+    const letGo = function (now) {
+      const el = held;
+      if (!el) return;
+      held = null;
+      const wait = now ? 0 : Math.max(0, 120 - (performance.now() - heldAt));
+      setTimeout(function () { el.classList.remove("is-pressed"); }, wait);
+    };
+    const playFor = function (el) {
+      const snd = pressSound(el);
+      if (!snd) return;
+      sfx(snd[0], snd[1]);
+      sounded = el; soundedAt = performance.now();
+    };
+    document.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || !e.target.closest) return;
+      lastPoint = { x: e.clientX, y: e.clientY, t: performance.now() };
+      const el = e.target.closest(PRESS + ", button, a[href]");
+      if (!el) return;
+      if (el.matches(PRESS) && !inactive(el)) { letGo(true); held = el; heldAt = performance.now(); el.classList.add("is-pressed"); }
+      sounded = null;
+      if (e.pointerType === "mouse") playFor(el);
+    }, true);
+    document.addEventListener("pointerup", function () { letGo(false); }, true);
+    document.addEventListener("pointercancel", function () { letGo(true); }, true);
+    window.addEventListener("blur", function () { letGo(true); });
+    document.addEventListener("touchstart", function () {}, { passive: true });   // lets iPhones show :active
+    // Remember what was pressed (for the XP float). Taps and keyboard presses get their sound here.
     document.addEventListener("click", function (e) {
-      const hit = e.target.closest && e.target.closest("button, a, label, canvas");
+      if (!e.target.closest) return;
+      const hit = e.target.closest("button, a, label, canvas");
       if (hit) lastHit = hit;
-      const b = e.target.closest && e.target.closest("button");
-      if (!b || b.disabled || b.matches("[data-sound-toggle], .nav-toggle, .sort-item button, .scenario .opts button, [type='submit'], [data-mark], .toast-close, #trainBtn, #testBtn, #pbScore, .celebrate [data-close], .spot-item")) return;
-      sfx("tap");
+      const el = e.target.closest(PRESS + ", button, a[href]");
+      if (!el) return;
+      // Enter or Space: show the same dip a pointer press would
+      if (e.detail === 0 && el.matches(PRESS) && !inactive(el) && el !== held) {
+        el.classList.add("is-pressed");
+        setTimeout(function () { el.classList.remove("is-pressed"); }, 120);
+      }
+      // A label click also clicks its radio button: one sound for the pair
+      if (sounded === el && performance.now() - soundedAt < 900) return;
+      playFor(el);
+    }, true);
+    // Fold-out sections ("How is my prompt scored?") open with two notes up and close with two notes down
+    document.addEventListener("toggle", function (e) {
+      if (e.target && e.target.tagName === "DETAILS") sfx(e.target.open ? "unfold" : "fold");
+    }, true);
+    // Sliders click softly at each notch, higher toward the top of the range
+    document.addEventListener("input", function (e) {
+      const r = e.target;
+      if (!r || r.type !== "range") return;
+      const min = Number(r.min) || 0, max = r.max === "" ? 100 : Number(r.max);
+      sfx("notch", { k: (Number(r.value) - min) / ((max - min) || 1) });
     }, true);
 
     setAll("[data-year]", function (el) { el.textContent = new Date().getFullYear(); });
@@ -1301,7 +1380,47 @@
     // Back/Forward can restore this page from memory, and another tab can change progress
     window.addEventListener("pageshow", function (e) { if (e.persisted) { visitSeen = null; render(); } });
     window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) render(); });
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("np-boot"); }); });
+    reveals();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("np-boot"); root.classList.add("np-live"); }); });
+  }
+
+  // Blocks below the first screen rise into place once as they scroll into view. Only blocks that start
+  // off screen are hidden (so nothing on the first screen ever blinks), and nothing is hidden at all if this
+  // script does not run, the browser lacks IntersectionObserver, or the visitor asked for less motion.
+  // Groups (.rv-kids) bring their items in one after another.
+  const REVEAL_ONE = ".band-head, .earn > .sheet, .grid-2 > .sheet, .lesson-head, .fig, .module-content .note, .compare, .type-group, " +
+    ".quick-check, .takeaways, .check, #demo, .quiz, .dash > .card, .g-group, .doc > section, .cert-section, .tool-card";
+  const REVEAL_KIDS = ".course, .badge-shelf, .crisp, .techniques, .kpis, .meters";
+  function reveals() {
+    if (REDUCED || !("IntersectionObserver" in window)) return;
+    const fold = window.innerHeight;
+    const io = new IntersectionObserver(function (entries) {
+      let n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        io.unobserve(el);
+        el.style.setProperty("--rv-d", Math.min(n++, 4) * 70 + "ms");
+        el.classList.add("rv-in");
+        // once it has arrived, drop the reveal classes so the block's own hover and press styles apply again
+        setTimeout(function () { el.classList.remove("rv", "rv-kids", "rv-in"); el.style.removeProperty("--rv-d"); }, 1300);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    const watch = function (sel, cls) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (el.closest(".rv, .rv-kids, .site-header, .site-footer, dialog, .toast-stack")) return;
+        const r = el.getBoundingClientRect();
+        if (r.height === 0 || r.top < fold) return;   // hidden, or already on the first screen
+        el.classList.add(cls);
+        io.observe(el);
+      });
+    };
+    watch(REVEAL_KIDS, "rv-kids");
+    watch(REVEAL_ONE, "rv");
+    // Printing shows everything at once
+    window.addEventListener("beforeprint", function () {
+      document.querySelectorAll(".rv, .rv-kids").forEach(function (el) { el.classList.add("rv-in"); io.unobserve(el); });
+    });
   }
 
   // The script sits at the end of <body>, so render right away (before first paint) to avoid layout shift

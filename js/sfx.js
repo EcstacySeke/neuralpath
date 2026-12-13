@@ -92,8 +92,42 @@
   function up(f, n) { const k = (Math.max(1, n || 1) - 1) % PENTA.length; return f * Math.pow(2, PENTA[k] / 12); }
 
   const RECIPES = {
-    // Button or answer pick: a tiny soft "pop" that slides down in pitch.
-    tap: (ctx, out, t) => tone(ctx, out, t, { f: 900, to: 600, d: 0.06, g: 0.22 }),
+    // Button press: a soft "pop" that slides down in pitch, with a tiny click on top so it feels physical.
+    // o.v nudges the pitch (play() picks it at random, up to 3% either way), so fast presses never sound robotic.
+    tap: (ctx, out, t, o) => {
+      const v = (o && o.v) || 1;
+      noise(ctx, out, t, { type: "bandpass", f: 3800, q: 0.9, d: 0.02, a: 0.001, g: 0.08 });
+      tone(ctx, out, t, { f: 880 * v, to: 560 * v, d: 0.07, g: 0.24, a: 0.003 });
+    },
+
+    // Link press: a lower, woody "tock", so going somewhere sounds different from pressing a button.
+    tock: (ctx, out, t, o) => {
+      const v = (o && o.v) || 1;
+      noise(ctx, out, t, { f: 2200, to: 900, d: 0.03, a: 0.001, g: 0.1 });
+      tone(ctx, out, t, { type: "triangle", f: 520 * v, to: 330 * v, d: 0.075, g: 0.22, a: 0.002 });
+    },
+
+    // Picking one choice from a set (a quiz answer, a filter, a fruit type): a plucked note. The 1st, 2nd,
+    // 3rd... choice (o.n) each plays the next note of the scale, so moving down the choices plays a little tune.
+    select: (ctx, out, t, o) => {
+      const f = up(N.G5, (o && o.n) || 1);
+      noise(ctx, out, t, { type: "bandpass", f: 4200, q: 1, d: 0.015, a: 0.001, g: 0.05 });
+      tone(ctx, out, t, { f: f, d: 0.13, g: 0.22, a: 0.003 });
+      tone(ctx, out, t, { f: f * 2, d: 0.06, g: 0.05, a: 0.003 });
+    },
+
+    // A fold-out section opening: two quick notes going up. Closing plays the same two notes going down.
+    unfold: (ctx, out, t) => {
+      tone(ctx, out, t, { f: N.G5, d: 0.07, g: 0.15 });
+      tone(ctx, out, t + 0.055, { f: N.C6, d: 0.12, g: 0.17 });
+    },
+    fold: (ctx, out, t) => {
+      tone(ctx, out, t, { f: N.C6, d: 0.07, g: 0.15 });
+      tone(ctx, out, t + 0.055, { f: N.G5, d: 0.12, g: 0.13 });
+    },
+
+    // A slider moving one notch: a tiny click that rises one octave from the low end to the high end (o.k = 0 to 1).
+    notch: (ctx, out, t, o) => tone(ctx, out, t, { type: "triangle", f: 660 * Math.pow(2, Math.max(0, Math.min(1, (o && o.k) || 0))), d: 0.035, g: 0.12, a: 0.002 }),
 
     // Right answer: two bright notes going up (E5 then B5). o.n = answers right in a row:
     // each one in a streak plays a step higher, and every fifth in a row adds a small twinkle.
@@ -249,7 +283,9 @@
       wake();
       // Paused audio and no tap in progress: the sound would only pile up and play late, so skip it
       if (ctx.state === "suspended" && navigator.userActivation && !navigator.userActivation.isActive) return;
-      RECIPES[name](ctx, ctx.destination, ctx.currentTime + 0.01, opts || {});
+      opts = opts || {};
+      if ((name === "tap" || name === "tock") && !opts.v) opts = { v: 0.97 + Math.random() * 0.06 };
+      RECIPES[name](ctx, ctx.destination, ctx.currentTime + 0.01, opts);
     } catch (e) { /* sound is a nice extra: it must never break the page */ }
   }
 

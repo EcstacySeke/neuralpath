@@ -1319,12 +1319,13 @@ html.np-gliding { scroll-behavior: auto !important; }
 .rv-snap, .rv-snap > *, .rv-snap h2 { transition: none !important; }
 .xp-meter i.snap { transition: none !important; }
 /* A note on its own line above an activity, so it never covers the question it points at */
-.coach[data-place="row"] { position: relative; top: auto; right: auto; display: flex; width: fit-content; max-width: 100%; margin: 0 18px -10px auto; z-index: 2; }
+/* A row note sits at the left with its arrow pointing down at the first question, never at an answer button */
+.coach[data-place="row"] { position: relative; top: auto; right: auto; display: flex; flex-direction: row; width: fit-content; max-width: 100%; margin: 0 auto -10px 4px; z-index: 2; transform-origin: 15% 50%; }
 /* "Claim your 20 XP" floats beside its button, so Undo and Next never slide when it goes */
 .coach[data-place="side"] { position: absolute; margin-top: -17px; }
 .coach[data-place="side"] .arr-up { display: none; }
 @media (max-width: 520px) {
-  .coach[data-place="row"] { margin-right: 8px; }
+  .coach[data-place="row"] { margin-left: 0; }
   .coach[data-place="side"] { left: 14px !important; top: calc(100% + 2px) !important; margin-top: 0; align-items: flex-end; transform-origin: 10% 0; }
   .coach[data-place="side"] .arr-left { display: none; }
   .coach[data-place="side"] .arr-up { display: block; width: 40px; height: 38px; margin: 0 0 12px; }
@@ -1369,6 +1370,70 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
 @keyframes toast-down { to { opacity: 0; transform: translateY(16px); } }
 @media print { .tok-out, .swipe-hint { display: none !important; } }
 
+/* ---------- Animated guides (each one moves because of something the student did) ---------- */
+/* "You are here": a highlight that slides to the lesson on screen */
+.steps li a { position: relative; z-index: 2; }
+.steps ol.has-mark li a[aria-current="step"] { background: transparent; }
+.steps li.here-mark {
+  position: absolute; left: 0; top: 0; z-index: 0; margin: 0; border-radius: var(--r-ctl); background: var(--paper);
+  box-shadow: inset 4px 0 0 var(--accent); opacity: 0; pointer-events: none;
+  transition: translate 560ms var(--spring-soft), width 560ms var(--spring-soft), height 560ms var(--spring-soft), opacity 200ms var(--ease-out);
+}
+.steps li.here-mark.on { opacity: 1; }
+.steps li.here-mark.jump { transition: none; }
+.steps .dot.here-hop { animation: here-hop 560ms var(--spring-bouncy); }
+@keyframes here-hop { 35% { scale: 1.3; } }
+/* Progress thread: joins the step dots and fills down as you read */
+.steps li.thread { position: absolute; left: 22px; top: 0; width: 3px; height: 0; z-index: 1; margin: 0; border-radius: 2px; background: var(--rule); pointer-events: none; }
+.steps li.thread i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: 50% 0; transform: scaleY(0); }
+@media (max-width: 900px) {
+  .steps li.thread { display: none; }
+  .steps li.here-mark { box-shadow: inset 0 -3px 0 var(--accent); }
+  /* Scrolling down slides the step strip up under the header; scrolling up brings it back */
+  .steps { transition: translate 320ms var(--ease-out); }
+  .strip-away .steps { translate: 0 calc(-100% - 4px); }
+}
+/* A note wiggles once when it first appears, then stays still */
+.coach.settled .coach-note { animation: none; }
+/* Idle nudge: the arrow draws itself again and jabs at the activity, three short jabs */
+.coach { --jx: 0px; --jy: 6px; }
+.coach[data-place="under"] { --jy: -6px; }
+.coach[data-place="side"] { --jx: -7px; --jy: 0px; }
+.coach.poke .coach-arrow { animation: coach-jab 1.5s var(--ease-out) 1; }
+.coach.poke .coach-arrow path { animation: arrow-redraw 600ms var(--ease-out) both; }
+.coach.poke .coach-arrow .a2 { animation-delay: 360ms; }
+.coach.in.poke .coach-note { animation: coach-hop 620ms var(--spring-bouncy) 1; }
+@keyframes coach-jab { 0%, 30%, 60%, 100% { translate: 0 0; } 15%, 45%, 75% { translate: var(--jx) var(--jy); } }
+@keyframes arrow-redraw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+@keyframes coach-hop { 40% { translate: 0 -5px; rotate: -2deg; } }
+.guide.in .guide-go.poke { animation: go-nod 900ms var(--spring-bouncy) 1; }
+.guide.in .guide-go.poke svg { animation: go-bob 900ms var(--ease-out) 2; }
+@keyframes go-nod { 30% { scale: 1.07; } 60% { scale: .98; } }
+/* The Next step card has a long title and a short one for phones; only one is shown (and read out) */
+.guide-t .gt-short { display: none; }
+@media (max-width: 560px) { .guide-t .gt-long { display: none; } .guide-t .gt-short { display: inline; } }
+@media (max-width: 380px) { .guide .guide-ring { display: none; } }
+/* Module pages on phones and tablets: the card and the step strip take turns, so at most one bar sits
+   on the lesson besides the header (the strip shows when you scroll up, the card while you read down) */
+@media (max-width: 900px) {
+  html:not(.strip-away) body:has(.steps) .guide.in:not(.docked) { translate: 0 calc(100% + 40px); opacity: 0; visibility: hidden; pointer-events: none; transition: translate 280ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 280ms; }
+}
+/* Small phones: a slimmer header */
+@media (max-width: 400px) {
+  :root { --header-h: 56px; }
+  .chip-btn, .xp-pill, .nav-toggle { min-height: 40px; }
+  .xp-pill { padding-top: 2px; padding-bottom: 2px; }
+}
+/* Phones: a shorter Next step card (the ring already shows the step count) */
+@media (max-width: 560px) {
+  .guide .guide-k { display: none; }
+  .guide .guide-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.22; }
+  .guide .guide-ring { width: 34px; height: 34px; }
+  .guide .guide-go { min-height: 40px; padding: 6px 12px; }
+}
+@media (max-width: 520px) { .coach[data-place="side"] { --jx: 0px; --jy: -6px; } }
+@media print { .steps li.here-mark, .steps li.thread { display: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-property: color, background-color, border-color, opacity !important; transition-duration: var(--dur-1) !important; }
@@ -1387,7 +1452,7 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
 @media print {
   .site-header, .site-footer, .toast-stack, .skip-link, .no-print { display: none !important; }
   /* Lessons print as reading material: the controls and activities are left out */
-  .mark-row, .mark-hint, .check, #demo .trainer, form.quiz, .steps, .spot-actions, body > .np-live, .xp-float { display: none !important; }
+  .mark-row, .mark-hint, .check, #sorter-box, #demo .trainer, form.quiz, .steps, .doc-toc, .spot-actions, body > .np-live, .xp-float { display: none !important; }
   body { background: #fff; }
   body.print-cert > *:not(main), body.print-cert .page-head, body.print-cert .dash > *:not(.cert-section),
   body.print-cert .cert-section > *:not(.certificate) { display: none !important; }

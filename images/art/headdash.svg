@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="art-headdash-title art-headdash-desc" class="headdash-art">
 <title id="art-headdash-title">Badges pinned to a board</title>
-<desc id="art-headdash-desc">Illustration: a cork board on legs with three round badge patches pinned to it, in teal, claret and orange, showing a blueberry, a strawberry and a check mark. Below them, a meter card with a lightning bolt is partly filled with XP. On the floor beside the board lies a rolled certificate tied with a claret bow.</desc>
+<desc id="art-headdash-desc">Illustration: a cork board on legs with three round badge patches pinned to it, in teal, claret, and orange, showing a blueberry, a strawberry, and a check mark. Below them, a meter card with a lightning bolt is partly filled with XP. On the floor beside the board lies a rolled certificate tied with a claret bow.</desc>
 <style>
 .headdash-sway{transform-box:view-box;transform-origin:148px 60px;animation:headdash-sway 4s ease-in-out 1}
 @keyframes headdash-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}

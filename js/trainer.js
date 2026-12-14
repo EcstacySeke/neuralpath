@@ -38,6 +38,7 @@
   let popScale = 1;         // size of the mystery fruit marker while it pops in
   let regions = null;       // offscreen canvas with the shaded areas, rebuilt only when the model changes
   let regionsKey = "";
+  let regionsPath = null;   // the decision boundary line, drawn over the grid lines
   let shownWidth = canvas.clientWidth || W;   // on-screen width, kept up to date by a ResizeObserver
   let undoState = null;     // points kept after "Load example data" or "Clear", so they can come back
   let accuracy = null;      // the last accuracy check, in percent
@@ -113,36 +114,113 @@
       : "";
     if (key === regionsKey) return;
     regionsKey = key;
-    if (!key) { regions = null; return; }
+    if (!key) { regions = null; regionsPath = null; return; }
     if (!regions) regions = document.createElement("canvas");
     regions.width = W * dpr; regions.height = H * dpr;
     const rc = regions.getContext("2d");
     rc.setTransform(dpr, 0, 0, dpr, 0, 0);
     rc.clearRect(0, 0, W, H);
-    // Shade the chart in small cells by what the model predicts there, then draw an ink line
-    // along every edge where the prediction changes (the decision boundary).
+    // Work out the model's guess at the center of every 2px cell, then:
+    // 1. shade: one pixel per cell in a small image, stretched over the chart with smoothing, so the
+    //    edge between the two colors is soft instead of stair-stepped;
+    // 2. outline: trace the decision boundary with marching squares (the line runs between cell centers
+    //    and cuts corners diagonally), drawn as one smooth ink line.
     const step = 2, cols = Math.ceil(W / step), rows = Math.ceil(H / step);
     const grid = new Uint8Array(cols * rows);
     for (let i = 0; i < cols; i++) {
-      let from = 0;
-      for (let j = 0; j <= rows; j++) {
-        const c = j < rows ? predict((i * step + step / 2) / W, 1 - (j * step + step / 2) / H) : -1;
-        if (j < rows) grid[i * rows + j] = c;
-        if (j > 0 && (j === rows || c !== grid[i * rows + j - 1])) {
-          rc.fillStyle = FILL[grid[i * rows + j - 1]];
-          rc.fillRect(i * step, from * step, step, (j - from) * step);
-          from = j;
+      for (let j = 0; j < rows; j++) grid[i * rows + j] = predict((i * step + step / 2) / W, 1 - (j * step + step / 2) / H);
+    }
+    const tint = FILL.map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+    const small = document.createElement("canvas");
+    small.width = cols; small.height = rows;
+    const sc = small.getContext("2d"), img = sc.createImageData(cols, rows);
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const t = tint[grid[i * rows + j]], o = (j * cols + i) * 4;
+        img.data[o] = t[0]; img.data[o + 1] = t[1]; img.data[o + 2] = t[2]; img.data[o + 3] = 255;
+      }
+    }
+    sc.putImageData(img, 0, 0);
+    rc.imageSmoothingEnabled = true;
+    if ("imageSmoothingQuality" in rc) rc.imageSmoothingQuality = "high";
+    rc.drawImage(small, 0, 0, cols, rows, 0, 0, cols * step, rows * step);
+    // Marching squares: each square joins 4 neighboring cell centers; where they disagree, the line
+    // crosses the square between the midpoints of the sides whose ends differ.
+    const at = function (i, j) { return grid[i * rows + j]; };
+    const segs = [];
+    for (let i = 0; i + 1 < cols; i++) {
+      for (let j = 0; j + 1 < rows; j++) {
+        const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1);
+        if (a === b && b === c && c === d) continue;
+        const x = i * step + step / 2, y = j * step + step / 2, h = step / 2;
+        const mids = [];
+        if (a !== b) mids.push([x + h, y]);            // top side
+        if (b !== c) mids.push([x + step, y + h]);     // right side
+        if (c !== d) mids.push([x + h, y + step]);     // bottom side
+        if (d !== a) mids.push([x, y + h]);            // left side
+        for (let k = 0; k + 1 < mids.length; k += 2) segs.push([mids[k][0], mids[k][1], mids[k + 1][0], mids[k + 1][1]]);
+      }
+    }
+    // Join the little pieces into long lines, then round off the tiny zigzags (Chaikin smoothing)
+    const pk = function (x, y) { return x + "," + y; };
+    const ends = new Map();
+    segs.forEach(function (g, n) {
+      [pk(g[0], g[1]), pk(g[2], g[3])].forEach(function (k) { const l = ends.get(k); if (l) l.push(n); else ends.set(k, [n]); });
+    });
+    const used = new Uint8Array(segs.length);
+    regionsPath = new Path2D();
+    for (let n = 0; n < segs.length; n++) {
+      if (used[n]) continue;
+      used[n] = 1;
+      let pts = [[segs[n][0], segs[n][1]], [segs[n][2], segs[n][3]]];
+      for (let side = 0; side < 2; side++) {
+        for (;;) {
+          const e = pts[pts.length - 1];
+          const next = (ends.get(pk(e[0], e[1])) || []).filter(function (m) { return !used[m]; })[0];
+          if (next === undefined) break;
+          used[next] = 1;
+          const g = segs[next];
+          pts.push(g[0] === e[0] && g[1] === e[1] ? [g[2], g[3]] : [g[0], g[1]]);
         }
+        pts.reverse();
       }
-    }
-    rc.fillStyle = "#1a1817";
-    for (let i = 0; i < cols; i++) {
-      for (let j = 0; j < rows; j++) {
-        const c = grid[i * rows + j];
-        if (i + 1 < cols && grid[(i + 1) * rows + j] !== c) rc.fillRect((i + 1) * step - 1, j * step, 2, step);
-        if (j + 1 < rows && grid[i * rows + j + 1] !== c) rc.fillRect(i * step, (j + 1) * step - 1, step, 2);
+      // average each point with its neighbors (about 8px each way), keeping the two ends where they are
+      for (let pass = 0; pass < 2 && pts.length > 4; pass++) {
+        const avg = pts.map(function (p0, k) {
+          if (k === 0 || k === pts.length - 1) return p0;
+          const r = Math.min(4, k, pts.length - 1 - k);
+          let sx = 0, sy = 0;
+          for (let m = k - r; m <= k + r; m++) { sx += pts[m][0]; sy += pts[m][1]; }
+          return [sx / (2 * r + 1), sy / (2 * r + 1)];
+        });
+        pts = avg;
       }
+      for (let it = 0; it < 2 && pts.length > 2; it++) {
+        const q = [pts[0]];
+        for (let k = 0; k + 1 < pts.length; k++) {
+          const p0 = pts[k], p1 = pts[k + 1];
+          q.push([p0[0] * 0.75 + p1[0] * 0.25, p0[1] * 0.75 + p1[1] * 0.25], [p0[0] * 0.25 + p1[0] * 0.75, p0[1] * 0.25 + p1[1] * 0.75]);
+        }
+        q.push(pts[pts.length - 1]);
+        pts = q;
+      }
+      regionsPath.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < pts.length; k++) regionsPath.lineTo(pts[k][0], pts[k][1]);
     }
+  }
+
+  // Axis labels sit on a small paper-colored tab, so the boundary line never runs through the words
+  function label(text, x, y, align, fs) {
+    const w = ctx.measureText(text).width, pad = 5;
+    const left = align === "right" ? x - w : x;
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(left - pad, y - fs - 1, w + pad * 2, fs + 8, 5); else ctx.rect(left - pad, y - fs - 1, w + pad * 2, fs + 8);
+    ctx.fill();
+    ctx.restore();
+    ctx.textAlign = align;
+    ctx.fillText(text, x, y);
   }
 
   function draw() {
@@ -167,10 +245,18 @@
       ctx.beginPath(); ctx.moveTo(i * W / 6, 0); ctx.lineTo(i * W / 6, H); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i * H / 6); ctx.lineTo(W, i * H / 6); ctx.stroke();
     }
+    // the decision boundary goes over the grid lines, so they never cut gaps in it
+    if (regionsPath && reveal > 0) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W * reveal, H); ctx.clip();
+      ctx.strokeStyle = "#1a1817"; ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.stroke(regionsPath);
+      ctx.restore();
+    }
     const fs = Math.round(13 * s);
     ctx.fillStyle = "#574b47"; ctx.font = "600 " + fs + "px " + FONT;
-    ctx.textAlign = "right"; ctx.fillText("Bigger size →", W - 10, H - 10);
-    ctx.save(); ctx.translate(10 + fs, 10); ctx.rotate(-Math.PI / 2); ctx.fillText("Sweeter →", 0, 0); ctx.restore();
+    label("Bigger size →", W - 12, H - 12, "right", fs);
+    ctx.save(); ctx.translate(12 + fs, 12); ctx.rotate(-Math.PI / 2); ctx.fillStyle = "#574b47"; label("Sweeter →", 0, 0, "right", fs); ctx.restore();
     ctx.textAlign = "left";
 
     if (!points.length) {

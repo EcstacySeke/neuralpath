@@ -163,6 +163,7 @@
     var count = root.querySelector(".spot-count");
     var result = root.querySelector(".spot-result");
     var checked = false;
+    var tries = 0;   // the answers are only shown in full after a perfect check or the second check
 
     function parts(row) {
       return { btn: row.querySelector(".spot-item"), box: row.querySelector(".spot-box"), note: row.querySelector(".spot-note") };
@@ -189,29 +190,49 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();   // nothing is sent anywhere; the answers are checked right here
       if (checked) return;
-      var found = 0, falseFlags = 0;
+      var found = 0, falseFlags = 0, hiddenClaims = 0, hiddenSources = 0;
       checked = true;
+      tries++;
+      rows.forEach(function (row) {
+        var it = byId[row.getAttribute("data-id")];
+        if (it.fake && isFlagged(row)) found++;
+        if (!it.fake && isFlagged(row)) falseFlags++;
+        if (it.fake && !isFlagged(row)) { if (it.html) hiddenSources++; else hiddenClaims++; }
+      });
+      var perfect = found === fakes && falseFlags === 0;
+      // First try that is not perfect: only the student's own flags are marked; what they missed stays
+      // hidden (with a hint about what kind of mistake is left), so "Try again" is not just copying.
+      var full = perfect || tries >= 2;
       rows.forEach(function (row) {
         var it = byId[row.getAttribute("data-id")];
         var p = parts(row);
         var flagged = isFlagged(row);
         var st = it.fake ? (flagged ? STATUS.found : STATUS.missed) : (flagged ? STATUS.wrong : STATUS.ok);
-        if (it.fake && flagged) found++;
-        if (!it.fake && flagged) falseFlags++;
+        p.btn.setAttribute("aria-disabled", "true");
+        if (!full && !flagged) return;
         row.classList.add(st.cls);
         p.box.innerHTML = icon(st.icon);
         // True items left alone get one short line; mistakes and wrong flags get the full explanation
         p.note.innerHTML = '<span class="spot-tag">' + icon(st.icon) + st.label + "</span> " +
           (st === STATUS.ok ? it.how : it.why + ' <span class="spot-how"><b>Check it:</b> ' + it.how + "</span>");
         p.note.hidden = false;
-        p.btn.setAttribute("aria-disabled", "true");
         p.btn.setAttribute("aria-describedby", p.note.id);
       });
 
-      var perfect = found === fakes && falseFlags === 0;
       var lines = [];
       if (perfect) {
         lines.push("You caught both false claims and the fake source without flagging anything true.");
+      } else if (!full) {
+        var left = fakes - found;
+        if (left) {
+          var kinds = [];
+          if (hiddenClaims) kinds.push(hiddenClaims === 1 ? "a sentence with a wrong detail" : hiddenClaims + " sentences with wrong details");
+          if (hiddenSources) kinds.push("a made-up source");
+          lines.push(left === 1 ? "1 mistake is still hidden:" : left + " mistakes are still hidden:");
+          lines[0] += " look for " + kinds.join(" and ") + ".";
+        }
+        if (falseFlags) lines.push("You also flagged " + falseFlags + " " + plural(falseFlags, "item that is", "items that are") + " actually true (marked below).");
+        lines.push("Check the sentences against the reference cards, then try again. The full answers appear after your second check.");
       } else {
         if (found < fakes) lines.push("Read the notes marked “Missed” to see how to catch " + plural(fakes - found, "it", "them") + " next time.");
         if (falseFlags) lines.push("You also flagged " + falseFlags + " " + plural(falseFlags, "item that is", "items that are") + " actually true.");

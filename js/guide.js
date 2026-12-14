@@ -287,6 +287,9 @@
     c.innerHTML = (place === "under" ? ARROWS.up : place === "side" ? ARROWS.left + ARROWS.up : ARROWS.down) +
       '<span class="coach-note">' + text + "</span>";
     host._coach = c;
+    c._area = host;
+    // its one wiggle plays once; after that the note stays still (a nudge can still move it)
+    c.addEventListener("animationend", function (e) { if (e.animationName === "coach-wiggle") c.classList.add("settled"); });
     if (place === "row") {
       const at = opts.at && opts.at.parentNode ? opts.at : host;
       at.parentNode.insertBefore(c, at);
@@ -296,11 +299,16 @@
       c._host = host;
       sideSpot(c);
     } else { host.classList.add("has-coach"); host.appendChild(c); }
-    const show = function () { c.classList.add("in"); };
+    const show = function () { if (!c.classList.contains("out")) c.classList.add("in"); };
     if (REDUCED || !("IntersectionObserver" in window)) show();
     else {
+      // Each time the activity comes back into view, the note pops back on and its arrow draws itself again
+      let wait = 0;
       const io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { io.disconnect(); setTimeout(show, 250); }
+        if (c.classList.contains("out") || !c.isConnected) { io.disconnect(); return; }
+        clearTimeout(wait);
+        if (es[0].isIntersecting) wait = setTimeout(show, 250);
+        else c.classList.remove("in", "poke");
       }, { rootMargin: "0px 0px -15% 0px" });
       io.observe(c.parentNode);
     }
@@ -463,6 +471,134 @@
   /* ---------- the "Next step" card ----------
      Works out the one next thing to do on this page and offers a Go button that glides there.
      It steps aside while the first screen or the thing it points at is already in view. */
+  /* ---------- "You are here" marker ----------
+     In the step list, a highlight slides (with a little spring) to the lesson on screen as you scroll,
+     down the sidebar on wide screens and along the strip on phones. */
+  function hereMark() {
+    const ol = $(".steps ol");
+    if (!ol) return;
+    const mark = document.createElement("li");
+    mark.className = "here-mark";
+    mark.setAttribute("aria-hidden", "true");
+    mark.setAttribute("role", "presentation");
+    ol.insertBefore(mark, ol.firstChild);
+    ol.classList.add("has-mark");
+    let shown = false;
+    const place = function () {
+      const a = $("a[aria-current='step']", ol);
+      if (!a) { mark.classList.remove("on"); shown = false; return; }
+      const o = ol.getBoundingClientRect(), r = a.getBoundingClientRect();
+      const x = r.left - o.left + ol.scrollLeft - ol.clientLeft, y = r.top - o.top + ol.scrollTop - ol.clientTop;
+      if (!shown) mark.classList.add("jump");          // first time: appear in place, no slide
+      mark.style.width = r.width + "px";
+      mark.style.height = r.height + "px";
+      mark.style.translate = x + "px " + y + "px";
+      mark.classList.add("on");
+      if (!shown) { void mark.offsetWidth; mark.classList.remove("jump"); }
+      else if (!REDUCED) { const d = $(".dot", a); if (d) { d.classList.remove("here-hop"); void d.offsetWidth; d.classList.add("here-hop"); } }
+      shown = true;
+    };
+    new MutationObserver(place).observe(ol, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    let q = 0;
+    window.addEventListener("resize", function () { clearTimeout(q); q = setTimeout(function () { mark.classList.add("jump"); place(); void mark.offsetWidth; mark.classList.remove("jump"); }, 120); });
+    place();
+  }
+
+  /* ---------- Progress thread ----------
+     Wide screens: a line joins the step dots, and its colored part grows down toward the next step as
+     you read, so you can see how far you are through the module. It only moves when you scroll. */
+  function thread() {
+    const ol = $(".steps ol");
+    if (!ol) return;
+    const wide = window.matchMedia ? matchMedia("(min-width: 901px)") : null;
+    const links = $$("li[data-step] > a", ol);
+    const secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    if (links.length < 2 || secs.some(function (x) { return !x; })) return;
+    const line = document.createElement("li");
+    line.className = "thread";
+    line.setAttribute("aria-hidden", "true");
+    line.setAttribute("role", "presentation");
+    line.innerHTML = "<i></i>";
+    ol.insertBefore(line, ol.firstChild);
+    const fill = line.firstChild;
+    let queued = false;
+    const paint = function () {
+      queued = false;
+      if (wide && !wide.matches) return;
+      const o = ol.getBoundingClientRect();
+      const dots = links.map(function (a) { const d = $(".dot", a).getBoundingClientRect(); return d.top + d.height / 2 - o.top; });
+      line.style.top = dots[0] + "px";
+      line.style.height = (dots[dots.length - 1] - dots[0]) + "px";
+      // where the reader is: the section crossing the middle of the screen, and how far through it
+      const mid = window.innerHeight * 0.45;
+      let y = 0;
+      for (let i = 0; i < secs.length; i++) {
+        const t = secs[i].getBoundingClientRect().top;
+        const next = i + 1 < secs.length ? secs[i + 1].getBoundingClientRect().top : secs[i].getBoundingClientRect().bottom;
+        if (t <= mid) y = dots[i] - dots[0] + Math.max(0, Math.min(1, (mid - t) / Math.max(1, next - t))) * ((i + 1 < dots.length ? dots[i + 1] : dots[i]) - dots[i]);
+      }
+      fill.style.transform = "scaleY(" + (y / Math.max(1, dots[dots.length - 1] - dots[0])).toFixed(4) + ")";
+    };
+    const later = function () { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    paint();
+  }
+
+  /* ---------- Phones: the step strip makes room ----------
+     Scrolling down to read slides the strip up under the header; scrolling back up (or tabbing into it)
+     brings it back, so the lesson gets more of the screen. */
+  function stripAway() {
+    const steps = $(".steps");
+    if (!steps || !window.matchMedia) return;
+    const small = matchMedia("(max-width: 900px)");
+    let lastY = window.scrollY, run = 0;
+    window.addEventListener("scroll", function () {
+      const y = window.scrollY, dy = y - lastY;
+      lastY = y;
+      // near the top, on wide screens, or while keyboard focus is in the strip, it stays put
+      if (!small.matches || y < 240 || steps.contains(document.activeElement)) { root.classList.remove("strip-away"); run = 0; return; }
+      run = (dy > 0) === (run > 0) ? run + dy : dy;     // distance moved in the same direction
+      if (run > 48) root.classList.add("strip-away");
+      else if (run < -24) root.classList.remove("strip-away");
+    }, { passive: true });
+    steps.addEventListener("focusin", function () { root.classList.remove("strip-away"); });
+  }
+
+  /* ---------- Guides that move when it helps ----------
+     If the student does nothing for 20 seconds with an untouched activity on screen, its note's arrow
+     draws itself again and jabs at it; with no note on screen, the Next step button nods instead. Each
+     one does this once, the movement lasts under 2 seconds, it never happens while the student is working
+     inside the activity, and none of it plays with reduce motion turned on. */
+  function lively() {
+    if (REDUCED) return;
+    const MAX = 1, IDLE = 20000;
+    let t = 0;
+    const onScreen = function (el) { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 90 && r.top < window.innerHeight - 30; };
+    const replay = function (el) {
+      el.classList.remove("poke"); void el.offsetWidth; el.classList.add("poke");
+      el._pokes = (el._pokes || 0) + 1;
+      setTimeout(function () { el.classList.remove("poke"); }, 1900);
+    };
+    const poke = function () {
+      t = 0;
+      if (document.hidden || $("dialog[open]") || $(".site-nav.open")) return;
+      const working = function (c) { const a = c._area; return !!(a && a.contains(document.activeElement) && document.activeElement !== body); };
+      const note = $$(".coach.in").filter(function (c) { return !c.classList.contains("out") && (c._pokes || 0) < MAX && onScreen(c) && !working(c); })[0];
+      const go = $(".guide.in .guide-go");
+      const goal = go && $(".guide") && $(".guide")._goal;
+      if (note) replay(note);
+      else if (go && !$(".guide.hush") && (go._pokes || 0) < MAX && onScreen(go) && !(goal && onScreen(goal))) replay(go);
+      else return;
+      t = setTimeout(poke, IDLE);    // still idle: the next guide on screen may nudge once too
+    };
+    const busy = function () { clearTimeout(t); t = setTimeout(poke, IDLE); };
+    ["pointerdown", "pointermove", "keydown", "scroll", "wheel", "touchstart"].forEach(function (type) {
+      window.addEventListener(type, busy, { passive: true, capture: true });
+    });
+    busy();
+  }
+
   function dock() {
     if (!NP || !NP.progress || !(mod || page === "index" || page === "progress")) return;
     if (store("np-guide-off-" + page) === "1") return;
@@ -505,15 +641,16 @@
           const label = n + " of 5 steps done";
           const plans = [];
           // not reached yet: read it; reading it: do its check; check done: claim the XP
-          plans.push({ key: a.id, k: label, t: "Read Lesson " + i + ": " + lessonName(a), to: a, n: n });
+          plans.push({ key: a.id, k: label, t: "Read Lesson " + i + ": " + lessonName(a), s: "Read Lesson " + i, to: a, n: n });
           if (gate) plans.push({ key: a.id + "-gate", k: label, t: "Lesson " + i + ": " + (gate.id === "sorter-box" ? "read on, then sort the 6 examples"
-            : gate.id === "spot" ? "read on, then find the 3 mistakes" : "read on, then answer the quick check"), to: gate, n: n });
-          else plans.push({ key: a.id + "-mark", k: label, t: "Lesson " + i + ": mark it complete for 20 XP", to: a.querySelector("[data-mark]"), center: true, n: n });
+            : gate.id === "spot" ? "read on, then find the 3 mistakes" : "read on, then answer the quick check"),
+            s: "Lesson " + i + ": " + (gate.id === "sorter-box" ? "sort 6 examples" : gate.id === "spot" ? "find 3 mistakes" : "quick check"), to: gate, n: n });
+          else plans.push({ key: a.id + "-mark", k: label, t: "Lesson " + i + ": mark it complete for 20 XP", s: "Lesson " + i + ": claim 20 XP", to: a.querySelector("[data-mark]"), center: true, n: n });
           list.push({ el: a, plans: plans });
         } else if (a.id === "demo" && !s.demo) {
-          list.push({ el: a, plans: [{ key: "demo", k: n + " of 5 steps done", t: "Activity: " + lessonName(a) + " (50 XP)", to: a, n: n }] });
+          list.push({ el: a, plans: [{ key: "demo", k: n + " of 5 steps done", t: "Activity: " + lessonName(a) + " (50 XP)", s: "Activity (50 XP)", to: a, n: n }] });
         } else if (a.id === "quiz" && s.quiz < NP.PASS) {
-          list.push({ el: a, plans: [{ key: "quiz", k: n + " of 5 steps done", t: "Take the quiz to earn the badge", to: a, n: n }] });
+          list.push({ el: a, plans: [{ key: "quiz", k: n + " of 5 steps done", t: "Take the quiz to earn the badge", s: "Take the quiz", to: a, n: n }] });
         }
       });
       return list;
@@ -529,7 +666,7 @@
           return pick.plans.length > 1 && reading ? pick.plans[1] : pick.plans[0];
         }
         const nx = NP.next();
-        if (nx) return { key: "next", k: "Module done!", t: "Next: Module " + nx.n + ", " + NP.modules[nx.m].title, href: NP.modules[nx.m].url + "#" + nx.hash, n: 5 };
+        if (nx) return { key: "next", k: "Module done!", t: "Next: Module " + nx.n + ", " + NP.modules[nx.m].title, s: "Next: Module " + nx.n, href: NP.modules[nx.m].url + "#" + nx.hash, n: 5 };
         return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#certificate", n: 5 };
       }
       const nx = NP.next(), pct = NP.overall();
@@ -537,6 +674,7 @@
       const fresh = root.classList.contains("is-new");
       return { key: "c-" + nx.m + nx.hash, k: fresh ? "Your first step" : "Pick up where you left off",
                t: "Module " + nx.n + ": " + (nx.label === "Quiz" ? "the quiz" : nx.label === "Activity" ? "the activity" : nx.label),
+               s: fresh ? "Start Module " + nx.n : "Module " + nx.n + (nx.label === "Quiz" ? " quiz" : nx.label === "Activity" ? " activity" : /-l\d$/.test(nx.hash) ? ", Lesson " + nx.hash.slice(-1) : ""),
                href: NP.modules[nx.m].url + "#" + nx.hash, pct: pct, near: $(".course-row.is-next") };
     }
 
@@ -550,12 +688,17 @@
     }
     function paint() {
       plan = work();
+      el._goal = plan.to || plan.near || null;
       if (plan.key !== key) {
         const first = !key;
         key = plan.key;
         if (!first && el.classList.contains("in")) { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
         kick.textContent = plan.k;
-        title.textContent = plan.t;
+        // a long title, and a short one that phones show instead (only one is ever displayed or read out)
+        title.textContent = "";
+        [["gt-long", plan.t], ["gt-short", plan.s || plan.t]].forEach(function (x) {
+          const sp = document.createElement("span"); sp.className = x[0]; sp.textContent = x[1]; title.appendChild(sp);
+        });
         const frac = plan.pct !== undefined ? plan.pct / 100 : plan.n / 5;
         $(".f", ring).style.strokeDashoffset = String(100 - frac * 100);
         $("b", ring).textContent = plan.pct !== undefined ? plan.pct + "%" : plan.n + "/5";
@@ -572,22 +715,28 @@
       const hide = el.classList.contains("docked") ? false : heroIn || footIn || (plan.to && inView(plan.to)) || (plan.near && inView(plan.near)) || !!$("dialog[open]") || !!$(".site-nav.open");
       el.classList.toggle("in", !hide);
     }
-    // The next section heading of the lesson being read that is still in the lower part of the screen or
-    // below it, and comes before the lesson's check. None left: the button goes to the check itself.
+    // Reading forward a screen at a time, so nothing is skipped: the furthest block of this lesson that
+    // already starts on screen moves up to the top. If one block fills the whole screen, the page moves down
+    // by a screen with a little overlap instead. Once the lesson's check is in sight, the button goes there.
     function nextPart() {
       if (!plan || !plan.to || !/-gate$/.test(plan.key)) return null;
       const art = plan.to.closest("article.lesson"), vh = window.innerHeight;
-      if (!art) return null;
-      return $$("h3", art).filter(function (h) {
-        return !h.closest(".goals, .check, #sorter-box, #spot, .lesson-head") &&
-          (h.compareDocumentPosition(plan.to) & 4) && h.getBoundingClientRect().top > vh * 0.6;
-      })[0] || null;
+      if (!art || plan.to.getBoundingClientRect().top < vh * 0.85) return null;
+      const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 92;
+      let pick = null;
+      Array.prototype.forEach.call(art.children, function (k) {
+        if (k.contains(plan.to) || !(k.compareDocumentPosition(plan.to) & 4) || k.classList.contains("coach")) return;
+        const r = k.getBoundingClientRect();
+        if (r.height && r.top > pad + vh * 0.3 && r.top < vh - 48) pick = k;
+      });
+      return pick ? { el: pick } : { by: Math.max(120, Math.round(vh - pad - 80)) };
     }
     go.addEventListener("click", function (e) {
       if (!plan || plan.href) return;   // another page: a normal link
       e.preventDefault();
       const part = nextPart();
-      goTo(part || plan.to, { center: part ? false : plan.center });
+      if (part && part.by) scroller.to(window.scrollY + part.by, function () { sfx("hint"); });
+      else goTo(part ? part.el : plan.to, { center: part ? false : plan.center });
     });
     $(".guide-x", el).addEventListener("click", function () {
       store("np-guide-off-" + page, "1");
@@ -625,6 +774,10 @@
     mission();
     upNext();
     dock();
+    hereMark();
+    thread();
+    stripAway();
+    lively();
   }
   try { start(); } catch (e) { /* the guide is an extra: never break the page */ }
 })();

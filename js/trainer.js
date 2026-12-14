@@ -40,6 +40,7 @@
   let regionsKey = "";
   let shownWidth = canvas.clientWidth || W;   // on-screen width, kept up to date by a ResizeObserver
   let undoState = null;     // points kept after "Load example data" or "Clear", so they can come back
+  let accuracy = null;      // the last accuracy check, in percent
 
   const trainBtn = document.getElementById("trainBtn");
   const testBtn = document.getElementById("testBtn");
@@ -64,10 +65,11 @@
       msg.appendChild(document.createTextNode(" "));
       msg.appendChild(b);
     }
-    // On a phone the message can sit below the fold; bring it into view without jumping the page.
+    // The message sits right under the buttons, so it is normally in view. Only if it is completely out of
+    // sight is the page moved, and then as little as possible, so the chart does not slide away.
     if (text) {
       const r = msg.getBoundingClientRect();
-      if (r.bottom > window.innerHeight || r.top < 0) {
+      if (r.top >= window.innerHeight || r.bottom <= 70) {
         msg.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
       }
     }
@@ -222,7 +224,10 @@
   function refresh() {
     const n0 = points.filter(function (p) { return p.c === 0; }).length;
     const n1 = points.length - n0;
-    counts.textContent = "Blueberries: " + n0 + ", strawberries: " + n1;
+    const short = [MIN_EACH - n0, MIN_EACH - n1];
+    counts.textContent = "Blueberries: " + n0 + ", strawberries: " + n1 +
+      (short[0] > 0 || short[1] > 0 ? ". Still needed: " + [0, 1].filter(function (c) { return short[c] > 0; })
+        .map(function (c) { return short[c] + " " + (short[c] === 1 ? NAMES[c] : PLURAL[c]); }).join(" and ") + "." : ".");
     setEnabled(trainBtn, n0 >= MIN_EACH && n1 >= MIN_EACH);
     setEnabled(testBtn, trained);
     trainBtn.textContent = everTrained ? "Retrain" : "Train";
@@ -231,30 +236,73 @@
       points.forEach(function (p, i) {
         if (predict(p.x, p.y, points, i) === p.c) right++;
       });
-      acc.textContent = "Accuracy check: " + Math.round(right / points.length * 100) +
-        "% (each example is hidden and the AI guesses it from the rest)";
+      const pct = Math.round(right / points.length * 100);
+      accuracy = pct;
+      acc.textContent = "Accuracy check: " + pct + "%. The AI hid each example and guessed it from the rest. " +
+        (pct === 100 ? "Perfect: it got every one right." : pct >= 85 ? "Great: it got almost all of them right."
+          : pct >= 60 ? "OK: a few got mixed up."
+          : "That’s low: some fruits sit in the other fruit’s area, so the AI mixes them up. Click those fruits to remove them, then retrain.");
     } else {
       acc.textContent = "";
+      accuracy = null;
     }
     canvas.setAttribute("aria-label", "Training chart with " + n0 + " blueberries and " + n1 + " strawberries." +
       (trained ? " Trained: shaded areas show what the AI guesses for each size and sweetness." : " Not trained yet."));
     buildRegions();
     draw();
+    stage();
   }
 
+  // Where the student is in the activity, written on the .trainer box for the step-by-step checklist
+  // in guide.js: add examples, train, then test 3 mystery fruits (guessing = waiting for a prediction).
+  const box = canvas.closest(".trainer");
+  function stage() {
+    if (!box) return;
+    const n0 = points.filter(function (p) { return p.c === 0; }).length;
+    const d = { n0: n0, n1: points.length - n0, min: MIN_EACH, cur: current, trained: trained, tests: Math.min(tests, TESTS_NEEDED), need: TESTS_NEEDED,
+                guessing: !!(mystery && !mystery.revealed) };
+    Object.keys(d).forEach(function (k) { box.setAttribute("data-" + k, String(d[k])); });
+    try { document.dispatchEvent(new CustomEvent("np:trainer", { detail: d })); } catch (e) {}
+  }
+
+  function count(c) { return points.filter(function (p) { return p.c === c; }).length; }
   function addPoint(x, y) {
     x = Math.min(Math.max(x, 0.02), 0.98); y = Math.min(Math.max(y, 0.02), 0.98);
     points.push({ x: x, y: y, c: current });
     mystery = null;
-    say("Added a " + NAMES[current] + " at size " + level10(x) + ", sweetness " + level10(y) + "." +
-      (trained ? " The AI retrained. Look at how the shaded areas changed." : ""));
+    const mine = count(current), other = 1 - current, theirs = count(other);
+    let next = "";
+    if (trained) next = " The AI retrained. Look at how the shaded areas changed.";
+    else if (mine >= MIN_EACH && theirs < MIN_EACH) next = " That’s enough " + PLURAL[current] + ". Now press " +
+      NAMES[other].charAt(0).toUpperCase() + NAMES[other].slice(1) + " and add " + (MIN_EACH - theirs) + " " + (MIN_EACH - theirs === 1 ? NAMES[other] : PLURAL[other]) + ".";
+    else if (mine >= MIN_EACH && theirs >= MIN_EACH) next = " You have enough of each. Press Train.";
+    say("Added a " + NAMES[current] + " (size " + level10(x) + ", sweetness " + level10(y) + ")." + next);
+    refresh();
+  }
+  // The example under a point on the chart, if any (within its marker, measured in chart pixels)
+  function hit(x, y) {
+    const s = Math.max(1, W / Math.max(shownWidth, 1)), r = Math.min(8 * s * 0.9, 13) + 4 * s;
+    let best = -1, bestD = r * r;
+    points.forEach(function (p, i) {
+      const dx = (p.x - x) * W, dy = (p.y - y) * H, d = dx * dx + dy * dy;
+      if (d <= bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+  function removePoint(i) {
+    const p = points.splice(i, 1)[0];
+    mystery = null;
+    say("Removed a " + NAMES[p.c] + "." + (trained ? (points.length >= K ? " The AI retrained without it." : "") : ""));
+    if (trained && (count(0) < 1 || count(1) < 1)) trained = false;
     refresh();
   }
 
   canvas.addEventListener("click", function (e) {
     const r = canvas.getBoundingClientRect();
     showCursor = false;
-    addPoint((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+    const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height, at = hit(x, y);
+    if (at > -1) { removePoint(at); if (window.NP && NP.sfx) NP.sfx("fold"); return; }
+    addPoint(x, y);
     if (window.NP && NP.sfx) NP.sfx("tap");
   });
   canvas.addEventListener("focus", function () { showCursor = true; draw(); });
@@ -272,6 +320,10 @@
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       addPoint(cursor.x, cursor.y);
+    } else if (e.key === "Delete" || e.key === "Backspace") {
+      e.preventDefault();
+      const at = hit(cursor.x, cursor.y);
+      if (at > -1) removePoint(at); else say_cursor("No fruit under the cursor to remove");
     } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "b" || e.key === "B" || e.key === "s" || e.key === "S")) {
       // Either case, so B and S still work with Caps Lock or Shift on
       selectClass(e.key.toLowerCase() === "b" ? 0 : 1);
@@ -300,6 +352,7 @@
     if (addBtn) addBtn.textContent = "Add " + NAMES[c];
     if (document.activeElement === canvas) say_cursor(NAMES[c].charAt(0).toUpperCase() + NAMES[c].slice(1) + " selected");
     draw();
+    stage();   // the checklist stops pointing at this button once it is picked
   }
   // Screen readers hear where the keyboard cursor is on the chart (the visible chart shows it)
   var cursorLive = document.getElementById("cursorLive");   // var: safe even if selectClass runs first
@@ -336,8 +389,8 @@
     }
     trained = true; everTrained = true; mystery = null;
     const left = TESTS_NEEDED - tests;
-    say("Trained. The shaded areas show what your AI will guess for any fruit in that spot. " +
-      (left > 0 ? "Now test it on " + left + " mystery " + (left === 1 ? "fruit" : "fruits") + " to finish the activity." : "Test it with another mystery fruit."), "good");
+    say("Trained. The shading shows what your AI will guess anywhere on the chart. " +
+      (left > 0 ? "Now press Test a mystery fruit (" + left + " to go)." : "Test it with another mystery fruit."), "good");
     refresh();
     const box = canvas.getBoundingClientRect();
     const hidden = box.top < 70 || box.bottom > window.innerHeight;
@@ -350,7 +403,7 @@
     if (reducedMotion()) { popScale = 1; draw(); return; }
     const t0 = performance.now();
     (function frame(now) {
-      const t = Math.min(1, (now - t0) / 320);
+      const t = Math.max(0, Math.min(1, (now - t0) / 320));   // the first frame can be stamped a little before t0
       popScale = t < 0.6 ? 1.18 * (t / 0.6) : 1.18 - 0.18 * ((t - 0.6) / 0.4);
       draw();
       if (t < 1) requestAnimationFrame(frame);
@@ -370,10 +423,10 @@
     const x = Math.random() * 0.9 + 0.05, y = Math.random() * 0.9 + 0.05;
     mystery = { x: x, y: y, c: predict(x, y), revealed: !predictBox };
     if (!predictBox) { reveal_(null); return; }
-    say("Mystery fruit at size " + level10(x) + ", sweetness " + level10(y) + " (the black square). " +
-      "Before you reveal it: will your AI call it a blueberry or a strawberry? Look at the closest examples.");
+    say("A mystery fruit appeared (the black square). Look at the examples closest to it: what will your AI call it?");
     if (NP.sfx) NP.sfx("tap");
     pop();
+    stage();
     if (first) first.focus({ preventScroll: true });
   });
 
@@ -381,18 +434,22 @@
     mystery.revealed = true;
     tests++;
     const c = mystery.c;
-    const why = "your AI predicts it’s a " + NAMES[c] + ", because most of its " + K +
-      " closest examples (the dashed lines) are " + PLURAL[c] + ".";
+    const votes = neighbors(mystery.x, mystery.y).filter(function (n) { return n.c === c; }).length;
+    const why = "your AI says " + NAMES[c] + ", because " + votes + " of its " + K + " closest examples (the dashed lines) are " + PLURAL[c] + ".";
     let lead;
-    if (guess === null) lead = "Mystery fruit at size " + level10(mystery.x) + ", sweetness " + level10(mystery.y) + ": " + why;
-    else if (guess === c) lead = "You guessed " + NAMES[guess] + ", and you were right: " + why;
-    else lead = "You guessed " + NAMES[guess] + ", but " + why + " Tip: the shading under a fruit always shows what your AI will say.";
+    if (guess === null) lead = "Mystery fruit: " + why;
+    else if (guess === c) lead = "You got it: " + why;
+    else lead = "Not this time: " + why + " Tip: the shading under a fruit shows what your AI will say.";
     const progress = tests < TESTS_NEEDED ? " Test " + tests + " of " + TESTS_NEEDED + "." : tests === TESTS_NEEDED ? " That’s 3 tests: activity complete." : "";
-    say(lead + progress, tests === TESTS_NEEDED || guess === c ? "good" : "");
+    // Garbage in, garbage out: a finished activity with messy data says so
+    const messy = tests === TESTS_NEEDED && accuracy !== null && accuracy < 60
+      ? " Your accuracy is low, though. Remove the mixed-up fruits and retrain to see it improve." : "";
+    say(lead + progress + messy, tests === TESTS_NEEDED || guess === c ? "good" : "");
     // The model "answers" with a chirp: low for blueberry, high for strawberry
     if (NP.sfx) NP.sfx("chirp", { kind: NAMES[c] });
     if (guess === c && NP.sfx) setTimeout(function () { NP.sfx("correct", { n: 1 }); }, 220);
     pop();
+    stage();
     if (tests === TESTS_NEEDED) NP.completeDemo("m1", 380);
   }
 

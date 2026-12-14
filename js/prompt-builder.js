@@ -898,6 +898,19 @@
       p.appendChild(icon);
       p.appendChild(document.createTextNode(nbsp(line.text)));
       box.appendChild(p);
+      // The boxes are far above the notes, so a weak part gets a button that goes straight back to its box
+      if (!line.ok && fields[pr.part.key]) {
+        var fix = el("button", "link-btn pb-fix", "Fix " + pr.part.name);
+        fix.type = "button";
+        (function (field) {
+          fix.addEventListener("click", function () {
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            field.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+            field.focus({ preventScroll: true });
+          });
+        })(fields[pr.part.key]);
+        box.appendChild(fix);
+      }
       partsBox.appendChild(box);
       if (!line.ok) toImprove.push(pr.part.name);
     });
@@ -932,7 +945,7 @@
     var sound = window.NP && typeof window.NP.sfx === "function" ? window.NP.sfx : function () {};
     (function frame(now) {
       if (run !== countRun) return;
-      var t = Math.min(1, (now - t0) / COUNT_MS);
+      var t = Math.max(0, Math.min(1, (now - t0) / COUNT_MS));
       var v = Math.round(total * (1 - Math.pow(1 - t, 3)));
       scoreNum.textContent = v;
       if (!crossed && pass && v >= PASS_SCORE) { crossed = true; sound("xp"); }

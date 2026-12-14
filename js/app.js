@@ -319,7 +319,7 @@
   }
   // One hidden live region speaks each new message once (toasts and XP), without badge images or button labels
   function liveLog() {
-    let log = document.querySelector(".np-live");
+    let log = document.querySelector("body > .np-live");
     if (!log) {
       log = document.createElement("div");
       log.className = "np-live sr-only";
@@ -655,7 +655,7 @@
     const lv = level(xp);
 
     // XP pill in the header of every page (its markup is in the page, so nothing shifts when this runs).
-    // Its small meter is the same measure as the dashboard's track: XP out of the course total.
+    // Its small meter shows progress toward the next level, the number the "Level" label next to it is about.
     let pill = document.querySelector(".xp-pill");
     const tools = document.querySelector(".site-header .header-tools");
     if (!pill && tools) {
@@ -668,10 +668,19 @@
     if (pill) {
       // Visible text stays inside the accessible name (WCAG 2.5.3); the extra words are for screen readers
       pill.querySelector(".xp-lv").textContent = "Level " + lv.num;
-      pill.querySelector(".xp-meter i").style.setProperty("--p", Math.min(100, xp / MAX_XP * 100).toFixed(1) + "%");
+      const bar = pill.querySelector(".xp-meter i");
+      const toLevel = lv.pct + "%";
+      if (lastXP !== null && xp > lastXP && level(lastXP).num !== lv.num && !REDUCED) {
+        // A new level: the bar fills all the way, then starts again from the new level's share
+        bar.style.setProperty("--p", "100%");
+        setTimeout(function () {
+          bar.classList.add("snap"); bar.style.setProperty("--p", "0%"); void bar.offsetWidth;
+          bar.classList.remove("snap"); bar.style.setProperty("--p", toLevel);
+        }, 900);
+      } else bar.style.setProperty("--p", toLevel);
       pill.querySelector(".xp-num").textContent = xp + " XP";
       pill.querySelector(".xp-sr").textContent = ". " + lv.name + ". Open your dashboard";
-      pill.title = xp + " of " + MAX_XP + " XP. " + (lv.next ? (lv.next - xp) + " XP to Level " + (lv.num + 1) + "." : "Top level reached.");
+      pill.title = lv.next ? (lv.next - xp) + " XP to Level " + (lv.num + 1) + " (" + xp + " of " + MAX_XP + " XP in the course)" : "Top level reached (" + xp + " XP)";
       if (lastXP !== null && xp > lastXP) {
         // If a badge dialog is open, the pill is behind its backdrop: bump it when the dialog closes
         const from = lastXP, lvChanged = level(from).num !== lv.num;
@@ -898,6 +907,8 @@
       const best = document.querySelector("[data-best-score]");
       if (best) best.textContent = s.quiz || s.tried ? "Your best score: " + s.quiz + " of 5" : "";
     }
+    // Let the guide (guide.js) know progress may have changed, so it can point to the next step
+    try { document.dispatchEvent(new CustomEvent("np:progress")); } catch (e) {}
   }
 
   /* ---------- quiz ---------- */
@@ -980,7 +991,11 @@
         ex.hidden = false;
         const ln = Number(q.lesson);
         if (!ok && !passed && ln >= 1 && ln <= 3) {
-          ex.innerHTML = 'Not quite. Reread <a href="#' + m + "-l" + ln + '">Lesson ' + ln + "</a>, then retake the quiz.";
+          ex.textContent = "Not quite. " + (q.hint ? "Hint: " + q.hint + " " : "");
+          const back = document.createElement("a");
+          back.href = "#" + m + "-l" + ln; back.textContent = "Reread Lesson " + ln;
+          ex.appendChild(back);
+          ex.appendChild(document.createTextNode(", then retake the quiz."));
         } else {
           ex.textContent = ok ? "Correct. " + q.why : passed ? "Not quite. " + q.why : "Not quite. Reread the lesson this question comes from, then retake the quiz.";
         }
@@ -1044,7 +1059,13 @@
       update(function (p) { p[m].demo = true; }, { name: "step", n: moduleSteps(now, m) + 1 }, delay || 0);
     },
     answer: answer,
-    initQuiz: initQuiz
+    initQuiz: initQuiz,
+    // Read-only helpers for the guide: saved progress, the next unfinished step, steps done in a module
+    modules: MODULES,
+    progress: function () { return load(); },
+    next: function () { return nextStep(load()); },
+    stepsDone: function (m) { return moduleSteps(load(), m); },
+    overall: function () { return overall(load()); }
   };
 
   /* ---------- wiring ---------- */
@@ -1176,7 +1197,10 @@
           if (!a) return;
           a.setAttribute("aria-current", a.closest(".doc-toc") ? "true" : "step");
           const ol = a.closest("ol");
-          if (ol && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = a.offsetLeft - ol.clientWidth / 2 + a.offsetWidth / 2;
+          if (ol && ol.scrollWidth > ol.clientWidth) {
+            const x = ol.scrollLeft + a.getBoundingClientRect().left - ol.getBoundingClientRect().left - (ol.clientWidth - a.offsetWidth) / 2;
+            if (ol.scrollTo) ol.scrollTo({ left: Math.max(0, x), behavior: REDUCED ? "auto" : "smooth" }); else ol.scrollLeft = x;
+          }
         });
       }, { rootMargin: "-35% 0px -60% 0px" });
       Object.keys(byId).forEach(function (id) { const el = document.getElementById(id); if (el) io.observe(el); });
@@ -1282,11 +1306,32 @@
       const show = function () {
         const on = window.NPSound.enabled();
         btn.setAttribute("aria-pressed", on ? "true" : "false");
-        btn.title = on ? "Sound effects are on" : "Sound effects are off";
+        btn.title = on ? "Sound is on (press to mute everything)" : "Sound is off";
       };
       show();
-      btn.addEventListener("click", function () { if (window.NPSound.toggle()) sfx("correct", { n: 1 }); });
+      btn.addEventListener("click", function () {
+        const hadMusic = window.NPSound.music && window.NPSound.music.enabled();
+        if (window.NPSound.toggle()) sfx("correct", { n: 1 });
+        else if (hadMusic) toast("<div>Sound and music are off.</div>", "", "music");
+      });
       window.addEventListener("npsoundchange", show);
+    });
+    // Background music toggle (off until the student turns it on; the choice is saved in this browser)
+    setAll("[data-music-toggle]", function (btn) {
+      if (!window.NPSound || !window.NPSound.music || !(window.AudioContext || window.webkitAudioContext)) { btn.hidden = true; return; }
+      const show = function () {
+        const on = window.NPSound.music.enabled();
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.title = on ? "Background music is on" : "Background music is off";
+      };
+      show();
+      btn.addEventListener("click", function () {
+        window.NPSound.music.toggle(); sfx("tap");
+        // The icon alone is easy to miss, so say it in words once
+        toast(window.NPSound.music.enabled() ? "<div><strong>Background music on.</strong> Press the music note again to stop it.</div>"
+          : "<div>Background music off.</div>", "", "music");
+      });
+      window.addEventListener("npmusicchange", show);
     });
 
     // Press feel. Every control dips while it is held down (.is-pressed, kept for at least 120 ms so even a
@@ -1296,7 +1341,7 @@
       ".predict-pick button, .filter-row button, .toast-close, .quiz label, .site-nav a, .steps li a, .letter-index a, " +
       ".doc-toc .toc a, .link-btn, .brand, .spot-item";
     // These play their own sound when clicked (right or wrong, a finished step, a dialog, a fold-out)
-    const OWN = "[data-sound-toggle], .nav-toggle, .sort-item button, .scenario .opts button, .predict-pick button, [data-guess], " +
+    const OWN = "[data-sound-toggle], [data-music-toggle], .nav-toggle, .sort-item button, .scenario .opts button, .predict-pick button, [data-guess], " +
       "[type='submit'], [data-mark], .toast-close, #trainBtn, #testBtn, #pbScore, .celebrate [data-close], .spot-item, summary";
     const inactive = function (el) { return el.disabled || el.getAttribute("aria-disabled") === "true" || el.classList.contains("off"); };
     // Which sound a control makes: picks from a set play a note for their place in the set (1st, 2nd, ...)
@@ -1381,7 +1426,7 @@
     window.addEventListener("pageshow", function (e) { if (e.persisted) { visitSeen = null; render(); } });
     window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) render(); });
     reveals();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("np-boot"); root.classList.add("np-live"); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("np-boot"); root.classList.add("np-settled"); }); });
   }
 
   // Blocks below the first screen rise into place once as they scroll into view. Only blocks that start
@@ -1417,6 +1462,37 @@
     };
     watch(REVEAL_KIDS, "rv-kids");
     watch(REVEAL_ONE, "rv");
+    // A block waiting to rise in sits 32px low. A link that jumps to it (or into it) would measure it there and
+    // land too high once it rises, so bring it in at once, without its animation, before the jump.
+    const arrive = function (el) {
+      io.unobserve(el);
+      el.classList.add("rv-snap", "rv-in");
+      setTimeout(function () { el.classList.remove("rv", "rv-kids", "rv-in", "rv-snap"); }, 60);
+    };
+    const settle = function (t) {
+      for (let el = t; el && el !== document.body; el = el.parentElement) {
+        if (el.classList.contains("rv") || el.classList.contains("rv-kids")) arrive(el);
+      }
+      const top = t.getBoundingClientRect().top;
+      t.querySelectorAll(".rv, .rv-kids").forEach(function (el) {
+        if (el.getBoundingClientRect().top - top < window.innerHeight) arrive(el);
+      });
+    };
+    const targetOf = function (hash) {
+      try { return hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch (e) { return null; }
+    };
+    document.addEventListener("click", function (e) {
+      const a = e.target.closest && e.target.closest("a[href*='#']");
+      if (!a || a.pathname !== location.pathname) return;
+      const t = targetOf(a.hash);
+      if (t) settle(t);
+    }, true);
+    window.addEventListener("hashchange", function () { const t = targetOf(location.hash); if (t) settle(t); });
+    const first = targetOf(location.hash);
+    if (first) {
+      settle(first);
+      requestAnimationFrame(function () { try { first.scrollIntoView({ block: "start", behavior: "instant" }); } catch (e) { first.scrollIntoView(true); } });
+    }
     // Printing shows everything at once
     window.addEventListener("beforeprint", function () {
       document.querySelectorAll(".rv, .rv-kids").forEach(function (el) { el.classList.add("rv-in"); io.unobserve(el); });

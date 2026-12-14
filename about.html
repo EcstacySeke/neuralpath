@@ -30,7 +30,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34">NeuralPath</a>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"><span class="logo-word">NeuralPath</span></a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -44,7 +44,8 @@
       </nav>
       <div class="header-tools">
         <a class="xp-pill" href="progress.html"><span class="xp-lv">Level 1</span><span class="sr-only">, </span><span class="xp-meter" aria-hidden="true"><i></i></span><span class="xp-num">0 XP</span><span class="sr-only xp-sr">. Newcomer. Open your dashboard</span></a>
-        <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound effects"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Sound effects</span></button>
+        <button class="chip-btn sound-toggle" type="button" aria-pressed="true" data-sound-toggle title="Sound"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">All sound (effects and music)</span></button>
+        <button class="chip-btn sound-toggle music-toggle" type="button" aria-pressed="false" data-music-toggle title="Background music"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Background music</span></button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
     </div>
@@ -158,7 +159,8 @@
             <li>Hand-coded HTML5, CSS3, and JavaScript. No website builders, templates or frameworks.</li>
             <li>Progress, XP, and badges are saved with the browser’s localStorage, so there are no accounts and no personal data leaves your device.</li>
             <li>A progress code on the dashboard moves progress to another device without an account. Codes are checked before they are loaded.</li>
-            <li>Sound effects are synthesized live with the Web Audio API, so there are no audio files. You can mute them with the speaker button at the top of every page.</li>
+            <li>Sound effects and the optional background music are synthesized live with the Web Audio API, so there are no audio files. The speaker button at the top of every page mutes everything, music included, and the music-note button turns the music on or off. The music is off until you turn it on.</li>
+            <li>A small guide shows the next step: a &ldquo;Next step&rdquo; card with a progress ring, notes with arrows that point to each activity, and a three-step checklist in the Module 1 demo. The notes go away once you use the activity.</li>
             <li>The Prompt Builder scores prompts with simple word rules that run in your browser. It does not send your text to any AI.</li>
             <li>Hosted on GitHub Pages, with a strict Content Security Policy.</li>
           </ul>
@@ -193,7 +195,7 @@
           <h3>What Claude did</h3>
           <ul>
             <li>Wrote the HTML, CSS, and JavaScript, and the first drafts of the lesson text, quiz questions, and glossary.</li>
-            <li>Drew the SVG illustrations and badges, and wrote the code that makes the sound effects.</li>
+            <li>Drew the SVG illustrations and badges, and wrote the code that makes the sound effects, the background music, and the step-by-step guide.</li>
             <li>Ran automated tests (links, keyboard use, contrast, phone layouts) and reviewed the site as a TSA judge, a high school student, an art director and a copy editor would.</li>
           </ul>
           <h3>What our team did</h3>
@@ -265,7 +267,7 @@
         <ul>
           <li>All text, code, illustrations, and badges on this site were created for this project by our team with help from an AI assistant (see the AI use statement). Nothing was copied from other websites.</li>
           <li>Font: Libre Franklin by the Libre Franklin Project Authors (originally designed by Pablo Impallari), used under the SIL Open Font License 1.1. The font files and license are included with the site (fonts/OFL.txt).</li>
-          <li>Sounds: synthesized in the browser by our own code. No recordings or sound libraries are used.</li>
+          <li>Sounds and music: synthesized in the browser by our own code. No recordings or sound libraries are used.</li>
           <li>Product names in Module 2 are trademarks of their owners and are mentioned only as examples, not endorsements.</li>
           <li>No stock photos, copyrighted images or third-party code libraries are used.</li>
         </ul>
@@ -308,5 +310,6 @@
   <!--FOOTER:end-->
   <script src="js/sfx.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/guide.js"></script>
 </body>
 </html>

@@ -113,7 +113,7 @@ html:has(dialog[open]) { overflow: hidden; }
   transition: background-size var(--dur-1) var(--ease-out), color var(--dur-1) ease;
 }
 @media (hover: hover) and (pointer: fine) { .site-nav a:hover { color: var(--ink); background-size: calc(100% - 2 * var(--pad)) 2px; } }
-@media (min-width: 1321px) { .site-nav a { --pad: 8px; font-size: .95rem; } .site-nav { margin-left: 24px; } }
+@media (min-width: 1321px) { .site-nav a { --pad: 6px; font-size: .95rem; } .site-nav { margin-left: 12px; } .xp-meter { width: 30px; } .site-header .wrap { gap: 10px; } }
 @media (min-width: 1191px) and (max-width: 1320px) {
   .site-nav { margin-left: 12px; }
   .site-nav a { --pad: 6px; font-size: .95rem; }
@@ -121,7 +121,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .xp-meter { display: none; }
 }
 .site-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 3px; text-underline-offset: 8px; }
-.header-tools { display: flex; align-items: center; gap: 8px; }
+.header-tools { display: flex; align-items: center; gap: 6px; }
 .chip-btn, .xp-pill, .nav-toggle {
   display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 12px;
   border: 2px solid var(--ink); border-radius: var(--r-ctl); background: var(--paper); color: var(--ink);
@@ -159,13 +159,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .site-nav a { --pad: 12px; font-size: 1.1rem; padding: 12px; }
   .site-nav a[aria-current="page"] { background: var(--bg); text-decoration: none; }
 }
-@media (max-width: 360px) {
-  .site-header .wrap { gap: 6px; padding-left: 12px; padding-right: 12px; }
-  .logo { font-size: 1rem; gap: 6px; }
-  .logo img { width: 24px; height: 24px; }
-  .header-tools { gap: 4px; }
-  .sound-toggle, .nav-toggle { width: 40px; }
-}
 /* Same menu when the full navigation does not fit at a wider width (larger text or text spacing) */
 .nav-tight .nav-toggle { display: inline-flex; }
 .nav-tight .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin-left: 0; background: var(--paper); border-bottom: 2px solid var(--ink); }
@@ -184,6 +177,18 @@ html:has(dialog[open]) { overflow: hidden; }
   .nav-toggle { width: 42px; padding: 0; justify-content: center; }
   .sound-toggle { border-color: transparent; background: none; }
   .site-header .wrap { gap: 8px; }
+}
+/* Smallest phones (iPhone SE, folded phones): keep all four controls on screen.
+   The brand word is hidden from view but still read out as the home link's name. */
+@media (max-width: 380px) {
+  .site-header .wrap { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  .logo { font-size: 1rem; gap: 6px; }
+  .logo img { width: 28px; height: 28px; }
+  .header-tools { gap: 4px; }
+  .sound-toggle, .nav-toggle { width: 40px; }
+}
+@media (max-width: 359px) {
+  .logo-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* ---------- Buttons: they press down like real keys ---------- */
@@ -962,7 +967,11 @@ main:has(.doc) .page-head { --s1: var(--m2); --s2: var(--teal); }
   .page-head::after { width: 44px; right: 62px; top: 46px; }
   .page-head .wrap > * { max-width: none; }
   .page-head h1 { padding-right: 96px; }
-  .page-head:has(.head-art) h1 { padding-right: 0; }
+}
+/* Small phones: the diamond would run into the page title, so only the corner circle stays */
+@media (max-width: 480px) {
+  .page-head::after { display: none; }
+  .page-head h1 { padding-right: 64px; }
 }
 
 /* Module heroes: a solid block of the module's color that ends in a boundary curve */
@@ -1080,8 +1089,8 @@ details > summary::before {
 details[open] > summary::before { rotate: 45deg; margin-bottom: 4px; }
 
 /* Glossary: terms that come back after a search or filter fade in instead of popping */
-.np-live .glossary .term, .np-live .g-group { transition: opacity var(--dur-2) var(--ease-out), translate 320ms var(--ease-out); }
-@starting-style { .np-live .glossary .term, .np-live .g-group { opacity: 0; translate: 0 6px; } }
+.np-settled .glossary .term, .np-settled .g-group { transition: opacity var(--dur-2) var(--ease-out), translate 320ms var(--ease-out); }
+@starting-style { .np-settled .glossary .term, .np-settled .g-group { opacity: 0; translate: 0 6px; } }
 
 /* Scroll reveal (set up by app.js): blocks below the first screen rise into place once, groups one item at a time */
 .rv { opacity: 0; translate: 0 18px; transition: opacity 500ms var(--ease-out), translate 640ms var(--ease-out); transition-delay: var(--rv-d, 0ms); }
@@ -1093,7 +1102,7 @@ details[open] > summary::before { rotate: 45deg; margin-bottom: 4px; }
 .rv .bars .bar i { scale: 0 1; transform-origin: left center; transition: scale 600ms var(--ease-out); transition-delay: calc(var(--rv-d, 0ms) + 140ms + var(--k, 0) * 90ms); }
 .rv.rv-in .bars .bar i { scale: 1 1; }
 .bars li:nth-child(2) { --k: 1; } .bars li:nth-child(3) { --k: 2; } .bars li:nth-child(4) { --k: 3; }
-@media print { .rv, .rv-kids > * { opacity: 1 !important; translate: none !important; } .rv .bars .bar i { scale: 1 1 !important; } }
+@media print { .rv, .rv-kids > * { opacity: 1 !important; translate: none !important; scale: none !important; } .rv .bars .bar i { scale: 1 1 !important; } .band-head.rv h2, .lesson-head.rv h2 { clip-path: none !important; translate: none !important; } }
 
 /* Page-to-page transitions in browsers that support them: the header stays put, the page fades and lifts in */
 @view-transition { navigation: auto; }
@@ -1104,20 +1113,281 @@ details[open] > summary::before { rotate: 45deg; margin-bottom: 4px; }
 /* First paint: numbers and bars start where they are, they don't grow in */
 .np-boot .track .fill, .np-boot .progress > span, .np-boot .xp-meter i { transition: none !important; }
 
+/* ---------- Spring curves (made from a real spring's motion, so things settle with a little bounce) ---------- */
+:root {
+  --spring-soft: linear(0, 0.046, 0.158, 0.305, 0.463, 0.614, 0.749, 0.86, 0.947, 1.009, 1.05, 1.074, 1.083, 1.082, 1.074, 1.063, 1.05, 1.037, 1.025, 1.015, 1.007, 1.001, 0.997, 0.994, 0.993, 0.993, 0.994, 0.994, 0.995, 0.997, 0.998, 0.998, 0.999, 1);
+  --spring-bouncy: linear(0, 0.055, 0.192, 0.372, 0.564, 0.744, 0.897, 1.015, 1.097, 1.144, 1.162, 1.158, 1.139, 1.111, 1.08, 1.05, 1.023, 1.002, 0.987, 0.978, 0.974, 0.974, 0.976, 0.981, 0.986, 0.991, 0.995, 0.999, 1.001, 1.003, 1.004, 1.004, 1.004, 1.003, 1);
+  --note: #f2a65a;   /* sticky-note orange from the illustrations */
+}
+
+/* The guide's own scrolling turns the page's smooth scrolling off while it runs, so the two never fight */
+html.np-gliding { scroll-behavior: auto !important; }
+
+/* ---------- Reading meter along the bottom of the header ---------- */
+.scroll-meter { position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; pointer-events: none; overflow: hidden; }
+.scroll-meter i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .scroll-meter.by-css i { animation: meter-fill linear both; animation-timeline: scroll(root block); }
+}
+@keyframes meter-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Background music button: same chip as the sound button ---------- */
+.music-toggle svg { width: 19px; height: 19px; }
+
+/* ---------- "Scroll down" cue on the first screen ---------- */
+.scroll-cue {
+  position: fixed; left: 50%; bottom: 18px; z-index: 30; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink);
+  font-weight: 600; font-size: .92rem; text-decoration: none; box-shadow: 0 3px 0 var(--ink); white-space: nowrap;
+  translate: -50% 24px; opacity: 0; transition: translate 600ms var(--spring-bouncy), opacity var(--dur-2) var(--ease-out);
+}
+.scroll-cue.in { translate: -50% 0; opacity: 1; }
+.scroll-cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: cue-bob 1.6s var(--ease-out) 3; }
+.scroll-cue:hover { color: var(--ink); background: var(--tint); }
+@keyframes cue-bob { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+
+/* ---------- Living drawings: they lean toward the pointer and move a little on their own ---------- */
+.hero-art, .module-art, .head-art {
+  transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -10px), 0) rotate(calc(var(--mx, 0) * -1.2deg));
+  transition: transform 900ms var(--ease-out);
+}
+/* Each drawing comes alive for about 5 seconds when it scrolls into view (guide.js adds .amb-on), then rests,
+   so nothing on the page keeps moving on its own (WCAG 2.2.2) */
+.amb-on .home-q { animation: home-bob 2.4s ease-in-out 2; }
+.amb-on .home-art circle[cx="372"][cy="252"] { animation: amb-blink 2.2s steps(1, end) 2; }
+.amb-on .home-art circle[cx="392"][cy="252"] { animation: amb-blink 2.2s steps(1, end) .6s 2; }
+.amb-on .home-art g[clip-path] circle { animation: amb-twinkle 2.4s ease-in-out 1; }
+.amb-on .home-art g[clip-path] circle:nth-of-type(2) { animation-delay: .5s; } .amb-on .home-art g[clip-path] circle:nth-of-type(3) { animation-delay: 1s; }
+.amb-on .home-art g[clip-path] circle:nth-of-type(4) { animation-delay: 1.5s; } .amb-on .home-art g[clip-path] circle:nth-of-type(5) { animation-delay: 2s; }
+.amb-on .home-art path.home-pap[d^="M38 261"] { animation: amb-belt 2.2s linear 2; }
+.amb-on .m1-fly { animation: m1-bob 2.4s ease-in-out 2; }
+.module-art.amb-on > svg, .head-art.amb-on > svg, .lost-art.amb-on > svg { animation: amb-float 4.8s ease-in-out 1; }
+@keyframes amb-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes amb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes amb-belt { from { translate: 0 0; } to { translate: 48px 0; } }
+@keyframes amb-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+/* Scrolling away from the first screen: the drawing drifts up slower than the page and the words lift
+   and fade (only in browsers that can tie animations to scrolling) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* view(block 0px): measure from the true top of the screen, not from under the header (scroll padding),
+       so nothing has started to fade before the page is scrolled */
+    .hero-art, .module-art { animation: hero-drift linear both; animation-timeline: view(block 0px); animation-range: exit 0% exit 100%; }
+    .hero-copy, .module-hero-inner > div:first-child { animation: hero-lift linear both; animation-timeline: view(block 0px); animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes hero-drift { to { translate: 0 90px; } }
+@keyframes hero-lift { to { translate: 0 -40px; opacity: .15; } }
+
+/* ---------- Coach marks: a sticky note with a hand-drawn arrow ---------- */
+.has-coach { position: relative; }
+.coach {
+  position: absolute; z-index: 6; top: -20px; right: 18px; display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 2px;
+  pointer-events: none; opacity: 0; scale: .6; rotate: -10deg; transform-origin: 80% 50%;
+  transition: opacity var(--dur-2) var(--ease-out), scale 700ms var(--spring-bouncy), rotate 700ms var(--spring-bouncy), translate 450ms var(--ease-out);
+}
+.coach.in { opacity: 1; scale: 1; rotate: -3deg; }
+.coach.in .coach-note { animation: coach-wiggle 4s ease-in-out 1s 1; }
+.coach.out { opacity: 0; translate: 0 -14px; rotate: 6deg; scale: .9; transition-duration: 300ms; }
+.coach-note {
+  display: block; padding: 6px 12px; background: var(--note); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink); font-weight: 700; font-style: italic; font-size: .95rem; line-height: 1.25; white-space: nowrap;
+}
+.coach-arrow { width: 54px; height: 48px; margin-top: 14px; flex: none; overflow: visible; }
+.coach-arrow path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; }
+.coach.in .coach-arrow .a1 { transition: stroke-dashoffset 500ms var(--ease-out) 200ms; stroke-dashoffset: 0; }
+.coach.in .coach-arrow .a2 { transition: stroke-dashoffset 300ms var(--ease-out) 620ms; stroke-dashoffset: 0; }
+@keyframes coach-wiggle { 0%, 88%, 100% { rotate: 0deg; } 92% { rotate: -3deg; } 96% { rotate: 2deg; } }
+/* Under a button, pointing up at it (home page "Start here") */
+.coach[data-place="under"] { top: calc(100% + 4px); right: auto; left: 18px; flex-direction: row; align-items: flex-end; transform-origin: 10% 0; }
+.coach[data-place="under"] .coach-arrow { margin: 0 0 14px; }
+.coach[data-place="under"].in { rotate: 2deg; }
+.hero .actions-row { position: relative; }
+.hero .facts { margin-top: 84px; }
+/* Beside a button, pointing back at it ("Claim your 20 XP") */
+.coach[data-place="side"] { position: relative; top: auto; right: auto; flex-direction: row; align-items: center; transform-origin: 0 50%; }
+.coach[data-place="side"] .coach-arrow { width: 46px; height: 30px; margin: 0 2px 0 0; }
+.coach[data-place="side"].in { rotate: -2deg; }
+/* On the fruit chart: inside the chart's top corner */
+.coach-chart { top: 18px; right: 22px; }
+.coach-search { top: -26px; right: 22px; }
+@media (max-width: 520px) {
+  .coach { right: 10px; }
+  .coach-note { font-size: .88rem; padding: 5px 10px; }
+  .coach-arrow { width: 40px; height: 38px; }
+  .coach[data-place="side"] { flex-basis: 100%; }
+}
+
+/* Things to press next glow softly until pressed */
+.nudge { animation: nudge 2s var(--ease-out) 2; }
+/* The pulse is drawn with an outline, so it steps aside for the keyboard focus ring */
+.nudge:focus-visible { animation: none; }
+@keyframes nudge {
+  0% { outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 2px; }
+  70%, 100% { outline: 3px solid transparent; outline-offset: 12px; }
+}
+/* "Here it is": a ring ripples out twice when the guide arrives somewhere */
+.np-spot { animation: spot 900ms var(--ease-out) 2; }
+@keyframes spot {
+  0% { outline: 4px solid color-mix(in srgb, var(--accent) 85%, transparent); outline-offset: 0; }
+  100% { outline: 4px solid transparent; outline-offset: 22px; }
+}
+
+/* ---------- Home: the module to do next ---------- */
+.up-next {
+  display: inline-block; justify-self: start; align-self: start; margin-bottom: 4px; padding: 3px 10px; background: var(--note); border: 2px solid var(--ink);
+  border-radius: 6px; box-shadow: 2px 2px 0 var(--ink); font-weight: 700; font-style: italic; font-size: .88rem; rotate: -3deg;
+  animation: tag-in 700ms var(--spring-bouncy) both;
+}
+@keyframes tag-in { from { scale: .5; rotate: -14deg; opacity: 0; } }
+
+/* ---------- Module 1 activity: the steps checklist ---------- */
+.lesson > ol.mission { max-width: none; list-style: none; margin: 18px 0 20px; padding: 14px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px;
+  background: var(--paper); border: 2px solid var(--ink); counter-reset: m; }
+.lesson .mission li { display: flex; gap: 10px; align-items: flex-start; margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.35; transition: color var(--dur-2) ease; }
+.mission li b { display: block; font-weight: 600; color: var(--ink-2); font-size: .88rem; }
+.m-dot { counter-increment: m; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--rule-2); background: var(--paper);
+  display: inline-grid; place-items: center; font-weight: 700; font-size: .85rem; color: var(--ink-2); position: relative;
+  transition: background-color var(--dur-2) ease, border-color var(--dur-2) ease, color var(--dur-2) ease; }
+.m-dot::before { content: counter(m); }
+.mission li.now { color: var(--ink); font-weight: 600; }
+.mission li.now .m-dot { border-color: var(--accent); color: var(--accent); }
+.mission li.now .m-dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2.5px solid var(--accent); animation: ring-out 1.6s var(--ease-out) 3; }
+.mission li.done .m-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mission li.done .m-dot::before { content: ""; width: 12px; height: 7px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; rotate: -45deg; translate: 0 -2px; }
+.mission li.just .m-dot { animation: stamp var(--dur-2) var(--ease-pop); }
+@keyframes ring-out { from { scale: .8; opacity: 1; } to { scale: 1.35; opacity: 0; } }
+@media (max-width: 760px) { .lesson > ol.mission { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- The "Next step" card ---------- */
+.guide {
+  position: fixed; z-index: 45; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; max-width: min(460px, calc(100vw - 40px));
+  padding: 10px 10px 10px 12px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 5px 0 var(--ink);
+  translate: 0 calc(100% + 40px); opacity: 0; visibility: hidden;
+  transition: translate 650ms var(--spring-soft), opacity var(--dur-2) var(--ease-out), visibility 0s linear 650ms;
+}
+.guide.in { translate: 0 0; opacity: 1; visibility: visible; transition: translate 650ms var(--spring-soft), opacity var(--dur-2) var(--ease-out), visibility 0s; }
+.guide.swap .guide-text { animation: guide-swap 520ms var(--spring-soft); }
+@keyframes guide-swap { from { translate: 0 10px; opacity: 0; } }
+.guide-ring { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.guide-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.guide-ring circle { fill: none; stroke-width: 4.5; }
+.guide-ring .t { stroke: var(--rule); }
+.guide-ring .f { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 900ms var(--ease-out); }
+.guide-ring b { font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.guide-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.guide-k { font-size: .82rem; font-weight: 600; color: var(--ink-2); }
+.guide-t { font-weight: 600; color: var(--ink); }
+.guide .guide-go { flex: none; min-height: 40px; padding: 6px 14px; gap: 6px; font-size: .95rem; }
+.guide-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate 400ms var(--ease-pop); }
+.guide-go.up svg { rotate: 180deg; }
+.guide-go.away svg { rotate: -90deg; }
+.guide.in .guide-go svg { animation: go-bob 1.8s var(--ease-out) 1s 2; }
+@keyframes go-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 3px; } }
+.guide-go.away svg { animation-name: go-bob-x; }
+@keyframes go-bob-x { 0%, 100% { translate: 0 0; } 50% { translate: 3px 0; } }
+.guide-x { flex: none; align-self: flex-start; width: 30px; height: 30px; margin: -4px -4px 0 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; }
+.guide-x:hover { background: var(--tint); color: var(--ink); }
+.guide-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@media (max-width: 560px) {
+  .guide { left: 10px; right: 10px; bottom: 10px; max-width: none; gap: 10px; padding: 8px 8px 8px 10px; }
+  .guide-ring { width: 38px; height: 38px; }
+  .guide-k { font-size: .78rem; }
+  .guide-t { font-size: .92rem; }
+}
+/* In the module sidebar: part of the page, always shown, never covering the lesson */
+.steps .guide.docked {
+  position: static; translate: none; opacity: 1; visibility: visible; flex-wrap: wrap; gap: 10px 12px; max-width: none;
+  margin-top: 18px; padding: 12px; border-radius: 12px; box-shadow: 0 4px 0 var(--ink);
+}
+.steps .guide.docked .guide-text { flex: 1 1 0; }
+.steps .guide.docked .guide-go { flex: 1 1 100%; justify-content: center; }
+.steps .guide.docked .guide-x { display: none; }
+@media print { .guide, .scroll-cue, .scroll-meter, .coach, .mission { display: none !important; } }
+
+/* ---------- Scroll reveal, springier: blocks rise, grow a touch and settle with a small bounce ---------- */
+.rv { scale: .97; transition: opacity 500ms var(--ease-out), translate 900ms var(--spring-soft), scale 900ms var(--spring-soft); transition-delay: var(--rv-d, 0ms); translate: 0 32px; }
+.rv.rv-in { scale: 1; }
+.rv-kids > * { translate: 0 26px; transition: opacity 450ms var(--ease-out), translate 850ms var(--spring-soft); transition-delay: calc(var(--rv-d, 0ms) + var(--k, 0) * 80ms); }
+/* Big headings wipe up from behind an invisible line */
+.band-head.rv h2, .lesson-head.rv h2 { clip-path: inset(0 0 100% 0); translate: 0 .5em; transition: clip-path 700ms var(--ease-out) 80ms, translate 800ms var(--spring-soft) 80ms; }
+.band-head.rv-in h2, .lesson-head.rv-in h2 { clip-path: inset(-20% -5% -30% -5%); translate: none; }
+
+/* ---------- Playtest fixes ---------- */
+/* A block brought in at once by a jump link (app.js): no rise animation, so the jump lands right */
+.rv-snap, .rv-snap > *, .rv-snap h2 { transition: none !important; }
+.xp-meter i.snap { transition: none !important; }
+/* A note on its own line above an activity, so it never covers the question it points at */
+.coach[data-place="row"] { position: relative; top: auto; right: auto; display: flex; width: fit-content; max-width: 100%; margin: 0 18px -10px auto; z-index: 2; }
+/* "Claim your 20 XP" floats beside its button, so Undo and Next never slide when it goes */
+.coach[data-place="side"] { position: absolute; margin-top: -17px; }
+.coach[data-place="side"] .arr-up { display: none; }
+@media (max-width: 520px) {
+  .coach[data-place="row"] { margin-right: 8px; }
+  .coach[data-place="side"] { left: 14px !important; top: calc(100% + 2px) !important; margin-top: 0; align-items: flex-end; transform-origin: 10% 0; }
+  .coach[data-place="side"] .arr-left { display: none; }
+  .coach[data-place="side"] .arr-up { display: block; width: 40px; height: 38px; margin: 0 0 12px; }
+}
+/* Fruit sorter: the message sits right under the buttons; the two extra buttons share a row */
+.trainer-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.trainer .controls .trainer-more .btn { margin-bottom: 0; min-height: 46px; padding: 8px; font-size: .9rem; line-height: 1.15; }
+@media (min-width: 761px) { #trainMsg { min-height: 5.4em; } }
+@media (max-width: 760px) { .trainer .controls .trainer-more { grid-column: 1 / -1; margin-top: 0; } }
+/* AI or not: the reason sits under the item, beside the buttons */
+.sort-main { flex: 1 1 16em; min-width: 0; }
+.sort-main .sort-text { display: block; }
+.sort-item .why { display: block; flex-basis: auto; margin: 0; font-size: .88rem; line-height: 1.3; }
+@media (min-width: 561px) { .sort-item { min-height: 72px; } }
+.sort-item .why[hidden] { display: none; }
+/* Figure 3: the possible next tokens are buttons */
+.token-demo .tok-said, .token-demo .tok-choices { display: contents; }
+button.tok { font: inherit; font-weight: 600; color: inherit; cursor: pointer; transition: transform 320ms var(--ease-pop), background-color var(--dur-1) ease, border-color var(--dur-1) ease; }
+button.tok:hover { border-color: var(--ink); }
+button.tok:active { transform: scale(.95); transition-duration: 60ms; }
+button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(--ink); color: #fff; }
+.tok-new { border-color: var(--ink); background: var(--note); }
+.tok-new.pop { animation: np-pop 320ms var(--spring-bouncy) both; }
+.tok-out { min-height: 2.8em; margin: -6px 0 12px; font-size: .95rem; color: var(--ink-2); max-width: 40em; }
+/* Prompt Builder: jump back to a box from its note */
+.pb-fix { margin-top: 6px; font-weight: 600; }
+/* The floating Next step card steps out of the way while a phone page is moving */
+.guide.in.hush { translate: 0 calc(100% + 40px); opacity: 0; pointer-events: none; transition: translate 280ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s; }
+/* Pop-ups never cover the activity: bottom left beside the lesson on wide screens, at the bottom on phones */
+@media (min-width: 901px) and (min-height: 501px) {
+  body:has(.steps) .toast-stack { top: auto; right: auto; left: 16px; bottom: 20px; align-items: flex-start; }
+  body:has(.steps) .toast { max-width: 300px; animation-name: toast-up; }
+  body:has(.steps) .toast.out { animation-name: toast-down; }
+}
+@media (max-width: 560px) {
+  .toast-stack, body:has(.steps) .toast-stack { top: auto; bottom: 12px; }
+  .toast { animation-name: toast-up; }
+  .toast.out { animation-name: toast-down; }
+  body:has(.toast-stack .toast) .guide:not(.docked) { opacity: 0; pointer-events: none; }
+}
+@keyframes toast-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes toast-down { to { opacity: 0; transform: translateY(16px); } }
+@media print { .tok-out, .swipe-hint { display: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-property: color, background-color, border-color, opacity !important; transition-duration: var(--dur-1) !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .refs li:target, .lesson :target, .term:target, .flash { animation: flash 1.5s linear !important; }
   .toast, .celebrate[open], .confirm[open], .quiz-result, .toast-lv, .spot-score { animation: np-fade 150ms ease-out both !important; }
-  .rv, .rv-kids > * { opacity: 1 !important; translate: none !important; }
+  .rv, .rv-kids > * { opacity: 1 !important; translate: none !important; scale: none !important; }
+  .band-head.rv h2, .lesson-head.rv h2 { clip-path: none !important; translate: none !important; }
+  .coach { opacity: 1; scale: 1; rotate: 0deg; } .coach-arrow path { stroke-dashoffset: 0; }
+  .nudge { outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; }
+  .hero-art, .module-art, .head-art { transform: none; }
+  .scroll-meter { display: none; }
 }
 
 /* ---------- Print: only the certificate when printing from the dashboard ---------- */
 @media print {
   .site-header, .site-footer, .toast-stack, .skip-link, .no-print { display: none !important; }
   /* Lessons print as reading material: the controls and activities are left out */
-  .mark-row, .mark-hint, .check, #demo .trainer, form.quiz, .steps, .spot-actions, .np-live, .xp-float { display: none !important; }
+  .mark-row, .mark-hint, .check, #demo .trainer, form.quiz, .steps, .spot-actions, body > .np-live, .xp-float { display: none !important; }
   body { background: #fff; }
   body.print-cert > *:not(main), body.print-cert .page-head, body.print-cert .dash > *:not(.cert-section),
   body.print-cert .cert-section > *:not(.certificate) { display: none !important; }

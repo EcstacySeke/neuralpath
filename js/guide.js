@@ -412,7 +412,7 @@
       const enough = d.n0 >= d.min && d.n1 >= d.min, finished = d.tests >= d.need || (NP && NP.progress()[mod].demo);
       const now = finished ? "done" : !enough ? "add" : !d.trained ? "train" : "test";
       ol.querySelector(".m-n").textContent = Math.min(d.n0, d.min) + " of " + d.min + " blueberries, " + Math.min(d.n1, d.min) + " of " + d.min + " strawberries";
-      ol.querySelector(".m-t").textContent = d.tests + " of " + d.need + " done, guess each one first";
+      ol.querySelector(".m-t").textContent = finished ? "All " + d.need + " done" : d.tests + " of " + d.need + " done, guess each one first";
       const order = ["add", "train", "test"];
       $$("li", ol).forEach(function (li) {
         const s = li.getAttribute("data-s"), i = order.indexOf(s), at = now === "done" ? 3 : order.indexOf(now);
@@ -588,7 +588,9 @@
       const go = $(".guide.in .guide-go");
       const goal = go && $(".guide") && $(".guide")._goal;
       if (note) replay(note);
-      else if (go && !$(".guide.hush") && (go._pokes || 0) < MAX && onScreen(go) && !(goal && onScreen(goal))) replay(go);
+      // The card's button nods only when it leads somewhere new (Show me, Go), never as "Next part" while
+      // the student is still reading
+      else if (go && !$(".guide.hush") && (go._pokes || 0) < MAX && onScreen(go) && !(goal && onScreen(goal)) && go.textContent.trim() !== "Next part") replay(go);
       else return;
       t = setTimeout(poke, IDLE);    // still idle: the next guide on screen may nudge once too
     };
@@ -636,13 +638,14 @@
         if (/-l\d$/.test(a.id)) {
           if (s.lessons.indexOf(a.id) > -1) return;
           const i = Number(a.id.slice(-1));
-          const gate = $$(".check, #sorter-box, #spot", a).filter(function (g) { return !g.hasAttribute("data-passed"); })[0];
+          const gates = $$(".check, #sorter-box, #spot", a);
+          const gate = gates.filter(function (g) { return !g.hasAttribute("data-passed"); })[0];
           // The kicker counts steps, so the ring's "2/5" reads as steps done, never as a score
           const label = n + " of 5 steps done";
           const plans = [];
           // not reached yet: read it; reading it: do its check; check done: claim the XP
           plans.push({ key: a.id, k: label, t: "Read Lesson " + i + ": " + lessonName(a), s: "Read Lesson " + i, to: a, n: n });
-          if (gate) plans.push({ key: a.id + "-gate", k: label, t: "Lesson " + i + ": " + (gate.id === "sorter-box" ? "read on, then sort the 6 examples"
+          if (gate) plans.push({ key: a.id + "-gate" + gates.indexOf(gate), k: label, t: "Lesson " + i + ": " + (gate.id === "sorter-box" ? "read on, then sort the 6 examples"
             : gate.id === "spot" ? "read on, then find the 3 mistakes" : "read on, then answer the quick check"),
             s: "Lesson " + i + ": " + (gate.id === "sorter-box" ? "sort 6 examples" : gate.id === "spot" ? "find 3 mistakes" : "quick check"), to: gate, n: n });
           else plans.push({ key: a.id + "-mark", k: label, t: "Lesson " + i + ": mark it complete for 20 XP", s: "Lesson " + i + ": claim 20 XP", to: a.querySelector("[data-mark]"), center: true, n: n });
@@ -667,10 +670,10 @@
         }
         const nx = NP.next();
         if (nx) return { key: "next", k: "Module done!", t: "Next: Module " + nx.n + ", " + NP.modules[nx.m].title, s: "Next: Module " + nx.n, href: NP.modules[nx.m].url + "#" + nx.hash, n: 5 };
-        return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#certificate", n: 5 };
+        return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#cert-h", n: 5 };
       }
       const nx = NP.next(), pct = NP.overall();
-      if (!nx) return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#certificate", pct: 100 };
+      if (!nx) return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#cert-h", pct: 100 };
       const fresh = root.classList.contains("is-new");
       return { key: "c-" + nx.m + nx.hash, k: fresh ? "Your first step" : "Pick up where you left off",
                t: "Module " + nx.n + ": " + (nx.label === "Quiz" ? "the quiz" : nx.label === "Activity" ? "the activity" : nx.label),
@@ -719,7 +722,7 @@
     // already starts on screen moves up to the top. If one block fills the whole screen, the page moves down
     // by a screen with a little overlap instead. Once the lesson's check is in sight, the button goes there.
     function nextPart() {
-      if (!plan || !plan.to || !/-gate$/.test(plan.key)) return null;
+      if (!plan || !plan.to || !/-gate\d+$/.test(plan.key)) return null;
       const art = plan.to.closest("article.lesson"), vh = window.innerHeight;
       if (!art || plan.to.getBoundingClientRect().top < vh * 0.85) return null;
       const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 92;
@@ -779,5 +782,8 @@
     stripAway();
     lively();
   }
-  try { start(); } catch (e) { /* the guide is an extra: never break the page */ }
+  // Start after the activities have drawn themselves (checks.js and spot.js wait for DOMContentLoaded),
+  // so each arrow note can sit right above the first question
+  function go() { try { start(); } catch (e) { /* the guide is an extra: never break the page */ } }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();

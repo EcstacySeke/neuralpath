@@ -261,8 +261,12 @@
 
     if (!points.length) {
       ctx.textAlign = "center"; ctx.fillStyle = COLORS[current];
-      ctx.font = "700 " + Math.round(17 * s) + "px " + FONT;
-      ctx.fillText("Click or tap to add a " + NAMES[current], W / 2, H / 2);
+      // Shorter words and a smaller size when the long hint would not fit a narrow canvas
+      let msg = "Click or tap to add a " + NAMES[current], px = Math.round(17 * s);
+      ctx.font = "700 " + px + "px " + FONT;
+      if (ctx.measureText(msg).width > W - 24) { msg = "Tap to add a " + NAMES[current]; }
+      while (ctx.measureText(msg).width > W - 24 && px > 11) { px--; ctx.font = "700 " + px + "px " + FONT; }
+      ctx.fillText(msg, W / 2, H / 2);
       ctx.textAlign = "left";
     }
 

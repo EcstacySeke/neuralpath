@@ -447,7 +447,8 @@
     const mods = BADGES.filter(function (b) { return MODULES[b.id]; });
     d.innerHTML =
       '<div class="burst">' + badgeSVG(main, 130) + "</div>" +
-      '<h2 id="celebrate-title">' + (finale ? "Course complete" : main.name) + "</h2>" +
+      // "Course complete" only when every step is done; passing all 3 quizzes with a lesson left says so
+      '<h2 id="celebrate-title">' + (finale ? (overall(load()) >= 100 ? "Course complete" : "All 3 quizzes passed") : main.name) + "</h2>" +
       '<p id="celebrate-desc">Badge earned. ' + (finale ? main.name + ": " + main.done.charAt(0).toLowerCase() + main.done.slice(1) : main.done) + ".</p>" +
       (finale ? row(mods, "mods") + "<p>Your certificate is unlocked. Add your name on the dashboard to print it.</p>" : "") +
       (others.filter(function (b) { return !finale || !MODULES[b.id]; }).length
@@ -1165,13 +1166,25 @@
           if (described) described.removeAttribute("aria-describedby");
           if (target) { target.setAttribute("aria-describedby", hint.id); described = target; target.focus({ preventScroll: true }); }
           else announce(hint.textContent);
+          syncLock();
           return;
         }
         if (tooSoon(e)) return;
         clearHint();
         update(function (p) { p[mod].lessons.push(id); }, { name: "step", n: moduleSteps(load(), mod) + 1 });
       });
-      if (gates.length) document.addEventListener("np:check-passed", function (e) { if (gates.indexOf(e.detail) > -1) clearHint(); });
+      // Until its activities are passed, the button looks locked (dashed, muted) and says so to screen
+      // readers, but it still answers a click with the hint above
+      const syncLock = function () {
+        const locked = gates.some(function (g) { return !g.hasAttribute("data-passed"); }) && load()[mod].lessons.indexOf(btn.getAttribute("data-mark")) < 0;
+        btn.classList.toggle("is-locked", locked);
+        if (locked) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
+      };
+      if (gates.length) {
+        syncLock();
+        document.addEventListener("np:check-passed", function (e) { if (gates.indexOf(e.detail) > -1) { clearHint(); setTimeout(syncLock, 0); } });
+        document.addEventListener("np:progress", syncLock);
+      }
       undo.addEventListener("click", function (e) {
         if (tooSoon(e)) return;
         const id = btn.getAttribute("data-mark");

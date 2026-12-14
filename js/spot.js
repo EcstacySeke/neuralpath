@@ -109,7 +109,7 @@
     root.innerHTML =
       '<h3 class="spot-title" id="spot-title">Spot the hallucination</h3>' +
       '<p class="spot-intro">A student asked a chatbot for help with history homework. We planted ' + fakes +
-        " mistakes in its answer: 2 false claims and 1 fake source. Tap or click each sentence or source you think is wrong, then check your answers. Find all 3 to unlock Mark lesson complete.</p>" +
+        " mistakes in its answer: 2 false claims and 1 fake source. Tap or click each sentence or source you think is wrong, then check your answers. Find all 3, then answer the Check yourself questions below to unlock Mark lesson complete.</p>" +
       // A real form: "Check my answers" is its submit button, like the module quiz. (app.js gives every
       // other button a soft tap sound; submit buttons are left to play their own right or wrong sound.)
       '<form class="spot-form" novalidate>' +

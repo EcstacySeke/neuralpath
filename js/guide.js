@@ -373,6 +373,7 @@
     claimArrows();
     document.addEventListener("np:progress", claimArrows);
     document.addEventListener("np:check-passed", function () { setTimeout(claimArrows, 50); });
+    document.addEventListener("np:check-unpassed", function () { setTimeout(claimArrows, 50); });
   }
 
   // Once a lesson's check is passed, an arrow points at its "Mark lesson complete" button
@@ -551,7 +552,8 @@
   function stripAway() {
     const steps = $(".steps");
     if (!steps || !window.matchMedia) return;
-    const small = matchMedia("(max-width: 900px)");
+    // only where the header and strip are sticky (phones held sideways scroll them away with the page)
+    const small = matchMedia("(max-width: 900px) and (min-height: 501px)");
     let lastY = window.scrollY, run = 0;
     window.addEventListener("scroll", function () {
       const y = window.scrollY, dy = y - lastY;
@@ -602,7 +604,9 @@
   }
 
   function dock() {
-    if (!NP || !NP.progress || !(mod || page === "index" || page === "progress")) return;
+    // Module pages only: the home page has its Start or Continue button and the Up next tag, and the
+    // dashboard has its own Continue button, so a floating card there would only cover the page
+    if (!NP || !NP.progress || !mod) return;
     if (store("np-guide-off-" + page) === "1") return;
     const el = document.createElement("aside");
     el.className = "guide";
@@ -615,14 +619,27 @@
     // On wide screens a module page has a sidebar ("Your steps"): the card sits in it, under the steps,
     // where it never covers the lesson. Everywhere else it floats at the bottom of the screen.
     const side = mod ? $(".steps") : null;
-    const wide = window.matchMedia ? matchMedia("(min-width: 901px) and (min-height: 660px)") : null;
+    const wide = window.matchMedia ? matchMedia("(min-width: 901px)") : null;
+    // Docked only if the whole sidebar, card included, fits under the sticky header (a short laptop
+    // window may not have room); otherwise the card floats like on a phone.
     const place = function () {
-      const dock = !!(side && wide && wide.matches);
+      const main = $("main");
+      let dock = !!(side && wide && wide.matches);
+      if (dock) {
+        if (el.parentNode !== side) side.appendChild(el);
+        el.classList.add("docked");
+        const top = parseFloat(getComputedStyle(side).top) || 92;
+        if (top + side.getBoundingClientRect().height > window.innerHeight - 8) dock = false;
+      }
       el.classList.toggle("docked", dock);
-      (dock ? side : body).appendChild(el);
+      // Floating, it comes first in main, so it is near the start of the tab order (not after the footer)
+      if (!dock) { const host = main || body; if (el.parentNode !== host || host.firstChild !== el) host.insertBefore(el, host.firstChild); }
     };
     place();
-    if (wide && side) { if (wide.addEventListener) wide.addEventListener("change", function () { place(); paint(); }); else if (wide.addListener) wide.addListener(function () { place(); paint(); }); }
+    if (side) {
+      let placeT = 0;
+      window.addEventListener("resize", function () { clearTimeout(placeT); placeT = setTimeout(function () { place(); paint(); }, 120); });
+    }
     const ring = $(".guide-ring", el), kick = $(".guide-k", el), title = $(".guide-t", el), go = $(".guide-go", el);
     const hero = $(".hero, .module-hero, .page-head"), foot = $(".site-footer");
     let plan = null, key = "", heroIn = true, footIn = false;
@@ -696,17 +713,19 @@
         const first = !key;
         key = plan.key;
         if (!first && el.classList.contains("in")) { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
-        kick.textContent = plan.k;
         // a long title, and a short one that phones show instead (only one is ever displayed or read out)
         title.textContent = "";
         [["gt-long", plan.t], ["gt-short", plan.s || plan.t]].forEach(function (x) {
           const sp = document.createElement("span"); sp.className = x[0]; sp.textContent = x[1]; title.appendChild(sp);
         });
-        const frac = plan.pct !== undefined ? plan.pct / 100 : plan.n / 5;
-        $(".f", ring).style.strokeDashoffset = String(100 - frac * 100);
-        $("b", ring).textContent = plan.pct !== undefined ? plan.pct + "%" : plan.n + "/5";
         go.href = plan.href || "#" + (plan.to && plan.to.id ? plan.to.id : "");
       }
+      // The count and ring follow every change (a step marked or undone elsewhere keeps the same next step)
+      if (kick.textContent !== plan.k) kick.textContent = plan.k;
+      const frac = plan.pct !== undefined ? plan.pct / 100 : plan.n / 5, off = String(100 - frac * 100);
+      if ($(".f", ring).style.strokeDashoffset !== off) $(".f", ring).style.strokeDashoffset = off;
+      const ringText = plan.pct !== undefined ? plan.pct + "%" : plan.n + "/5";
+      if ($("b", ring).textContent !== ringText) $("b", ring).textContent = ringText;
       // While a lesson still has reading left before its check, the button moves one part at a time
       const part = nextPart();
       const word = plan.href ? "Go" : part ? "Next part" : "Show me";
@@ -763,8 +782,18 @@
     };
     window.addEventListener("scroll", function () { hush(); later(); }, { passive: true });
     window.addEventListener("resize", later);
-    ["np:progress", "np:trainer", "np:check-passed", "change", "click"].forEach(function (t) { document.addEventListener(t, later); });
+    // Never cover what has keyboard focus: if the focused control sits behind the floating card,
+    // the card steps aside until focus moves somewhere it doesn't cover
+    document.addEventListener("focusin", function (e) {
+      const t = e.target;
+      if (el.classList.contains("docked") || el.contains(t) || !t.getBoundingClientRect) { el.classList.remove("yield"); return; }
+      el.classList.remove("yield");
+      const r = t.getBoundingClientRect(), c = el.getBoundingClientRect();
+      if (el.classList.contains("in") && r.bottom > c.top - 8 && r.top < c.bottom && r.right > c.left && r.left < c.right) el.classList.add("yield");
+    });
+    ["np:progress", "np:trainer", "np:check-passed", "np:check-unpassed", "change", "click"].forEach(function (t) { document.addEventListener(t, later); });
     paint();
+    if (side) { place(); paint(); }   // measured again now the card has its text (and so its real height)
   }
 
   function start() {

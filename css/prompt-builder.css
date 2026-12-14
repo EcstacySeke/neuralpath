@@ -40,7 +40,9 @@
 /* ---------- Lesson 1: tool grid ---------- */
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 16px 0; }
 .tool-card { border-radius: var(--r-block); padding: 16px 16px 14px; background: var(--tint); }
-/* On phones the nine cards become one row to swipe through, instead of nine screens of scrolling */
+/* The newest kind of tool spans the whole row, dashed like other still-changing ideas on the site */
+.tool-card.wide { grid-column: 1 / -1; background: transparent; border: 2px dashed var(--rule-2); }
+/* On phones the ten cards become one row to swipe through, instead of ten screens of scrolling */
 .swipe-hint { display: none; }
 @media (max-width: 560px) {
   .swipe-hint { display: flex; align-items: center; gap: 6px; margin: 14px 0 -8px; font-size: .9rem; font-weight: 600; color: var(--ink-2); }

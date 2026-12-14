@@ -31,7 +31,7 @@
     { id: "m2", name: "Prompt Pro", how: "Pass the Module 2 quiz", done: "You passed the Module 2 quiz", color: "#b85c00", icon: "crisp" },
     { id: "m3", name: "Ethics Guardian", how: "Pass the Module 3 quiz", done: "You passed the Module 3 quiz", color: "#990f3d", icon: "scale" },
     { id: "perfect", name: "Perfect Score", how: "Get 5 out of 5 on any quiz", done: "You got 5 out of 5 on a quiz", color: "#f2a65a", icon: "score" },
-    { id: "all", name: "AI Explorer", how: "Earn all 3 module badges", done: "You earned all 3 module badges", color: "#1a1817", icon: "modules" }
+    { id: "all", name: "AI Explorer", how: "Finish all 15 steps", done: "You finished every lesson, activity, and quiz", color: "#1a1817", icon: "modules" }
   ];
 
   /* ---------- storage ---------- */
@@ -62,29 +62,44 @@
     }
     return p;
   }
-  // If the browser blocks storage, progress is kept in memory until the tab closes
+  // If the browser blocks saved data, progress falls back to this tab's session storage (kept until the
+  // tab closes, across pages and reloads), and only if that is blocked too, to memory (this page only)
   let memo = null;
   function readRaw() {
     if (memo !== null) return memo;
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try { return localStorage.getItem(KEY); }
+    catch (e) { try { return sessionStorage.getItem(KEY); } catch (e2) { return null; } }
   }
   function load() {
     try { return clean(JSON.parse(readRaw())); } catch (e) { return blank(); }
   }
   function save(p) {
     const s = JSON.stringify(p);
-    try { localStorage.setItem(KEY, s); memo = null; }
-    catch (e) {
-      if (memo === null) setTimeout(function () { toast("<div>This browser is blocking saved data, so your progress will last only until you close this tab.</div>", "", "storage"); }, 0);
-      memo = s;
-    }
+    try { localStorage.setItem(KEY, s); memo = null; return; } catch (e) { /* blocked or full */ }
+    let tab = false, warned = memo !== null;
+    try { sessionStorage.setItem(KEY, s); tab = true; memo = null; warned = warned || sessionStorage.getItem("neuralpath-warned") === "1"; sessionStorage.setItem("neuralpath-warned", "1"); }
+    catch (e) { memo = s; }
+    if (warned) return;
+    const msg = tab
+      ? "This browser is blocking saved data, so your progress will last only until you close this tab. To keep it, copy a progress code from your dashboard."
+      : "This browser is blocking saved data, so your progress will be lost when you leave or reload this page.";
+    setTimeout(function () { toast("<div>" + msg + "</div>", "", "storage"); }, 0);
   }
 
   // The dashboard remembers what it last showed (steps and XP) in this browser
   const SEEN_KEY = "neuralpath-dash-seen";
   let visitSeen = null;   // read once per page view, so loading a code on the dashboard does not change "since your last visit"
   function lastSeen() {
-    if (!visitSeen) { try { visitSeen = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) { visitSeen = {}; } }
+    if (!visitSeen) {
+      let v = null;
+      try { v = JSON.parse(localStorage.getItem(SEEN_KEY)); } catch (e) { v = null; }
+      // Saved data can be edited by hand or left by an older version: keep only the parts that have the right shape
+      visitSeen = v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      if (typeof visitSeen.xp !== "number" || !isFinite(visitSeen.xp)) visitSeen.xp = 0;
+      if (!Array.isArray(visitSeen.badges)) visitSeen.badges = [];
+      if (!visitSeen.segs || typeof visitSeen.segs !== "object") visitSeen.segs = {};
+      IDS.forEach(function (m) { if (!Array.isArray(visitSeen.segs[m])) delete visitSeen.segs[m]; });
+    }
     return visitSeen;
   }
   function saveSeen(p, xp, badges) {
@@ -170,7 +185,8 @@
   function hasBadge(p, id) {
     if (id === "first") return IDS.some(function (m) { return p[m].lessons.length > 0; });
     if (id === "perfect") return IDS.some(function (m) { return p[m].quiz === 5; });
-    if (id === "all") return IDS.every(function (m) { return p[m].quiz >= PASS; });
+    // The course badge (and the certificate) needs every lesson, activity, and quiz, not just the quizzes
+    if (id === "all") return IDS.every(function (m) { return moduleSteps(p, m) >= STEPS; });
     return p[id].quiz >= PASS;
   }
   function overall(p) {
@@ -307,6 +323,8 @@
     if (!stack) {
       stack = document.createElement("div");
       stack.className = "toast-stack";
+      stack.setAttribute("role", "region");            // a named landmark, so the messages are not loose page content
+      stack.setAttribute("aria-label", "Notifications");
       document.body.appendChild(stack);
     }
     return stack;
@@ -340,6 +358,8 @@
   function toast(html, kind, key) {
     const stack = toastStack();
     if (key) stack.querySelectorAll('.toast[data-key="' + key + '"]').forEach(function (old) { old.remove(); });
+    // The one-time "sound is on" note makes way for any real news (XP, a badge)
+    if (key !== "sound") stack.querySelectorAll('.toast[data-key="sound"]').forEach(function (old) { old.remove(); });
     const t = document.createElement("div");
     t.className = "toast" + (kind ? " " + kind : "");
     if (key) t.setAttribute("data-key", key);
@@ -358,9 +378,18 @@
     document.addEventListener("keydown", onKey);
     document.addEventListener("focusin", dodge);
     t.querySelector(".toast-close").addEventListener("click", close);
+    // A new toast never lands on the control that has focus (with a keyboard, or the button just tapped):
+    // if it would, the stack moves to the other edge of the screen until it is empty again.
+    if (!stack.querySelector(".toast:not(.out)")) stack.classList.remove("flip");
     stack.appendChild(t);
+    const f = document.activeElement;
+    if (f && f !== document.body && !stack.contains(f) && f.getBoundingClientRect) {
+      const a = f.getBoundingClientRect(), r = t.getBoundingClientRect();
+      if (a.bottom + 8 > r.top && a.top - 8 < r.bottom && a.right > r.left && a.left < r.right) stack.classList.add("flip");
+    }
     const said = t.querySelector("div");
-    announce(said ? said.textContent : t.textContent);
+    // innerText keeps a space where a <br> splits the lines ("Level 2" / "You earned...")
+    announce(((said || t).innerText || (said || t).textContent).replace(/\s+/g, " ").trim());
     const max = window.matchMedia && window.matchMedia("(max-width: 560px)").matches ? 1 : 2;
     const live = Array.prototype.filter.call(stack.querySelectorAll(".toast"), function (x) { return !x.classList.contains("out"); });
     live.slice(0, Math.max(0, live.length - max)).forEach(closeToast);
@@ -460,8 +489,9 @@
               : '<button type="button" class="btn" data-close>Keep learning</button><a class="btn secondary" href="progress.html">Open your dashboard</a>') +
       "</div>";
     d.querySelector("[data-close]").addEventListener("click", function () { d.close(); });
-    if (!d.open) { d.showModal(); d.dataset.opened = performance.now(); }
-    (d.querySelector(".actions .btn") || d.querySelector("[data-close]")).focus();
+    if (!d.open) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); d.dataset.opened = performance.now(); }
+    (d.querySelector(".actions .btn") || d.querySelector("[data-close]")).focus({ preventScroll: true });
+    d.scrollTop = 0;   // a short phone screen starts at the badge and title, not at the buttons
     sfx("badge");
     if (lvUp) setTimeout(function () { sfx("levelup"); }, 950);
     confetti();
@@ -839,7 +869,7 @@
       }).join("");
     }
 
-    // Certificate: unlocked when all module badges are earned
+    // Certificate: unlocked when all 15 steps are done
     const cert = document.querySelector("[data-cert]");
     if (cert) {
       const unlocked = hasBadge(p, "all");
@@ -927,17 +957,53 @@
     for (let i = n - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); const t = order[i]; order[i] = order[k]; order[k] = t; }
     return order;
   }
-  function initQuiz(m, questions) {
+  // Each module has a pool of about 10 questions. An attempt asks 5: the first attempt in a visit asks
+  // the core 5 (the first five in the pool), and every retake draws a new mix with at least one question
+  // from each lesson, leaving out the last attempt's questions where it can. Ruling out answers you got
+  // wrong last time doesn't work when the next attempt asks different questions.
+  function initQuiz(m, pool) {
     const form = document.querySelector("form.quiz");
     if (!form) return;
+    const QN = Math.min(5, pool.length);
+    const memo = { n: 0, prev: [] };
+    const sKey = "neuralpath-quiz-" + m;
+    // The tab's session storage keeps the count across reloads; the in-memory copy is only for browsers that
+    // block storage. If storage works and the record is gone (cleared), the next attempt starts fresh.
+    function readTries() {
+      try {
+        const raw = sessionStorage.getItem(sKey);
+        if (raw === null) return memo.saved ? { n: 0, prev: [] } : memo;
+        const v = JSON.parse(raw);
+        if (v && typeof v.n === "number" && Array.isArray(v.prev)) return v;
+        return { n: 0, prev: [] };
+      } catch (e) { return memo; }
+    }
+    function saveTries(v) { memo.n = v.n; memo.prev = v.prev; try { sessionStorage.setItem(sKey, JSON.stringify(v)); memo.saved = true; } catch (e) { memo.saved = false; } }
+    function draw(prev) {
+      const all = shuffled(pool.length);
+      const fresh = function (i) { return prev.indexOf(i) < 0; };
+      const byFresh = function (a, b) { return (fresh(a) ? 0 : 1) - (fresh(b) ? 0 : 1); };
+      const pick = [];
+      [1, 2, 3].forEach(function (L) {
+        const c = all.filter(function (i) { return Number(pool[i].lesson) === L; }).sort(byFresh);
+        if (c.length && pick.length < QN) pick.push(c[0]);
+      });
+      all.filter(function (i) { return pick.indexOf(i) < 0; }).sort(byFresh).forEach(function (i) { if (pick.length < QN) pick.push(i); });
+      // Lesson order, so the quiz walks through the module the way the lessons do
+      return pick.sort(function (a, b) { return Number(pool[a].lesson) - Number(pool[b].lesson); });
+    }
+    let ids = [], questions = [];
     // Tally timers, so a retake mid-reveal stops the sounds and marks of the old attempt
     let timers = [];
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
     // Options are shuffled on every attempt; each input keeps its original index as its value
     function build() {
+      const t = readTries();
+      ids = t.n === 0 ? pool.slice(0, QN).map(function (q, i) { return i; }) : draw(t.prev);
+      questions = ids.map(function (i) { return pool[i]; });
       form.classList.remove("graded");
       form.innerHTML = questions.map(function (q, i) {
-        return '<fieldset data-q="' + i + '"><legend>' + (i + 1) + ". " + q.q + "</legend>" +
+        return '<fieldset data-q="' + i + '" data-id="' + ids[i] + '"><legend>' + (i + 1) + ". " + q.q + "</legend>" +
           shuffled(q.options.length).map(function (j) {
             return '<label><input type="radio" name="q' + i + '" value="' + j + '" required><span>' + q.options[j] +
               '</span><span class="mark"></span></label>';
@@ -974,6 +1040,8 @@
         return { ok: ok, pick: pick ? Number(pick.value) : -1 };
       });
       const passed = score >= PASS;
+      const kept = load()[m].quiz >= PASS;   // passed before: the badge and best score are safe whatever this attempt scores
+      const t = readTries(); saveTries({ n: t.n + 1, prev: ids.slice() });
       questions.forEach(function (q, i) {
         const fs = form.querySelector('[data-q="' + i + '"]');
         const ok = marks[i].ok;
@@ -1004,7 +1072,8 @@
       const result = form.querySelector(".quiz-result");
       const near = !passed && score === PASS - 1;
       result.innerHTML = scoreRing(score, questions.length, passed) + '<div><p class="quiz-msg" tabindex="-1"><strong>You scored ' + score + " out of " + questions.length + ".</strong> " +
-        (passed ? "You passed and earned the badge." : near ? "One more right answer earns the badge. The options are shuffled each time you retake it."
+        (kept ? (passed ? "You passed again. Your badge and best score are saved." : "Your badge and best score are still saved. Check the questions marked wrong; each retake asks a new mix of questions.")
+          : passed ? "You passed and earned the badge." : near ? "One more right answer earns the badge. Each retake asks a new mix of questions."
           : "You need " + PASS + " right to earn the badge. Check the questions marked wrong, reread those lessons, then retake the quiz.") +
         '</p><ol class="tally" aria-hidden="true">' + marks.map(function () { return "<li></li>"; }).join("") + "</ol></div>";
       // The tally lights up one answer at a time: each right answer plays the next note of the module tune
@@ -1078,13 +1147,18 @@
     const hw = document.querySelector(".site-header .wrap"), hul = nav && nav.querySelector("ul");
     if (hw && "ResizeObserver" in window) {
       const root = document.documentElement;
+      const over = function () { return hw.scrollWidth > hw.clientWidth + 1; };
       const fit = function () {
-        if (window.innerWidth <= 1190) { root.classList.remove("nav-tight"); return; }
-        root.classList.remove("nav-tight");
-        if (hw.scrollWidth > hw.clientWidth + 1) root.classList.add("nav-tight");
+        root.classList.remove("nav-tight", "tools-tight", "logo-tight");
+        if (window.innerWidth > 1190 && over()) root.classList.add("nav-tight");
+        // Still too wide (large text on a small screen): the compact level chip and an icon-only menu button,
+        // and as a last step the brand word goes (it is still read out as the home link's name)
+        if (over()) root.classList.add("tools-tight");
+        if (over()) root.classList.add("logo-tight");
       };
       const ro = new ResizeObserver(fit);
       ro.observe(hw); if (hul) ro.observe(hul);
+      const tools = hw.querySelector(".header-tools"); if (tools) ro.observe(tools);   // text size changed while open
       fit();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     }
@@ -1096,7 +1170,7 @@
         nav.classList.toggle("open", open);
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         label.textContent = open ? "Close" : "Menu";
-        if (open && focusFirst) { const first = nav.querySelector("a"); if (first) first.focus(); }
+        if (open && focusFirst) { const first = nav.querySelector("a"); if (first) first.focus({ preventScroll: true }); }   // the menu is in the sticky header: no need to move the page
       };
       toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("open"), true); });
       nav.addEventListener("focusout", function (e) {
@@ -1130,7 +1204,7 @@
         const h = nextEl.querySelector("h2");
         const a = document.createElement("a");
         a.className = "btn next-link"; a.href = "#" + nextEl.id; a.hidden = true;
-        a.textContent = "Next: " + (h ? h.textContent : "the next section");
+        a.textContent = "Next: " + (h ? h.childNodes[0].textContent.trim() : "the next section");   // without the "50 XP" tag
         row.appendChild(a);
       }
       // Lesson XP is earned, not self-reported: the lesson's check questions (or the
@@ -1175,15 +1249,18 @@
       });
       // Until its activities are passed, the button looks locked (dashed, muted) and says so to screen
       // readers, but it still answers a click with the hint above
+      // A finished lesson's button stays aria-disabled too (it reads "Lesson complete" and does nothing)
       const syncLock = function () {
-        const locked = gates.some(function (g) { return !g.hasAttribute("data-passed"); }) && load()[mod].lessons.indexOf(btn.getAttribute("data-mark")) < 0;
+        const done = load()[mod].lessons.indexOf(btn.getAttribute("data-mark")) > -1;
+        const locked = !done && gates.some(function (g) { return !g.hasAttribute("data-passed"); });
         btn.classList.toggle("is-locked", locked);
-        if (locked) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
+        if (locked || done) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
       };
       if (gates.length) {
         syncLock();
         document.addEventListener("np:check-passed", function (e) { if (gates.indexOf(e.detail) > -1) { clearHint(); setTimeout(syncLock, 0); } });
         document.addEventListener("np:progress", syncLock);
+        document.addEventListener("np:check-unpassed", function (e) { if (gates.indexOf(e.detail) > -1) syncLock(); });
       }
       undo.addEventListener("click", function (e) {
         if (tooSoon(e)) return;
@@ -1196,6 +1273,26 @@
     document.querySelectorAll(".steps ol").forEach(function (ol) {
       const edge = function () { ol.classList.toggle("at-end", ol.scrollLeft + ol.clientWidth >= ol.scrollWidth - 4); };
       ol.addEventListener("scroll", edge, { passive: true }); window.addEventListener("resize", edge); edge();
+    });
+    // Keyboard focus inside a sideways-scrolling row (the step strip, the glossary filters, the About contents,
+    // the tool cards) brings the focused item fully into view, clear of the strip's faded right edge.
+    document.addEventListener("focusin", function (e) {
+      const el = e.target;
+      if (!el || !el.getBoundingClientRect || el === document.body) return;
+      let row = el.parentElement;
+      while (row && row !== document.body) {
+        if (row.scrollWidth > row.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(row).overflowX)) break;
+        row = row.parentElement;
+      }
+      if (!row || row === document.body) return;
+      const r = row.getBoundingClientRect(), a = el.getBoundingClientRect();
+      const fade = row.matches(".steps ol") && !row.classList.contains("at-end") ? row.clientWidth * 0.18 : 0;
+      const left = r.left + 8, right = r.right - fade - 8;
+      let dx = 0;
+      if (a.left < left || a.width > right - left) dx = a.left - left;
+      else if (a.right > right) dx = a.right - right;
+      if (Math.abs(dx) < 1) return;
+      if (row.scrollBy) row.scrollBy({ left: dx, behavior: REDUCED ? "auto" : "smooth" }); else row.scrollLeft += dx;
     });
     // Highlight the lesson you are reading in the step list
     const stepLinks = Array.prototype.slice.call(document.querySelectorAll(".steps a[href^='#'], .doc-toc a[href^='#']"));
@@ -1329,6 +1426,31 @@
       });
       window.addEventListener("npsoundchange", show);
     });
+    // Sound effects start on. The first time a visitor taps or presses something (and hears a sound),
+    // say so once, with a Mute button, so nobody is surprised in a quiet classroom.
+    (function soundTip() {
+      if (!window.NPSound || !window.NPSound.enabled() || !document.querySelector("[data-sound-toggle]")) return;
+      try { if (localStorage.getItem("neuralpath-sound") !== null) return; } catch (e) { return; }
+      function stop() { document.removeEventListener("pointerdown", first, true); document.removeEventListener("keydown", first, true); }
+      function first(e) {
+        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+        stop();
+        if (e.target.closest && e.target.closest("[data-sound-toggle]")) return;   // already found the switch
+        let waited = 0;
+        (function later() {
+          // Wait for any XP or badge message to finish first: a phone shows only one at a time
+          if (document.querySelector(".toast-stack .toast:not(.out)") && waited < 12) { waited++; setTimeout(later, 1000); return; }
+          let stored = false;
+          try { stored = localStorage.getItem("neuralpath-sound") !== null; localStorage.setItem("neuralpath-sound", window.NPSound.enabled() ? "on" : "off"); } catch (err) { return; }
+          if (stored || !window.NPSound.enabled()) return;
+          toast('<div><strong>Sound effects are on.</strong> The speaker button at the top turns them on and off.</div><button type="button" class="toast-act">Mute</button>', "", "sound");
+          const t = document.querySelector('.toast[data-key="sound"]'), b = t && t.querySelector(".toast-act");
+          if (b) b.addEventListener("click", function () { window.NPSound.setEnabled(false); t.querySelector(".toast-close").click(); });
+        })();
+      }
+      document.addEventListener("pointerdown", first, true);
+      document.addEventListener("keydown", first, true);
+    })();
     // Background music toggle (off until the student turns it on; the choice is saved in this browser)
     setAll("[data-music-toggle]", function (btn) {
       if (!window.NPSound || !window.NPSound.music || !(window.AudioContext || window.webkitAudioContext)) { btn.hidden = true; return; }
@@ -1516,4 +1638,6 @@
   // (the footer is the last element before the scripts, so if it exists the page above it is ready)
   if (document.querySelector(".site-footer") || document.readyState !== "loading") wire();
   else document.addEventListener("DOMContentLoaded", wire);
+  // Screen readers only follow a live region that was already on the page, so make it now, empty
+  if (document.body) liveLog(); else document.addEventListener("DOMContentLoaded", liveLog);
 })();

@@ -50,6 +50,7 @@
       </div>
     </div>
   </header>
+  <noscript><p class="noscript-note">JavaScript is off. The lessons and references still work, but quizzes, activities, XP, and badges need it.</p></noscript>
   <!--HEADER:end-->
 
   <main id="main">
@@ -191,7 +192,7 @@
 
         <section id="ai-use" aria-labelledby="ai-use-h">
           <h2 id="ai-use-h">AI use statement</h2>
-          <p>The 2027 &amp; 2028 Webmaster guidelines say that generative AI &ldquo;is permitted for this event&rdquo; and point to the General Rules section on using GenAI in competitive events, which asks entrants to document how they used it. We used Claude, an AI assistant made by Anthropic (2026), for most of the building work. Our full answers are in the <a href="docs/resources-and-ai-reflection.pdf">Resources and AI Reflection (PDF)</a>.</p>
+          <p>The 2027 &amp; 2028 Webmaster guidelines say that generative AI &ldquo;is permitted for this event&rdquo; and point to the General Rules section on using GenAI in competitive events, which asks entrants to document how they used it. We used Claude, an AI assistant made by Anthropic (2026), through Claude Code, Anthropic’s coding tool (n.d.), for most of the building work. Our full answers are in the <a href="docs/resources-and-ai-reflection.pdf">Resources and AI Reflection (PDF)</a>.</p>
           <h3>What Claude did</h3>
           <ul>
             <li>Wrote the HTML, CSS, and JavaScript, and the first drafts of the lesson text, quiz questions, and glossary.</li>
@@ -210,7 +211,7 @@
             <li>The first quiz drafts put most right answers in the same position, so a student could guess them. We shuffled the answers and stopped showing the correct choices after a failed try.</li>
             <li>The Prompt Builder gave high scores to nonsense prompts stuffed with keywords. We capped scores for prompts that do not read like a real request.</li>
             <li>Some colors failed contrast checks, and one script turned quote marks the wrong way. Automated tests caught both, and we fixed them.</li>
-            <li>One lesson gave 1944 as the year neural networks were first proposed, copied from a news article. The original paper is from 1943, so the lesson now says “the 1940s.” Every lesson fact links to a source below, so readers can check it too.</li>
+            <li>One lesson gave 1944 as the year neural networks were first proposed, copied from a news article. The original paper is from 1943, so the lesson now names that paper and cites it directly. Every lesson fact links to a source below, so readers can check it too.</li>
           </ul>
           <p>We are responsible for everything on the site. This follows the advice Module 3 gives: say how you used AI, check what it tells you, and cite it.</p>
         </section>
@@ -226,23 +227,25 @@
           <li>Brown, S. (2021, April 21). <em>Machine learning, explained</em>. MIT Sloan School of Management. <a href="https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained">https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained</a></li>
           <li>Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research, 81</em>, 77&ndash;91. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a></li>
           <li>Encyclopaedia Britannica. (n.d.). <em>Apollo 11</em>. In <em>Britannica</em>. Retrieved December 11, 2026, from <a href="https://www.britannica.com/topic/Apollo-11">https://www.britannica.com/topic/Apollo-11</a></li>
-          <li>Google for Developers. (n.d.). LLMs: What’s a large language model? In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></li>
-          <li>Google for Developers. (n.d.). Overfitting. In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/overfitting/overfitting">https://developers.google.com/machine-learning/crash-course/overfitting/overfitting</a></li>
           <li>Google. (2024). <em>Gemini for Google Workspace prompting guide 101: A quick-start handbook for effective prompts</em>. <a href="https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf">https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf</a></li>
+          <li>Google for Developers. (n.d.-a). LLMs: What’s a large language model? In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></li>
+          <li>Google for Developers. (n.d.-b). Overfitting. In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/overfitting/overfitting">https://developers.google.com/machine-learning/crash-course/overfitting/overfitting</a></li>
           <li>Hardesty, L. (2017, April 14). Explained: Neural networks. <em>MIT News</em>. <a href="https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414">https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414</a></li>
           <li>IBM. (n.d.). <em>What is the k-nearest neighbors (KNN) algorithm?</em> IBM Think. Retrieved December 11, 2026, from <a href="https://www.ibm.com/think/topics/knn">https://www.ibm.com/think/topics/knn</a></li>
           <li>Manning, C. (2020, September). <em>Artificial intelligence definitions</em>. Stanford Institute for Human-Centered Artificial Intelligence. <a href="https://hai-production.s3.amazonaws.com/files/2020-09/AI-Definitions-HAI.pdf">https://hai-production.s3.amazonaws.com/files/2020-09/AI-Definitions-HAI.pdf</a></li>
           <li>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/</a></li>
           <li>McAdoo, T., Denneny, S., &amp; Lee, C. (2025, September 9). <em>Citing generative AI in APA Style: Part 1&mdash;Reference formats</em>. APA Style Blog. <a href="https://apastyle.apa.org/blog/cite-generative-ai-references">https://apastyle.apa.org/blog/cite-generative-ai-references</a></li>
           <li>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. <em>AI Magazine, 27</em>(4), 12&ndash;14. <a href="https://ojs.aaai.org/index.php/aimagazine/article/view/1904">https://ojs.aaai.org/index.php/aimagazine/article/view/1904</a></li>
+          <li>McCulloch, W. S., &amp; Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. <em>The Bulletin of Mathematical Biophysics, 5</em>(4), 115&ndash;133. <a href="https://doi.org/10.1007/BF02478259">https://doi.org/10.1007/BF02478259</a></li>
           <li>MLA Style Center. (2025, August 13). <em>How do I cite generative AI in MLA style? (Updated and revised)</em>. Modern Language Association. <a href="https://style.mla.org/citing-generative-ai-updated-revised/">https://style.mla.org/citing-generative-ai-updated-revised/</a></li>
           <li>National Aeronautics and Space Administration. (n.d.). <em>Apollo 11</em>. Retrieved December 11, 2026, from <a href="https://www.nasa.gov/mission/apollo-11/">https://www.nasa.gov/mission/apollo-11/</a></li>
           <li>National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a></li>
-          <li>OpenAI. (n.d.). <em>Best practices for prompt engineering with the OpenAI API</em>. OpenAI Help Center. Retrieved December 11, 2026, from <a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api</a></li>
-          <li>OpenAI. (n.d.). <em>How your data is used to improve model performance</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/">https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/</a></li>
-          <li>OpenAI. (n.d.). <em>Terms of use</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/terms-of-use/">https://openai.com/policies/terms-of-use/</a></li>
+          <li>OpenAI. (n.d.-a). <em>Best practices for prompt engineering with the OpenAI API</em>. OpenAI Help Center. Retrieved December 11, 2026, from <a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api</a></li>
+          <li>OpenAI. (n.d.-b). <em>How your data is used to improve model performance</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/">https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/</a></li>
+          <li>OpenAI. (n.d.-c). <em>Terms of use</em>. Retrieved December 11, 2026, from <a href="https://openai.com/policies/terms-of-use/">https://openai.com/policies/terms-of-use/</a></li>
           <li>OpenAI. (2025, September 5). <em>Why language models hallucinate</em>. <a href="https://openai.com/index/why-language-models-hallucinate/">https://openai.com/index/why-language-models-hallucinate/</a></li>
-          <li>Pew Research Center. (2025, January 15). <em>About a quarter of U.S. teens have used ChatGPT for schoolwork &ndash; double the share in 2023</em>. <a href="https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/">https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/</a></li>
+          <li>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., &amp; Lowe, R. (2022). <em>Training language models to follow instructions with human feedback</em> (arXiv:2203.02155). arXiv. <a href="https://doi.org/10.48550/arXiv.2203.02155">https://doi.org/10.48550/arXiv.2203.02155</a></li>
+          <li id="ref-pew">Pew Research Center. (2025, January 15). <em>About a quarter of U.S. teens have used ChatGPT for schoolwork &ndash; double the share in 2023</em>. <a href="https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/">https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/</a></li>
           <li>Raji, I. D., &amp; Buolamwini, J. (2019). Actionable auditing: Investigating the impact of publicly naming biased performance results of commercial AI products. In <em>Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society</em> (pp. 429&ndash;435). Association for Computing Machinery. <a href="https://doi.org/10.1145/3306618.3314244">https://doi.org/10.1145/3306618.3314244</a></li>
           <li>TAKE IT DOWN Act, Pub. L. No. 119-12, 139 Stat. 55 (2025). <a href="https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.htm">https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.htm</a></li>
           <li>Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. <em>Scientific Reports, 13</em>, Article 14045. <a href="https://doi.org/10.1038/s41598-023-41032-5">https://doi.org/10.1038/s41598-023-41032-5</a></li>
@@ -250,6 +253,7 @@
         </ul>
         <h3>AI assistance</h3>
         <ul class="sources">
+          <li>Anthropic. (n.d.). <em>Claude Code</em> [Computer software]. Retrieved December 14, 2026, from <a href="https://claude.com/claude-code">https://claude.com/claude-code</a></li>
           <li>Anthropic. (2026). <em>Claude</em> [Large language model]. <a href="https://claude.ai">https://claude.ai</a></li>
         </ul>
         <h3>Design and accessibility</h3>

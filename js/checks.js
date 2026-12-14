@@ -14,7 +14,7 @@
         a: 1, n: ["That’s how a regular program works. Machine learning gets its rules another way.", "", "Settings change how an app behaves, but they don’t teach it anything."], why: "In machine learning, the computer finds its own rules from lots of examples, while a regular program follows rules a person wrote." },
       { q: "Face unlock and spam filters are examples of which type of AI?",
         o: ["General AI (AGI)", "Generative AI", "Narrow AI"],
-        a: 2, n: ["General AI would handle any task a person can, and it doesn’t exist yet.", "Generative AI makes new text or images. These tools don’t create anything.", ""], why: "Narrow AI is built to do one specific job very well, and most of the AI you use every day is narrow AI." }
+        a: 2, n: ["General AI would handle any task a person can, and most experts say it isn’t here yet.", "Generative AI makes new text or images. These tools don’t create anything.", ""], why: "Narrow AI is built to do one specific job very well, and most of the AI you use every day is narrow AI." }
     ],
     "m1-l2": [
       { q: "In a spam filter, what is the label for each email?",
@@ -121,7 +121,11 @@
           if (right.size === questions.length) {
             slot.setAttribute("data-passed", "");
             document.dispatchEvent(new CustomEvent("np:check-passed", { detail: slot }));
-          } else slot.removeAttribute("data-passed");
+          } else if (slot.hasAttribute("data-passed")) {
+            // A right answer changed to a wrong one: the lesson's button locks again
+            slot.removeAttribute("data-passed");
+            document.dispatchEvent(new CustomEvent("np:check-unpassed", { detail: slot }));
+          }
           if (window.NP && NP.answer) NP.answer(ok, b); else if (window.NP && NP.sfx) NP.sfx(ok ? "correct" : "wrong");
         });
         opts.appendChild(b);

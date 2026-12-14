@@ -69,11 +69,32 @@
     // The message sits right under the buttons, so it is normally in view. Only if it is completely out of
     // sight is the page moved, and then as little as possible, so the chart does not slide away.
     if (text) {
-      const r = msg.getBoundingClientRect();
-      if (r.top >= window.innerHeight || r.bottom <= 70) {
+      const r = msg.getBoundingClientRect(), bar = bars(r);
+      if (r.top >= window.innerHeight) {
         msg.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+      } else if (r.top < bar.now + 8) {
+        // Partly or wholly under the sticky header (as after adding with the sliders). Scrolling up brings
+        // the phone step strip back, so the message lands below where the strip will be.
+        window.scrollBy({ top: r.top - bar.up - 8, behavior: reducedMotion() ? "auto" : "smooth" });
       }
     }
+  }
+  // Where the sticky bars over a box end: now = what covers it at this moment; up = after scrolling up,
+  // when the phone step strip slides back in under the header; down = after scrolling down, when it slides away.
+  function bars(box) {
+    const head = document.querySelector(".site-header"), steps = document.querySelector(".steps");
+    const h = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+    const out = { now: h, up: h, down: h };
+    if (steps && /sticky|fixed/.test(getComputedStyle(steps).position)) {
+      const b = steps.getBoundingClientRect();
+      if (b.left < box.right && b.right > box.left && b.top < 140) {
+        const away = document.documentElement.classList.contains("strip-away");
+        if (!away) out.now = Math.max(h, b.bottom);
+        out.up = Math.max(h, h + b.height);
+        out.down = window.matchMedia("(max-width: 900px) and (min-height: 501px)").matches ? h : out.now;
+      }
+    }
+    return out;
   }
 
   function neighbors(x, y, list) {
@@ -331,12 +352,12 @@
       acc.textContent = "Accuracy check: " + pct + "%. The AI hid each example and guessed it from the rest. " +
         (pct === 100 ? "Perfect: it got every one right." : pct >= 85 ? "Great: it got almost all of them right."
           : pct >= 60 ? "OK: a few got mixed up."
-          : "That’s low: some fruits sit in the other fruit’s area, so the AI mixes them up. Click those fruits to remove them, then retrain.");
+          : "That’s low: some fruits sit in the other fruit’s area, so the AI mixes them up. Tap or click those fruits to remove them, then retrain.");
     } else {
       acc.textContent = "";
       accuracy = null;
     }
-    canvas.setAttribute("aria-label", "Training chart with " + n0 + " blueberries and " + n1 + " strawberries." +
+    canvas.setAttribute("aria-label", "Training chart with " + countText(n0, 0) + " and " + countText(n1, 1) + "." +
       (trained ? " Trained: shaded areas show what the AI guesses for each size and sweetness." : " Not trained yet."));
     buildRegions();
     draw();
@@ -513,15 +534,32 @@
     const x = Math.random() * 0.9 + 0.05, y = Math.random() * 0.9 + 0.05;
     mystery = { x: x, y: y, c: predict(x, y), revealed: !predictBox };
     if (!predictBox) { reveal_(null); return; }
-    say("A mystery fruit appeared (the black square). Look at the examples closest to it: what will your AI call it?");
+    say("A mystery fruit appeared (the black square) at size " + level10(x) + " and sweetness " + level10(y) + ". Look at the examples closest to it: what will your AI call it?");
     if (NP.sfx) NP.sfx("tap");
     pop();
     stage();
     if (first) first.focus({ preventScroll: true });
+    showChart();
   });
+
+  // On phones the guess buttons sit right under the chart. If the chart or the buttons are off screen,
+  // bring the chart's top just under the header so the mystery fruit and the question are both in view.
+  function showChart() {
+    const c = canvas.getBoundingClientRect(), b = predictBox && !predictBox.hidden ? predictBox.getBoundingClientRect() : c;
+    const bar = bars(c), bottom = window.innerHeight - 8;
+    if (c.top >= bar.now + 8 && b.bottom <= bottom) return;
+    // Line the chart's top up under the header (and the step strip, which hides on the way down and returns
+    // on the way up). If the guess buttons would still be below the screen, move on until they fit:
+    // they are what the student needs next.
+    const fit = function (top) { let d = c.top - top; if (b.bottom - d > bottom) d = b.bottom - bottom; return d; };
+    let dy = fit(bar.down + 8);
+    if (dy < 0) dy = fit(bar.up + 8);
+    window.scrollBy({ top: dy, behavior: reducedMotion() ? "auto" : "smooth" });
+  }
 
   function reveal_(guess) {
     mystery.revealed = true;
+    if (predictBox) predictBox.hidden = true;   // before say(), so the answer is measured where it will really sit
     tests++;
     const c = mystery.c;
     const votes = neighbors(mystery.x, mystery.y).filter(function (n) { return n.c === c; }).length;
@@ -534,13 +572,14 @@
     // Garbage in, garbage out: a finished activity with messy data says so
     const messy = tests === TESTS_NEEDED && accuracy !== null && accuracy < 60
       ? " Your accuracy is low, though. Remove the mixed-up fruits and retrain to see it improve." : "";
-    say(lead + progress + messy, tests === TESTS_NEEDED || guess === c ? "good" : "");
+    // A wrong guess stays neutral even when it finishes the activity; the words say it is complete
+    say(lead + progress + messy, guess === c || (guess === null && tests === TESTS_NEEDED) ? "good" : "");
     // The model "answers" with a chirp: low for blueberry, high for strawberry
     if (NP.sfx) NP.sfx("chirp", { kind: NAMES[c] });
     if (guess === c && NP.sfx) setTimeout(function () { NP.sfx("correct", { n: 1 }); }, 220);
     pop();
     stage();
-    if (tests === TESTS_NEEDED) NP.completeDemo("m1", 380);
+    if (tests >= TESTS_NEEDED) NP.completeDemo("m1", 380);   // also after a reset in another tab (repeat calls are ignored)
   }
 
   if (predictBox) predictBox.querySelectorAll("button").forEach(function (b) {
@@ -575,9 +614,11 @@
   sampleBtn.addEventListener("click", function () {
     const undo = keepForUndo(sampleBtn);
     points = [];
+    // Gram for gram, blueberries have about twice the sugar of strawberries (USDA FoodData Central),
+    // so the small fruit sits higher on the sweetness axis.
     for (let i = 0; i < 9; i++) {
-      points.push({ x: 0.12 + Math.random() * 0.3, y: 0.2 + Math.random() * 0.35, c: 0 });  // small, less sweet
-      points.push({ x: 0.5 + Math.random() * 0.38, y: 0.45 + Math.random() * 0.45, c: 1 }); // bigger, sweeter
+      points.push({ x: 0.12 + Math.random() * 0.3, y: 0.5 + Math.random() * 0.4, c: 0 });   // small, sweeter
+      points.push({ x: 0.5 + Math.random() * 0.38, y: 0.12 + Math.random() * 0.4, c: 1 }); // bigger, less sweet
     }
     trained = false; mystery = null;
     say("Example data loaded: 9 blueberries and 9 strawberries. Press " + (everTrained ? "Retrain" : "Train") + ".", null, undo);

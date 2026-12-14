@@ -79,6 +79,22 @@
       answer: 0, lesson: 3, hint: "Pick the one that shares nothing private about you or anyone else.", why: "Ask about topics, not personal information about you or anyone else." },
     { q: "Your teacher allows AI for an assignment and you used it. What is the honest thing to do?",
       options: ["Nothing, since AI was allowed for this assignment", "Say how you used it, and cite any AI text you use", "Reword the AI text so you don’t need to cite it", "Mention it only if your teacher asks about it"],
-      answer: 1, lesson: 3, hint: "Being allowed to use AI and being open about using it are two different things.", why: "Being allowed to use AI doesn’t mean hiding it. Write a short AI use statement, and cite AI text the same way you cite any other source." }
+      answer: 1, lesson: 3, hint: "Being allowed to use AI and being open about using it are two different things.", why: "Being allowed to use AI doesn’t mean hiding it. Write a short AI use statement, and cite AI text the same way you cite any other source." },
+    // The pool: retakes draw from all of these
+    { q: "Which is a good way to reduce bias in an AI system?",
+      options: ["Train it only on the data that is easiest to collect", "Test how well it works for each group of people", "Keep its results hidden from the people it affects", "Let it decide with no person checking its work"],
+      answer: 1, lesson: 1, hint: "Lesson 1 listed ways that catch uneven results before they hurt anyone.", why: "Diverse data, testing for each group, and human oversight all help reduce bias. Testing each group shows whether the system works worse for some people." },
+    { q: "A face-unlock system learned from photos where 85% of the people were from Group A and 15% were from Group B. What is most likely?",
+      options: ["It works about equally well for both groups", "It works better for Group B, since that data is newer", "It works better for Group A, the group it saw most", "It refuses to unlock for anyone in Group B"],
+      answer: 2, lesson: 1, hint: "A model learns most about the examples it sees most.", why: "When one group fills most of the training data, the system usually works best for that group and makes more mistakes for the others, like in the Gender Shades study." },
+    { q: "What happened to the lawyers in the real case from Lesson 2?",
+      options: ["They won the case because the chatbot was right", "They were praised for using AI to work faster", "Nothing, because nobody checked the cases", "They were fined for citing cases a chatbot made up"],
+      answer: 3, lesson: 2, hint: "The court checked the cases the lawyers cited.", why: "The lawyers cited court cases that a chatbot made up, and a judge fined them. Trusting a hallucination without checking it can cause real harm." },
+    { q: "What is a deepfake?",
+      options: ["A realistic fake photo, video, or voice made with AI", "A chatbot answer that includes a made-up fact", "A password that is very hard for AI to guess", "A news story that hasn’t been fact-checked yet"],
+      answer: 0, lesson: 3, hint: "Lesson 3 separates fake media from made-up facts.", why: "A deepfake is a realistic fake photo, video, or voice recording made with AI. A made-up fact in a chatbot answer is a hallucination." },
+    { q: "A friend wants to make a funny AI video of a classmate saying things they never said. What should you tell them?",
+      options: ["It’s fine if they only share it in a group chat", "Don’t make it: never make deepfakes of real people", "It’s fine as long as they label it as a joke", "Ask the AI tool whether the video is allowed"],
+      answer: 1, lesson: 3, hint: "Think about the classmate, not the tool.", why: "A fake video of a real person can hurt them and spread beyond a group chat. Never make deepfakes of real people, even as a joke." }
   ]);
 })();

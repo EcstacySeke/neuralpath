@@ -54,11 +54,14 @@ body[data-module="m3"] { --accent: var(--m3); --accent-t: var(--m3-t); --accent-
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+/* The sticky header and step strip are always on screen. Without this, the 92px padding above makes the
+   browser scroll the page whenever one of their links or buttons gets keyboard focus. */
+.site-header *, .steps * { scroll-margin-top: -200px; }
 @media (max-width: 900px) { html { scroll-padding-top: 136px; } }
 body {
   margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
   min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
-  font-family: "Libre Franklin", Arial, sans-serif; font-size: 17px; line-height: 1.6;
+  font-family: "Libre Franklin", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6;
   font-feature-settings: "kern", "liga"; text-rendering: optimizeLegibility;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -113,8 +116,10 @@ html:has(dialog[open]) { overflow: hidden; }
   transition: background-size var(--dur-1) var(--ease-out), color var(--dur-1) ease;
 }
 @media (hover: hover) and (pointer: fine) { .site-nav a:hover { color: var(--ink); background-size: calc(100% - 2 * var(--pad)) 2px; } }
-@media (min-width: 1321px) { .site-nav a { --pad: 6px; font-size: .95rem; } .site-nav { margin-left: 12px; } .xp-meter { width: 30px; } .site-header .wrap { gap: 10px; } }
-@media (min-width: 1191px) and (max-width: 1320px) {
+/* Wide screens: the same tight spacing, plus the small XP meter, which fits from 1345px up without
+   pushing past the page's right edge */
+@media (min-width: 1345px) { .site-nav a { --pad: 5px; font-size: .92rem; } .site-nav { margin-left: 6px; } .xp-meter { width: 30px; } .site-header .wrap { gap: 8px; } }
+@media (min-width: 1191px) and (max-width: 1344px) {
   /* Tighter spacing keeps every link, Home included, on one line down to 1240px; below that the Menu button takes over */
   .site-nav { margin-left: 6px; }
   .site-nav a { --pad: 5px; font-size: .92rem; }
@@ -169,7 +174,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .nav-tight .site-nav ul { flex-direction: column; padding: 8px max(20px, 4vw) 16px; }
 .nav-tight .site-nav a { --pad: 12px; font-size: 1.1rem; padding: 12px; }
 .nav-tight .site-nav a[aria-current="page"] { background: var(--bg); text-decoration: none; }
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .xp-meter { display: none; }
   .xp-pill { display: inline-grid; gap: 0; padding: 4px 12px; line-height: 1.1; text-align: center; }
   .xp-pill .xp-lv { font-size: .82rem; }
@@ -181,6 +186,16 @@ html:has(dialog[open]) { overflow: hidden; }
   .sound-toggle { border-color: transparent; background: none; }
   .site-header .wrap { gap: 8px; }
 }
+/* The same compact header at any width when large text would push the buttons off screen (set by app.js) */
+.tools-tight .xp-meter { display: none; }
+.tools-tight .xp-pill { display: inline-grid; gap: 0; padding: 4px 10px; line-height: 1.1; text-align: center; }
+.tools-tight .xp-pill .xp-lv { font-size: .82rem; }
+.tools-tight .xp-pill .xp-num { font-size: .78rem; min-width: 0; text-align: center; }
+.tools-tight .nav-toggle .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tools-tight .nav-toggle { width: 42px; padding: 0; justify-content: center; }
+.tools-tight .sound-toggle { border-color: transparent; background: none; }
+.tools-tight .site-header .wrap, .tools-tight .header-tools { gap: 4px; }
+.logo-tight .logo-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Smallest phones (iPhone SE, folded phones): keep all four controls on screen.
    The brand word is hidden from view but still read out as the home link's name. */
 @media (max-width: 380px) {
@@ -193,6 +208,15 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 359px) {
   .logo-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Without JavaScript (boot.js never marks the page), the links sit in the header and the buttons that need scripts hide */
+html:not(.is-new):not(.has-progress) .site-header .wrap { flex-wrap: wrap; }
+html:not(.is-new):not(.has-progress) .site-nav { display: block; position: static; order: 3; width: 100%; margin: 0; border: 0; animation: none; }
+html:not(.is-new):not(.has-progress) .site-nav ul { flex-direction: row; flex-wrap: wrap; padding: 0 0 8px; }
+html:not(.is-new):not(.has-progress) .site-nav a { padding: 8px; font-size: 1rem; }
+html:not(.is-new):not(.has-progress) .nav-toggle, html:not(.is-new):not(.has-progress) [data-sound-toggle], html:not(.is-new):not(.has-progress) [data-music-toggle] { display: none !important; }
+html:not(.is-new):not(.has-progress) .site-nav { background: transparent; }
+.noscript-note { margin: 0; padding: 10px max(20px, 4vw); background: var(--ink); color: #fff; font-size: .95rem; font-weight: 600; }
 
 /* ---------- Buttons: they press down like real keys ---------- */
 .btn {
@@ -314,15 +338,21 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .track .fill { position: absolute; inset: 0; background: var(--claret); border-radius: 99px; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0 round 99px); transition: clip-path var(--dur-3) var(--ease-out); }
 .track .tick { position: absolute; top: 50%; left: var(--x); transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 3px solid var(--claret); }
 .track .tick.reached { background: var(--claret); }
-.track-labels { position: relative; height: 48px; margin: 0 8px 24px; font-size: .85rem; }
+.track-labels { position: relative; height: 3.6em; margin: 0 8px 24px; font-size: .85rem; }
 .track-labels span { position: absolute; left: var(--x); top: 8px; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.25; }
 .track-labels span:first-child { transform: none; text-align: left; }
 .track-labels b { display: block; }
 .track .you { position: absolute; left: clamp(28px, var(--p, 0%), calc(100% - 28px)); bottom: 16px; transform: translateX(-50%); font-size: .82rem; font-weight: 600; color: var(--claret); white-space: nowrap; }
-/* In narrow boxes the labels take two rows so neighbors never collide */
-@container (max-width: 620px) {
-  .track-labels { height: 86px; }
-  .track-labels span:nth-child(even) { top: 46px; }
+/* In narrow boxes (measured in text widths, so larger browser text counts) the labels take two rows
+   so neighbors never collide */
+@container (max-width: 37em) {
+  .track-labels { height: 6.4em; }
+  .track-labels span:nth-child(even) { top: 3.4em; }
+}
+/* Browsers without container queries get the two-row labels, which fit at any width */
+@supports not (container-type: inline-size) {
+  .track-labels { height: 6.4em; }
+  .track-labels span:nth-child(even) { top: 3.4em; }
 }
 
 /* ---------- Progress meters (one ratio per row; fill + lighter track of the same hue) ---------- */
@@ -357,7 +387,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .page-head h1 { margin-bottom: 10px; }
 .page-head .lead { margin: 0; color: var(--ink); }
 .crumbs { font-size: .95rem; margin: 0 0 16px; color: var(--ink-2); }
-.crumbs a { color: var(--ink); }
+.crumbs a { color: var(--ink); display: inline-block; padding-block: 3px; }
 
 /* ---------- Module pages ---------- */
 .module-hero { padding: clamp(28px, 4vw, 52px) 0 clamp(20px, 3vw, 36px); }
@@ -471,17 +501,16 @@ figure.loop img { width: 100%; height: auto; }
   .fig > svg.art-sm { display: block; }
 }
 
-.type-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 16px 0 24px; }
+/* Columns are sized in text widths, so larger browser text gets fewer, wider cards instead of overflowing */
+.type-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21em), 1fr)); gap: 20px 28px; margin: 16px 0 24px; }
 .type-axis { margin: 0 0 10px; font-weight: 600; font-size: .95rem; color: var(--ink); }
-.type-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.type-card { background: var(--paper); border-top: 4px solid var(--accent); padding: 16px; }
+.type-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr)); gap: 12px; }
+.type-card { background: var(--paper); border-top: 4px solid var(--accent); padding: 16px; overflow-wrap: break-word; min-width: 0; }
 .type-card svg { display: none; }
 .type-card h4 { margin: 0 0 4px; }
 .type-card p { margin: 0; font-size: .93rem; color: var(--ink-2); }
 .type-card .eg { display: block; margin-top: 8px; font-size: .88rem; font-weight: 600; }
 .type-card.dashed { background: transparent; border: 2px dashed var(--rule-2); border-top: 4px dashed var(--accent); }
-@media (max-width: 900px) { .type-groups { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
-@media (max-width: 460px) { .type-cards { grid-template-columns: minmax(0, 1fr); } }
 
 .token-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; padding: 16px; background: var(--paper); }
 .tok { background: var(--paper); border: 2px solid var(--rule-2); border-radius: 8px; padding: 4px 10px; font-weight: 600; }
@@ -497,6 +526,9 @@ sup.cite a {
   background: var(--teal-t); color: var(--teal-d); font-weight: 600; text-decoration: none;
 }
 sup.cite a:hover { background: var(--teal); color: #fff; }
+/* A slightly bigger invisible tap area (24px), without moving the text around it */
+sup.cite a { position: relative; }
+sup.cite a::after { content: ""; position: absolute; inset: -4px -2px; }
 .refs { border-top: 4px solid var(--ink); padding: clamp(20px, 3vw, 30px) 0 0; margin-bottom: 28px; }
 .refs h2 { font-size: 1.6rem; }
 .refs ol { margin: 0; padding-left: 26px; font-size: .95rem; }
@@ -517,6 +549,7 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .mark-done.just-done .ring-ico path { animation: draw var(--dur-2) var(--ease-out); }
 .next-link { font-weight: 600; }
 .quiz:has(.quiz-result:not(:empty)) [type="submit"] { display: none; }
+.quiz.graded [type="submit"] { display: none; }   /* the same, for browsers without :has() */
 @media (max-width: 520px) {
   .next-prev .btn, .quiz-actions .btn, .mark-row .btn { flex: 1 1 100%; }
   .celebrate .actions .btn, .confirm .actions .btn { flex: 1 1 100%; }
@@ -543,7 +576,12 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .dots i.on { background: var(--good); border-color: var(--good); animation: stamp var(--dur-2) var(--ease-pop); }
 
 /* ---------- Activity: trainer canvas ---------- */
-.trainer { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; align-items: start; margin-top: 10px; }
+.trainer { display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: auto auto 1fr; gap: 0 24px; align-items: start; margin-top: 10px; }
+/* The markup is in the order a student uses it; wide screens put the chart and its help on the left, the buttons on the right */
+.trainer > .chart { grid-column: 1; grid-row: 1 / span 2; }
+.trainer > .chart-help { grid-column: 1; grid-row: 3; }
+.trainer > .controls-top { grid-column: 2; grid-row: 1; }
+.trainer > .controls-rest { grid-column: 2; grid-row: 2 / span 2; }
 #trainCanvas {
   display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--r-block); border: 2px solid var(--ink);
   cursor: crosshair; touch-action: manipulation; background: #fff;
@@ -590,14 +628,30 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .slider-add[open] summary { margin-bottom: 8px; }
 .slider-row { margin-bottom: 12px; }
 .slider-row label { display: block; font-weight: 600; font-size: .95rem; }
-.slider-row input[type="range"] { width: 100%; accent-color: var(--teal); }
+.slider-row input[type="range"] { width: 100%; height: 28px; accent-color: var(--teal); }
 .stat { font-size: .95rem; margin: 6px 0; }
+#trainCanvas { scroll-margin-top: 66px; }
+/* Phones: one column in the order a student uses it. Pick a fruit, Train and Test, the chart, then the
+   guess and the AI's answer right under the chart, so the mystery fruit and the question share the screen. */
 @media (max-width: 760px) {
-  .trainer { grid-template-columns: minmax(0, 1fr); }
-  .trainer .controls { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .trainer .controls .class-pick, .trainer .controls .stat, .trainer .controls .feedback, .trainer .controls .predict { grid-column: 1 / -1; margin-bottom: 0; }
-  #trainMsg { min-height: 3.2em; }
-  .trainer .controls .btn { margin-bottom: 4px; padding: 8px 10px; font-size: .95rem; }
+  .trainer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; gap: 8px; }
+  .trainer > div { display: contents; }
+  .trainer > div > * { grid-column: 1 / -1; margin: 0; }
+  .trainer .class-pick { order: 1; }
+  .trainer #trainBtn, .trainer #testBtn { order: 2; grid-column: auto; }
+  .trainer #trainCanvas { order: 3; margin-top: 4px; }
+  .trainer #predictBox { order: 4; }
+  .trainer #trainMsg { order: 5; min-height: 3.2em; }
+  .trainer #counts, .trainer #acc { order: 6; }
+  .trainer .trainer-more { order: 7; }
+  .trainer #cursorLive, .trainer #canvasHelp { order: 8; }
+  .trainer .slider-add { order: 9; }
+  .trainer #acc:empty { display: none; }
+  .trainer .controls .btn { margin-bottom: 0; padding: 8px 10px; font-size: .95rem; }
+}
+/* Phones held sideways: keep the whole chart on screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  #trainCanvas { width: auto; max-width: 100%; max-height: calc(100vh - 84px); margin-inline: auto; }
 }
 
 /* ---------- Activity: scenarios ---------- */
@@ -645,8 +699,11 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .quiz label:has(input:checked) { border-color: var(--ink); background: var(--accent-t); }
 .quiz input[type="radio"] { accent-color: var(--ink); width: 18px; height: 18px; flex-shrink: 0; margin: 0; }
 .quiz label .mark { margin-left: auto; font-weight: 600; }
-.quiz label.is-answer, .quiz label.is-answer:has(input:checked) { border-color: var(--good); background: var(--good-t); }
-.quiz label.picked-wrong, .quiz label.picked-wrong:has(input:checked) { border-color: var(--bad); background: var(--bad-t); }
+/* Kept as separate rules: a browser without :has() drops a whole rule that uses it, and the colors must still show */
+.quiz label.is-answer { border-color: var(--good); background: var(--good-t); }
+.quiz label.is-answer:has(input:checked) { border-color: var(--good); background: var(--good-t); }
+.quiz label.picked-wrong { border-color: var(--bad); background: var(--bad-t); }
+.quiz label.picked-wrong:has(input:checked) { border-color: var(--bad); background: var(--bad-t); }
 .quiz fieldset.incorrect label.picked-wrong { animation: shake 300ms var(--ease-out); }
 .quiz .explain { font-size: .97rem; margin: 10px 0 0; color: var(--ink-2); }
 .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -706,8 +763,10 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .toast > svg { width: 42px; height: 42px; flex-shrink: 0; }
 .toast .toast-xp { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--claret); color: #fff; flex-shrink: 0; }
 .toast .toast-xp svg { width: 18px; height: 18px; }
-.toast-close { display: grid; place-items: center; background: none; border: none; color: #d8cfcc; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px; border-radius: 8px; margin-left: 2px; transition: transform var(--dur-1) var(--ease-out); }
+.toast-close { flex: none; min-width: 30px; display: grid; place-items: center; background: none; border: none; color: #d8cfcc; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px; border-radius: 8px; margin-left: 2px; transition: transform var(--dur-1) var(--ease-out); }
 .toast-close:active { transform: scale(.97); }
+.toast-act { flex-shrink: 0; min-height: 36px; padding: 6px 14px; border: 2px solid #fff; border-radius: var(--r-ctl); background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.toast-act:hover { background: #fff; color: var(--ink); }
 .toast-close:hover { color: #fff; background: rgba(255, 255, 255, .12); }
 @media (max-width: 560px) { .toast-stack { left: 12px; right: 12px; top: calc(var(--header-h) + 8px); align-items: stretch; } .toast { max-width: none; } }
 @media (max-width: 560px) { body:has(.steps) .toast-stack { top: calc(var(--header-h) + 56px); } }
@@ -724,6 +783,17 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .celebrate h2 { margin: 0 0 6px; font-size: 1.75rem; }
 .celebrate p { margin: 0 0 8px; color: var(--ink-2); }
 .celebrate .xp-gain { color: var(--claret); font-weight: 600; font-size: 1.15rem; }
+/* Short screens: a smaller badge and patches, so the whole message usually fits without scrolling */
+@media (max-height: 700px) {
+  .celebrate { padding: 20px 18px 18px; max-height: calc(100dvh - 24px); }
+  .celebrate .burst { width: 104px; height: 104px; margin-bottom: 6px; }
+  .celebrate .burst svg { width: 92px; height: 92px; }
+  .celebrate h2 { font-size: 1.45rem; }
+  .celebrate .patches { gap: 8px; margin-bottom: 6px; }
+  .celebrate .patches li { width: 72px; }
+  .celebrate .patches svg { width: 40px; height: 40px; }
+  .celebrate .actions { margin-top: 10px; }
+}
 .celebrate .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 .celebrate .patches { display: flex; justify-content: center; gap: 14px; list-style: none; margin: 4px 0 12px; padding: 0; }
 .celebrate .patches li { display: grid; justify-items: center; gap: 4px; width: 84px; font-size: .8rem; font-weight: 600; line-height: 1.2; color: var(--ink-2); }
@@ -915,7 +985,8 @@ sup.cite a:hover { background: var(--teal); color: #fff; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
 .footer-grid h2 { font-size: 1rem; color: #fff; margin: 0 0 10px; letter-spacing: 0; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; }
-.footer-grid li { margin-bottom: 8px; }
+.footer-grid li { margin-bottom: 5px; }
+.footer-grid li a, .footer-bottom a { display: inline-block; padding-block: 3px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; font-size: 1.2rem; letter-spacing: -.02em; margin-bottom: 10px; }
 .footer-grid p { margin: 0; max-width: 38ch; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .16); margin-top: 32px; padding-top: 18px; font-size: .9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
@@ -1207,6 +1278,8 @@ html.np-gliding { scroll-behavior: auto !important; }
   box-shadow: 3px 3px 0 var(--ink); font-weight: 700; font-style: italic; font-size: .95rem; line-height: 1.25; white-space: nowrap;
 }
 .coach-arrow { width: 54px; height: 48px; margin-top: 14px; flex: none; overflow: visible; }
+/* Small screens or large browser text: a long note wraps instead of running off the screen */
+@media (max-width: 40em) { .coach-note { white-space: normal; max-width: calc(100vw - 96px); } }
 .coach-arrow path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; }
 .coach.in .coach-arrow .a1 { transition: stroke-dashoffset 500ms var(--ease-out) 200ms; stroke-dashoffset: 0; }
 .coach.in .coach-arrow .a2 { transition: stroke-dashoffset 300ms var(--ease-out) 620ms; stroke-dashoffset: 0; }
@@ -1355,8 +1428,20 @@ html.np-gliding { scroll-behavior: auto !important; }
 .sort-item .why { display: block; flex-basis: auto; margin: 0; font-size: .88rem; line-height: 1.3; }
 @media (min-width: 561px) { .sort-item { min-height: 72px; } }
 .sort-item .why[hidden] { display: none; }
+/* Phones: the buttons sit under the item, so its reason goes under the buttons and they never jump down */
+@media (max-width: 560px) {
+  .sort-main { display: contents; }
+  .sort-main .sort-text { flex: 1 1 100%; }
+  .sort-item .choices { order: 1; }
+  .sort-item .why { order: 2; flex-basis: 100%; }
+}
 /* Figure 3: the possible next tokens are buttons */
 .token-demo .tok-said, .token-demo .tok-choices { display: contents; }
+/* Phones: the three choices get a row of their own instead of splitting across two lines */
+@media (max-width: 480px) {
+  .token-demo .tok-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex-basis: 100%; }
+  .token-demo .tok-choices .tok { padding: 4px 6px; text-align: center; }
+}
 button.tok { font: inherit; font-weight: 600; color: inherit; cursor: pointer; transition: transform 320ms var(--ease-pop), background-color var(--dur-1) ease, border-color var(--dur-1) ease; }
 button.tok:hover { border-color: var(--ink); }
 button.tok:active { transform: scale(.95); transition-duration: 60ms; }
@@ -1367,7 +1452,20 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
 /* Prompt Builder: jump back to a box from its note */
 .pb-fix { margin-top: 6px; font-weight: 600; }
 /* The floating Next step card steps out of the way while a phone page is moving */
-.guide.in.hush { translate: 0 calc(100% + 40px); opacity: 0; pointer-events: none; transition: translate 280ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s; }
+.guide.in.hush, .guide.in.yield:not(.docked) { translate: 0 calc(100% + 40px); opacity: 0; visibility: hidden; pointer-events: none; transition: translate 280ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 280ms; }
+/* Phones: a focused control is scrolled clear of the bottom card, and the page can scroll its last lines above it */
+@media (max-width: 900px) {
+  html { scroll-padding-bottom: 96px; }
+}
+/* Any screen where the card floats (phones, and laptop windows too short for the sidebar) */
+html:has(.guide.in:not(.docked)) { scroll-padding-bottom: 96px; }
+body:has(.guide.in:not(.docked)) .site-footer { padding-bottom: 96px; }
+/* Landscape phones: the card shrinks to one short line */
+@media (max-height: 500px) {
+  .guide:not(.docked) { padding: 6px 8px; gap: 8px; }
+  .guide:not(.docked) .guide-ring, .guide:not(.docked) .guide-k { display: none; }
+  .guide:not(.docked) .guide-t { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+}
 /* Pop-ups never cover the activity: bottom left beside the lesson on wide screens, at the bottom on phones */
 @media (min-width: 901px) and (min-height: 501px) {
   body:has(.steps) .toast-stack { top: auto; right: auto; left: 16px; bottom: 20px; align-items: flex-start; }
@@ -1378,8 +1476,29 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
   .toast-stack, body:has(.steps) .toast-stack { top: auto; bottom: 12px; }
   .toast { animation-name: toast-up; }
   .toast.out { animation-name: toast-down; }
-  body:has(.toast-stack .toast) .guide:not(.docked) { opacity: 0; pointer-events: none; }
+  body:has(.toast-stack .toast) .guide:not(.docked) { opacity: 0; visibility: hidden; pointer-events: none; }
 }
+/* Small phones: a toast is a short note, and taps on its text reach the page under it. Only its buttons and links take taps. */
+@media (max-width: 560px) {
+  .toast { pointer-events: none; }
+  .toast a, .toast button { pointer-events: auto; }
+}
+@media (max-width: 400px) {
+  .toast { font-size: .9375rem; line-height: 1.35; padding: 8px 8px 8px 10px; gap: 8px; }
+  .toast > svg { width: 32px; height: 32px; }
+  .toast .toast-xp { width: 30px; height: 30px; }
+  .toast-act { min-height: 34px; padding: 4px 10px; }
+}
+/* .flip: the usual spot would cover the focused control, so the toasts use the other edge */
+.toast-stack.flip { top: auto; bottom: 20px; }
+@media (min-width: 901px) and (min-height: 501px) {
+  body:has(.steps) .toast-stack.flip { top: calc(var(--header-h) + 12px); bottom: auto; }
+}
+@media (max-width: 560px) {
+  .toast-stack.flip, body:has(.steps) .toast-stack.flip { top: calc(var(--header-h) + 8px); bottom: auto; }
+  body:has(.steps) .toast-stack.flip { top: calc(var(--header-h) + 56px); }
+}
+.toast-close svg { flex: none; width: 18px; height: 18px; }
 @keyframes toast-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes toast-down { to { opacity: 0; transform: translateY(16px); } }
 @media print { .tok-out, .swipe-hint { display: none !important; } }
@@ -1403,7 +1522,10 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
 @media (max-width: 900px) {
   .steps li.thread { display: none; }
   .steps li.here-mark { box-shadow: inset 0 -3px 0 var(--accent); }
-  /* Scrolling down slides the step strip up under the header; scrolling up brings it back */
+}
+/* Scrolling down slides the step strip up under the header; scrolling up brings it back
+   (only where the header and strip are sticky: not on phones held sideways, where they scroll away) */
+@media (max-width: 900px) and (min-height: 501px) {
   .steps { transition: translate 320ms var(--ease-out); }
   .strip-away .steps { translate: 0 calc(-100% - 4px); }
 }
@@ -1429,7 +1551,7 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
 @media (max-width: 380px) { .guide .guide-ring { display: none; } }
 /* Module pages on phones and tablets: the card and the step strip take turns, so at most one bar sits
    on the lesson besides the header (the strip shows when you scroll up, the card while you read down) */
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-height: 501px) {
   html:not(.strip-away) body:has(.steps) .guide.in:not(.docked) { translate: 0 calc(100% + 40px); opacity: 0; visibility: hidden; pointer-events: none; transition: translate 280ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 280ms; }
 }
 /* Small phones: a slimmer header */
@@ -1466,7 +1588,7 @@ button.tok[aria-pressed="true"] { background: var(--ink); border: 2px solid var(
 @media print {
   .site-header, .site-footer, .toast-stack, .skip-link, .no-print { display: none !important; }
   /* Lessons print as reading material: the controls and activities are left out */
-  .mark-row, .mark-hint, .check, #sorter-box, #demo .trainer, form.quiz, .steps, .doc-toc, .spot-actions, body > .np-live, .xp-float, .next-prev { display: none !important; }
+  .mark-row, .mark-hint, .check, #sorter-box, #demo .trainer, #promptBuilder, #scenarios, #scenDots, #scenScore, form.quiz, .steps, .doc-toc, .spot-actions, body > .np-live, .xp-float, .next-prev { display: none !important; }
   body { background: #fff; }
   body.print-cert > *:not(main), body.print-cert .page-head, body.print-cert .dash > *:not(.cert-section),
   body.print-cert .cert-section > *:not(.certificate) { display: none !important; }

@@ -16,6 +16,22 @@
       answer: 2, lesson: 3, hint: "Look for the request that leaves all of the writing to you.", why: "Asking for feedback keeps the ideas and the writing yours. The other requests have the AI write part of the essay." },
     { q: "You aren’t sure whether AI is allowed for brainstorming on a new assignment. What should you do?",
       options: ["Use it, since brainstorming isn’t really writing", "Follow the AI rules from your last class", "Use it now and ask your teacher afterward", "Ask your teacher before you use any AI"],
-      answer: 3, lesson: 3, hint: "AI rules can change from class to class. When is the right time to ask?", why: "AI rules can differ by class and by assignment. When in doubt, ask before you use AI, not after, and say how you used it if it’s allowed." }
+      answer: 3, lesson: 3, hint: "AI rules can change from class to class. When is the right time to ask?", why: "AI rules can differ by class and by assignment. When in doubt, ask before you use AI, not after, and say how you used it if it’s allowed." },
+    // The pool: retakes draw from all of these
+    { q: "What is true about the age rules for AI tools?",
+      options: ["Every AI tool allows anyone who is 13 or older", "Each tool sets its own, so check before you sign up", "Age rules only apply to image generators", "Your school sets the age rules for every AI tool"],
+      answer: 1, lesson: 1, hint: "Lesson 1 compared two chat assistants with different rules.", why: "Each company sets its own age rules in its terms of use. For example, Claude requires users to be 18 or older, and ChatGPT allows teens 13 and up with a parent’s permission." },
+    { q: "You want notes from a guest speaker’s talk, so you plan to record it and use speech-to-text. What matters most?",
+      options: ["Ask before you record, then check names and science terms", "Translate it first, then check the speaker’s idioms and tone", "Record quietly so the speaker talks naturally", "Trust the text as it is, since the recording got every word"],
+      answer: 0, lesson: 1, hint: "Think about the speaker’s permission, and the words speech-to-text often gets wrong.", why: "Always ask permission before you record someone. Speech-to-text often mishears names and science terms, so check those against the talk or your notes." },
+    { q: "Which prompt includes the most CRISP parts?",
+      options: ["“Tell me about photosynthesis.”", "“Explain photosynthesis really, really well, please.”", "“I’m in 9th grade. As a patient tutor, explain photosynthesis in 5 short bullet points.”", "“Photosynthesis. Explain it. Keep it short.”"],
+      answer: 2, lesson: 2, hint: "Look for context about you, a role, a clear job, limits, and a format.", why: "It gives Context (9th grade), a Role (patient tutor), an Instruction (explain photosynthesis), Specifics (short), and a Presentation (5 bullet points)." },
+    { q: "In the 2025 study with nearly 1,000 high school math students, what happened to students who practiced with a plain ChatGPT-style tool?",
+      options: ["They scored higher in practice and on the exam", "They did better in practice but worse on the exam", "They did worse in practice but better on the exam", "Their scores matched the students without AI"],
+      answer: 1, lesson: 3, hint: "Their practice scores and their exam scores went in different directions.", why: "They did 48% better during practice but scored 17% lower on the exam, which they took without AI. Letting AI hand you answers can skip the learning." },
+    { q: "Which use of AI helps you learn instead of doing the work for you?",
+      options: ["Having it write the conclusion of your lab report", "Using it to answer questions during a quiz", "Pasting in its essay and changing a few words", "Asking it to quiz you with practice questions"],
+      answer: 3, lesson: 3, hint: "Ask yourself: “Will I still learn this?”", why: "Practice questions make you do the thinking. The others turn in the AI’s work as yours or use AI where it isn’t allowed." }
   ]);
 })();

@@ -66,7 +66,7 @@
         const box2 = document.getElementById("sorter-box");
         if (box2) {
           if (correct.size === items.length) { box2.setAttribute("data-passed", ""); document.dispatchEvent(new CustomEvent("np:check-passed", { detail: box2 })); }
-          else box2.removeAttribute("data-passed");
+          else if (box2.hasAttribute("data-passed")) { box2.removeAttribute("data-passed"); document.dispatchEvent(new CustomEvent("np:check-unpassed", { detail: box2 })); }
         }
         paintDots();
       });
@@ -88,8 +88,24 @@
     { q: "At its core, how does a large language model write a response?",
       options: ["It copies a matching answer saved in a database", "It predicts a likely next token, over and over", "It searches the web and pastes in the top result", "It checks each fact before it writes a sentence"],
       answer: 1, lesson: 3, hint: "Remember Figure 3, “The capital of France is…”. What is the model doing at each step?", why: "An LLM writes one token at a time, each time predicting a likely next piece of text based on everything before it." },
+    { q: "A spam filter learns from emails labeled “spam” or “not spam.” What are its features?",
+      options: ["Details it looks at, like the sender and the words", "The right answers, “spam” or “not spam”", "The finished pattern it learned from the emails", "New emails it has not seen during training"],
+      answer: 0, lesson: 2, hint: "The label is the right answer. Features are what the model looks at to find it.", why: "Features are the details a model pays attention to, like who sent an email and which words it uses. The label is the right answer, and the model is the finished pattern." },
+    // The pool: retakes draw from all of these
     { q: "Why can a chatbot give an answer that sounds confident but is wrong?",
       options: ["It predicts likely text instead of checking facts", "It was designed to trick people on purpose", "Its stored database of answers has some typos in it", "It only makes mistakes on very hard questions"],
-      answer: 0, lesson: 3, hint: "Does a chatbot look facts up, or does it do something else?", why: "A chatbot predicts likely-sounding text and doesn’t look facts up unless a tool connects it to a search. Fluent text is not proof, so check important facts." }
+      answer: 0, lesson: 3, hint: "Does a chatbot look facts up, or does it do something else?", why: "A chatbot predicts likely-sounding text and doesn’t look facts up unless a tool connects it to a search. Fluent text is not proof, so check important facts." },
+    { q: "Which list shows the training loop in the right order?",
+      options: ["Check, guess, adjust, then stop", "Adjust, check, guess, then repeat", "Guess, check, adjust, then repeat", "Guess, adjust, repeat, then check"],
+      answer: 2, lesson: 2, hint: "The model has to make a prediction before there is anything to check.", why: "Training repeats guess, check, and adjust, often millions of times. Each round makes the model a little less wrong, and the finished pattern is the model." },
+    { q: "A team trains a pet-photo sorter, but by mistake half of its cat photos are labeled “dog.” What will most likely happen?",
+      options: ["It will notice the bad labels and fix them itself", "It will learn the wrong pattern and mix up cats and dogs", "It will be fine, since most of the dog labels are right", "It will refuse to train until someone fixes the labels"],
+      answer: 1, lesson: 2, hint: "A model can only learn from the examples it is given.", why: "Garbage in, garbage out: a model copies the patterns in its data, mistakes included. Wrong labels teach it wrong answers." },
+    { q: "Which of these is generative AI?",
+      options: ["A bank app that flags a strange purchase as fraud", "A spam filter that sorts email into two folders", "A streaming app that recommends your next show", "A tool that writes a new poem from a short prompt"],
+      answer: 3, lesson: 1, hint: "Generative AI makes something new. Which one creates content?", why: "Generative AI creates new text, images, audio, or code. The others flag, sort, or recommend, which are predicting jobs, not creating ones." },
+    { q: "Why should a model be tested on examples it did not train on?",
+      options: ["Testing on new examples makes the model train faster", "New examples are always easier than the training ones", "It shows whether it learned the pattern or just memorized", "It lets the model copy the answers from the new examples"],
+      answer: 2, lesson: 3, hint: "A student who memorized last year’s answer key can still fail a new test.", why: "New examples show whether the model learned the real pattern. A model that only memorized its training data, called overfitting, does well in training and poorly on new data." }
   ]);
 })();

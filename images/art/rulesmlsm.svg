@@ -17,6 +17,20 @@
 .rms-tr{font-size:16px;font-weight:400}
 .rms-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .rms-plus{font-size:22px;font-weight:700;fill:var(--ink-2,#574b47)}
+.rms-art{overflow:visible}
+.rulesmlsm-flow{fill:none;stroke:var(--m1,#0d7680);stroke-width:5;stroke-linecap:round;stroke-dasharray:16 120;stroke-dashoffset:16;opacity:0;animation:rulesmlsm-run 8s linear infinite}
+@keyframes rulesmlsm-run{0%{stroke-dashoffset:16;opacity:0}1.5%{opacity:1}11%{stroke-dashoffset:-100;opacity:1}12%,100%{stroke-dashoffset:-100;opacity:0}}
+
+.rulesmlsm-box{transform-box:fill-box;transform-origin:center;animation:rulesmlsm-grow 8s ease-in-out infinite}
+@keyframes rulesmlsm-grow{0%,15%,100%{transform:scale(1)}5%,9%{transform:scale(1.02,1.08)}}
+.rulesmlsm-d1{animation-delay:.8s}
+.rulesmlsm-d2{animation-delay:1.4s}
+.rulesmlsm-d3{animation-delay:2.1s}
+.rulesmlsm-d4{animation-delay:4s}
+.rulesmlsm-d5{animation-delay:4.8s}
+.rulesmlsm-d6{animation-delay:5.4s}
+.rulesmlsm-d7{animation-delay:6.1s}
+@media (prefers-reduced-motion: reduce) { .rms-art * { animation: none !important; } }
 </style>
 <text class="rms-h" x="2" y="22">Regular program</text>
 <rect class="rms-box" x="2" y="36" width="150" height="44" rx="8"/>
@@ -25,12 +39,15 @@
 <text class="rms-t" x="283" y="58">Data</text>
 <text class="rms-plus" x="180" y="58">+</text>
 <path class="rms-ln" d="M77 82C77 102 180 96 180 114V118M283 82C283 102 180 96 180 114"/>
+<path class="rulesmlsm-flow" pathLength="100" d="M77 82C77 102 180 96 180 114V118"/>
+<path class="rulesmlsm-flow" pathLength="100" d="M283 82C283 102 180 96 180 114V118"/>
 <path class="rms-hd" d="M180 127.5L187 114.5L180 118.5L173 114.5Z"/>
-<rect class="rms-box" x="90" y="131" width="180" height="48" rx="8"/>
+<rect class="rms-box rulesmlsm-box rulesmlsm-d1" x="90" y="131" width="180" height="48" rx="8"/>
 <text class="rms-t" x="180" y="155">Computer</text>
 <path class="rms-ln" d="M180 184V203"/>
+<path class="rulesmlsm-flow rulesmlsm-d2" pathLength="100" d="M180 184V203"/>
 <path class="rms-hd" d="M180 212.5L187 199.5L180 203.5L173 199.5Z"/>
-<rect class="rms-box" x="40" y="216" width="280" height="48" rx="8"/>
+<rect class="rms-box rulesmlsm-box rulesmlsm-d3" x="40" y="216" width="280" height="48" rx="8"/>
 <text class="rms-t" x="180" y="240">Answers</text>
 <path class="rms-rule" d="M2 282H358"/>
 <text class="rms-h" x="2" y="316">Machine learning</text>
@@ -40,12 +57,15 @@
 <text class="rms-t" x="283" y="352">Answers</text>
 <text class="rms-plus" x="180" y="352">+</text>
 <path class="rms-ln" d="M77 376C77 396 180 390 180 408V412M283 376C283 396 180 390 180 408"/>
+<path class="rulesmlsm-flow rulesmlsm-d4" pathLength="100" d="M77 376C77 396 180 390 180 408V412"/>
+<path class="rulesmlsm-flow rulesmlsm-d4" pathLength="100" d="M283 376C283 396 180 390 180 408V412"/>
 <path class="rms-hd" d="M180 421.5L187 408.5L180 412.5L173 408.5Z"/>
-<rect class="rms-deep" x="88.75" y="427.75" width="182.5" height="50.5" rx="9.25"/>
-<rect class="rms-key" x="90" y="425" width="180" height="48" rx="8"/>
+<g class="rulesmlsm-box rulesmlsm-d5"><rect class="rms-deep" x="88.75" y="427.75" width="182.5" height="50.5" rx="9.25"/>
+<rect class="rms-key" x="90" y="425" width="180" height="48" rx="8"/></g>
 <text class="rms-w" x="180" y="449">Training</text>
 <path class="rms-ln" d="M180 482V497"/>
+<path class="rulesmlsm-flow rulesmlsm-d6" pathLength="100" d="M180 482V497"/>
 <path class="rms-hd" d="M180 506.5L187 493.5L180 497.5L173 493.5Z"/>
-<rect class="rms-box" x="40" y="510" width="280" height="48" rx="8"/>
+<rect class="rms-box rulesmlsm-box rulesmlsm-d7" x="40" y="510" width="280" height="48" rx="8"/>
 <text class="rms-t" x="180" y="534"><tspan class="rms-tb">Rules,</tspan> <tspan class="rms-tr">called a model</tspan></text>
 </svg>

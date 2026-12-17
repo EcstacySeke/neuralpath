@@ -16,6 +16,17 @@
 .bds-n{font-size:15px;font-weight:400;fill:var(--ink-2,#574b47)}
 .bds-p{font-size:16px;font-weight:400}
 .bds-pb{font-weight:700}
+.biasdatasm-dot{transform-box:fill-box;transform-origin:center;animation:biasdatasm-ping 8s ease-in-out infinite}
+.biasdatasm-dot2{animation-delay:.2s}
+.biasdatasm-dot3{animation-delay:.4s}
+@keyframes biasdatasm-ping{0%,12%,100%{transform:scale(1)}5%{transform:scale(1.3)}9%{transform:scale(.96)}}
+.biasdatasm-go{animation:biasdatasm-push 8s ease-in-out 1.3s infinite}
+@keyframes biasdatasm-push{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0px,4px)}}
+.biasdatasm-bar-a{animation:biasdatasm-fill-a 8s ease-in-out infinite}
+.biasdatasm-bar-b{animation:biasdatasm-fill-b 8s ease-in-out infinite}
+@keyframes biasdatasm-fill-a{0%,26%,60%,100%{transform:translateX(0)}30%{transform:translateX(-282px)}34%{transform:translateX(-282px);animation-timing-function:linear}}
+@keyframes biasdatasm-fill-b{0%,26%,50.8%,100%{transform:translateX(0)}30%{transform:translateX(-197.4px)}34%{transform:translateX(-197.4px);animation-timing-function:linear}}
+@media (prefers-reduced-motion: reduce) { .bds-art * { animation: none !important; } }
 </style>
 <text class="bds-h" x="2" y="22">Training data</text>
 <circle class="bds-a" cx="14" cy="50" r="12"/>
@@ -35,24 +46,26 @@
 <circle class="bds-a" cx="150" cy="82" r="12"/>
 <circle class="bds-a" cx="184" cy="82" r="12"/>
 <circle class="bds-a" cx="218" cy="82" r="12"/>
-<circle class="bds-b" cx="252" cy="82" r="12"/>
-<circle class="bds-b" cx="286" cy="82" r="12"/>
-<circle class="bds-b" cx="320" cy="82" r="12"/>
+<circle class="bds-b biasdatasm-dot" cx="252" cy="82" r="12"/>
+<circle class="bds-b biasdatasm-dot biasdatasm-dot2" cx="286" cy="82" r="12"/>
+<circle class="bds-b biasdatasm-dot biasdatasm-dot3" cx="320" cy="82" r="12"/>
 <circle class="bds-a" cx="12" cy="124" r="9"/>
 <text class="bds-l" x="28" y="124">Group A: 85%</text>
 <circle class="bds-b" cx="192" cy="124" r="9"/>
 <text class="bds-l" x="208" y="124">Group B: 15%</text>
-<path class="bds-ln" d="M180 146V158"/>
-<path class="bds-hd" d="M180 167L187 154L180 158L173 154Z"/>
+<g class="biasdatasm-go"><path class="bds-ln" d="M180 146V158"/>
+<path class="bds-hd" d="M180 167L187 154L180 158L173 154Z"/></g>
 <text class="bds-h" x="2" y="200">Accuracy when tested</text>
 <text class="bds-l" x="2" y="226">Group A</text>
 <rect class="bds-trk" x="2" y="241" width="296" height="30" rx="15"/>
-<rect class="bds-ba" x="6" y="245" width="279.36" height="18" rx="9"/>
+<clipPath id="biasdatasm-clip-a"><rect x="6" y="245" width="279.36" height="18" rx="9"/></clipPath>
+<g clip-path="url(#biasdatasm-clip-a)"><rect class="bds-ba biasdatasm-bar-a" x="6" y="245" width="279.36" height="18" rx="9"/></g>
 <text class="bds-v" x="358" y="256">97%</text>
 <text class="bds-l" x="2" y="290">Group B</text>
 <rect class="bds-trk" x="2" y="305" width="296" height="30" rx="15"/>
-<rect class="bds-bdeep" x="6" y="313" width="195.84" height="18" rx="9"/>
-<rect class="bds-bb" x="6" y="309" width="195.84" height="18" rx="9"/>
+<clipPath id="biasdatasm-clip-b"><rect x="6" y="313" width="195.84" height="18" rx="9"/><rect x="6" y="309" width="195.84" height="18" rx="9"/></clipPath>
+<g clip-path="url(#biasdatasm-clip-b)"><g class="biasdatasm-bar-b"><rect class="bds-bdeep" x="6" y="313" width="195.84" height="18" rx="9"/>
+<rect class="bds-bb" x="6" y="309" width="195.84" height="18" rx="9"/></g></g>
 <text class="bds-v" x="358" y="320">68%</text>
 <rect class="bds-box" x="2" y="354" width="356" height="148" rx="8"/>
 <text class="bds-p" x="18" y="386"><tspan class="bds-pb">Why?</tspan> The model saw far fewer examples<tspan x="18" y="408">of Group B.</tspan><tspan x="18" y="438"><tspan class="bds-pb">Fix it:</tspan> collect balanced data, test every</tspan><tspan x="18" y="460">group separately, and keep a human in</tspan><tspan x="18" y="482">charge of high-stakes decisions.</tspan></text>

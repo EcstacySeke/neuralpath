@@ -2,9 +2,15 @@
 <title id="art-headabout-title">Our notes and sources</title>
 <desc id="art-headabout-desc">Illustration: a teal clipboard holds a checklist with three teal check marks, with a pencil tucked under its clip. Next to it stand three books. A note card with a blueberry and a strawberry sketch sticks out of one book, like a source we kept for later.</desc>
 <style>
-.headabout-rock{transform-box:view-box;transform-origin:230px 150px;animation:headabout-rock 4.2s ease-in-out 1}
-@keyframes headabout-rock{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.headabout-rock{animation:none}}
+.headabout-rock{transform-box:view-box;transform-origin:230px 150px;animation:headabout-rock 6.5s ease-in-out infinite}
+@keyframes headabout-rock{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-4deg)}70%{transform:translateY(0) rotate(2deg)}}
+.headabout-ck{transform-box:fill-box;transform-origin:center;animation:headabout-tick 6.5s ease-in-out .6s infinite}
+.headabout-ck2{animation-delay:1.3s}
+.headabout-ck3{animation-delay:2s}
+@keyframes headabout-tick{0%,14%,100%{transform:scale(1)}6%{transform:scale(1.32)}10%{transform:scale(.95)}}
+.headabout-pen{transform-box:view-box;transform-origin:108px 46px;animation:headabout-jot 6.5s ease-in-out infinite}
+@keyframes headabout-jot{0%,48%,78%,100%{transform:rotate(0)}54%{transform:rotate(-2.2deg)}60%{transform:rotate(1.6deg)}66%{transform:rotate(-1.4deg)}72%{transform:rotate(.8deg)}}
+@media (prefers-reduced-motion: reduce) { .headabout-art * { animation: none !important; } }
 </style>
 <circle cx="232" cy="128" r="94" fill="#ffc9bb"/>
 <rect x="14" y="222" width="332" height="18" rx="9" fill="#ffc9bb" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
@@ -14,13 +20,13 @@
 <rect x="42" y="38" width="132" height="192" rx="10" fill="none" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
 <rect x="56" y="54" width="94" height="160" rx="5" fill="#ffffff" stroke="#1a1817" stroke-width="3" stroke-linejoin="round"/>
 <path d="M70 86H110" fill="none" stroke="#1a1817" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M69 118l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="headabout-ck" d="M69 118l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M94 118H134" fill="none" stroke="#e47b9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M69 148l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="headabout-ck headabout-ck2" d="M69 148l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M94 148H124" fill="none" stroke="#e47b9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M69 178l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="headabout-ck headabout-ck3" d="M69 178l5 5l9 -10" fill="none" stroke="#0d7680" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M94 178H130" fill="none" stroke="#e47b9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(66 52) rotate(-8)"><path d="M3.15 -7H114.2L138 0L114.2 7H3.15a3.15 3.15 0 0 1 -3.15 -3.15V-3.85a3.15 3.15 0 0 1 3.15 -3.15Z" fill="#f2a65a"/><path d="M11.9 -7H3.15a3.15 3.15 0 0 0 -3.15 3.15V3.85a3.15 3.15 0 0 0 3.15 3.15H11.9Z" fill="#e47b9c"/><path d="M11.9 -7H16.45V7H11.9Z" fill="#d6ecee"/><path d="M16.45 2.52H114.2V7H16.45Z" fill="#b85c00"/><path d="M114.2 -7L138 0L114.2 7Z" fill="#f7e3cf"/><path d="M129.91 -2.45L138 0L129.91 2.45Z" fill="#1a1817"/><path d="M11.9 -7V7M16.45 -7V7" fill="none" stroke="#1a1817" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.15 -7H114.2L138 0L114.2 7H3.15a3.15 3.15 0 0 1 -3.15 -3.15V-3.85a3.15 3.15 0 0 1 3.15 -3.15Z" fill="none" stroke="#1a1817" stroke-width="2.6" stroke-linejoin="round"/></g>
+<g class="headabout-pen"><g transform="translate(66 52) rotate(-8)"><path d="M3.15 -7H114.2L138 0L114.2 7H3.15a3.15 3.15 0 0 1 -3.15 -3.15V-3.85a3.15 3.15 0 0 1 3.15 -3.15Z" fill="#f2a65a"/><path d="M11.9 -7H3.15a3.15 3.15 0 0 0 -3.15 3.15V3.85a3.15 3.15 0 0 0 3.15 3.15H11.9Z" fill="#e47b9c"/><path d="M11.9 -7H16.45V7H11.9Z" fill="#d6ecee"/><path d="M16.45 2.52H114.2V7H16.45Z" fill="#b85c00"/><path d="M114.2 -7L138 0L114.2 7Z" fill="#f7e3cf"/><path d="M129.91 -2.45L138 0L129.91 2.45Z" fill="#1a1817"/><path d="M11.9 -7V7M16.45 -7V7" fill="none" stroke="#1a1817" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.15 -7H114.2L138 0L114.2 7H3.15a3.15 3.15 0 0 1 -3.15 -3.15V-3.85a3.15 3.15 0 0 1 3.15 -3.15Z" fill="none" stroke="#1a1817" stroke-width="2.6" stroke-linejoin="round"/></g></g>
 <path d="M96 42V32a12 12 0 0 1 24 0V42" fill="none" stroke="#1a1817" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="82" y="36" width="52" height="22" rx="6" fill="#ffffff"/>
 <path d="M82 49H134V52a6 6 0 0 1 -6 6H88a6 6 0 0 1 -6 -6Z" fill="#d6ecee"/>

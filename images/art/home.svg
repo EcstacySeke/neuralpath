@@ -18,12 +18,25 @@
 .home-seam{fill:none;stroke:#b85c00;stroke-width:3;stroke-linecap:round}
 .home-qm{fill:var(--ink,#1a1817);font-size:28px;font-weight:800;font-style:normal}
 .home-q{animation:home-bob 2.4s ease-in-out 2}
+.home-live.home-run .home-belt{animation:home-belt .6s linear infinite}
+@keyframes home-belt{to{transform:translateX(48px)}}
+.home-hop{cursor:pointer}
+.home-smile{opacity:0}
+.home-happy .home-smile{opacity:1}
+.home-happy .home-mouth{opacity:0}
+.home-live .home-still{display:none}
+.home-eye{transform-box:fill-box;transform-origin:center}
+.home-blink .home-eye{transform:scaleY(.12)}
+.home-pupil{transition:transform .12s ease-out}
+.home-lamp{transition:fill .15s}
+.home-think .home-lamp{fill:#f2a65a}
 @keyframes home-bob{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs>
 <g id="home-bb"><circle class="home-tl home-o" r="13"/><ellipse class="home-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="home-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g>
 <g id="home-sb"><path class="home-cl home-o" d="M0 -9C5 -15 14 -13 14 -5C14 4 6 12 0 17C-6 12 -14 4 -14 -5C-14 -13 -5 -15 0 -9Z"/><path class="home-tl" d="M-10 -12L-4 -10L0 -16L4 -10L10 -12L6 -6L0 -8L-6 -6Z"/><ellipse class="home-cl3" cx="-6" cy="0" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="5" cy="-1" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="-1" cy="6" rx="1.3" ry="2"/><ellipse class="home-cl3" cx="5" cy="7" rx="1.3" ry="2" transform="rotate(-20 5 7)"/></g>
+<clipPath id="home-beltclip"><rect x="30" y="254" width="200" height="14" rx="7"/></clipPath>
 <clipPath id="home-scr"><rect x="284" y="120" width="144" height="102" rx="8"/></clipPath>
 </defs>
 <rect class="home-dp home-o" x="18" y="436" width="604" height="20" rx="10"/>
@@ -31,11 +44,11 @@
 <rect class="home-ink" x="36" y="428" width="32" height="10" rx="3"/>
 <path class="home-ln" d="M52 76H80"/>
 <use href="#home-bb" transform="translate(92 40)"/><use href="#home-sb" transform="translate(124 36) rotate(-10)"/><use href="#home-bb" transform="translate(158 41)"/>
-<rect class="home-or2 home-o" x="60" y="42" width="136" height="16" rx="6"/>
+<g class="home-hop"><rect class="home-or2 home-o" x="60" y="42" width="136" height="16" rx="6"/>
 <path class="home-or2 home-o" d="M68 58H188L142 128H114Z"/>
 <path class="home-or" d="M166 59.5H186L140 126.5H134Z"/>
-<rect class="home-or home-o" x="112" y="128" width="32" height="18" rx="4"/>
-<use href="#home-bb" transform="translate(128 188)"/>
+<rect class="home-or home-o" x="112" y="128" width="32" height="18" rx="4"/></g>
+<g class="home-still"><use href="#home-bb" transform="translate(128 188)"/></g>
 <rect class="home-tl2 home-o" x="262" y="320" width="20" height="118" rx="4"/>
 <rect class="home-tl2 home-o" x="398" y="320" width="20" height="118" rx="4"/>
 <path class="home-tl2 home-o" d="M242 290V314L198 340V316Z"/>
@@ -50,6 +63,7 @@
 <path class="home-or" d="M454 354H470V436H454ZM598 354H614V436H598Z"/>
 <path class="home-seam" d="M472 381H596M472 409H596"/>
 <rect class="home-o" fill="none" x="452" y="352" width="164" height="86" rx="6"/>
+<g class="home-live-back"></g>
 <rect class="home-pap" x="240" y="100" width="200" height="236" rx="10"/>
 <path class="home-tl2" d="M416 101.5H430A8.5 8.5 0 0 1 438.5 110V326A8.5 8.5 0 0 1 430 334.5H416Z"/>
 <rect class="home-o" fill="none" x="240" y="100" width="200" height="236" rx="10"/>
@@ -61,20 +75,22 @@
 <circle class="home-tl" cx="300" cy="206" r="5"/><circle class="home-tl" cx="318" cy="182" r="5"/><circle class="home-tl" cx="330" cy="208" r="5"/><circle class="home-tl" cx="304" cy="150" r="5"/><circle class="home-tl" cx="372" cy="210" r="5"/>
 <path class="home-cl" d="M378 132l6 6-6 6-6-6zM406 144l6 6-6 6-6-6zM388 160l6 6-6 6-6-6zM414 172l6 6-6 6-6-6z"/>
 <path class="home-ln" d="M350 120C350 170 380 196 428 200" style="stroke-width:2.5"/>
-<circle cx="346" cy="196" r="5" fill="none" stroke="#1a1817" stroke-width="2.5"/>
+<circle class="home-probe" cx="346" cy="196" r="5" fill="none" stroke="#1a1817" stroke-width="2.5"/>
+<g class="home-live-pts"></g>
 </g>
 <rect class="home-o" fill="none" x="284" y="120" width="144" height="102" rx="8"/>
-<circle class="home-tl" cx="372" cy="252" r="6"/><circle class="home-cl" cx="392" cy="252" r="6"/>
+<g class="home-eyes"><g class="home-eye"><circle class="home-pap home-o" cx="330" cy="254" r="11"/><circle class="home-ink home-pupil" cx="330" cy="254" r="5"/></g><g class="home-eye"><circle class="home-pap home-o" cx="372" cy="254" r="11"/><circle class="home-ink home-pupil" cx="372" cy="254" r="5"/></g></g><circle class="home-tl home-lamp" cx="412" cy="250" r="5"/>
 <rect class="home-tl3 home-o" x="298" y="284" width="104" height="34" rx="6"/>
-<rect class="home-ink" x="334" y="297" width="32" height="8" rx="4"/>
+<rect class="home-ink home-mouth" x="334" y="297" width="32" height="8" rx="4"/><path class="home-ln home-smile" d="M332 296Q350 312 368 296" style="stroke-width:5"/>
 <rect class="home-ink" x="232" y="234" width="48" height="42" rx="6"/>
 <rect class="home-ink" x="28" y="254" width="218" height="14" rx="7"/>
-<path class="home-pap" d="M38 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<g clip-path="url(#home-beltclip)"><path class="home-pap home-belt" d="M-10 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 261m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></g>
 <path class="home-tl2" d="M240 238h7v18h-7zM252 238h7v18h-7zM264 238h7v18h-7z"/>
-<use href="#home-sb" transform="translate(86 237)"/>
-<use href="#home-bb" transform="translate(150 241)"/>
-<g class="home-q">
+<g class="home-still"><use href="#home-sb" transform="translate(86 237)"/>
+<use href="#home-bb" transform="translate(150 241)"/></g>
+<g class="home-q home-still">
 <circle class="home-pap home-o" cx="212" cy="235" r="19"/>
 <text class="home-qm" x="212" y="245" text-anchor="middle">?</text>
 </g>
+<g class="home-live-front"></g>
 </svg>

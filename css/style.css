@@ -281,6 +281,17 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .hero-copy > :nth-child(3) { animation-delay: 100ms; }
 .hero-copy > :nth-child(4) { animation-delay: 150ms; }
 .hero-art > svg { animation: settle 600ms var(--ease-out) both; }
+/* Live sorter controls under the home illustration */
+.hero-art { margin: 0; }
+.hero-live { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; position: relative; margin-top: 16px; padding: 12px 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); animation: rise 500ms var(--ease-out) 300ms both; }
+.hero-live[hidden] { display: none; }
+.hero-live-count { margin: 0; font-size: .98rem; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hero-live-count strong { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.2ch; text-align: right; display: inline-block; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--claret); box-shadow: 0 0 0 0 rgba(153, 15, 61, .5); animation: live-pulse 1.8s ease-out infinite; flex: none; }
+@keyframes live-pulse { 70% { box-shadow: 0 0 0 9px rgba(153, 15, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(153, 15, 61, 0); } }
+.hero-live-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-live-btns .chip-btn { min-height: 40px; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { max-width: 16ch; }
@@ -289,7 +300,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 /* ---------- Home: the course, as an ordered list of modules ---------- */
 .course { list-style: none; margin: 0; padding: 0; border-top: 4px solid var(--ink); }
 .course-row {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(220px, 280px); gap: 16px 28px; align-items: start;
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) clamp(170px, 17vw, 220px) minmax(200px, 240px); gap: 16px 28px; align-items: start;
   padding: clamp(24px, 3vw, 32px) 0; position: relative; border-top: 1.5px solid var(--rule-2);
 }
 .course-row:first-child { border-top: 0; }
@@ -306,6 +317,14 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .course-lessons { gap: 4px 18px; }
 .course-lessons li { position: relative; padding-left: 16px; font-size: .95rem; font-weight: 600; }
 .course-lessons li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.course-art { margin: 0; align-self: center; border-radius: 14px; background: var(--ct); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); overflow: hidden; transition: translate var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), rotate var(--dur-2) var(--ease-out); }
+.course-art svg { display: block; width: 100%; height: auto; }
+/* the little pictures hold still until their row is pointed at or focused */
+.course-art svg * { animation-play-state: paused !important; }
+.course-row:hover .course-art svg *, .course-row:focus-within .course-art svg * { animation-play-state: running !important; }
+@media (hover: hover) and (pointer: fine) { .course-row:hover .course-art { translate: 0 -4px; rotate: -1.2deg; box-shadow: 0 8px 0 var(--ink); } }
+.course-live { font-variant-numeric: tabular-nums; }
+.live-n { white-space: nowrap; margin-left: 10px; }
 .course-side { display: grid; gap: 10px; }
 .course-side .btn { justify-self: start; }
 /* the whole row answers the pointer; its button is the link */
@@ -314,6 +333,10 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 @media (hover: hover) and (pointer: fine) { .course-row:hover .course-num { translate: 0 -3px; } .course-row:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; } }
 .status { font-size: .95rem; font-weight: 600; color: var(--ink-2); }
 .status.is-done { color: var(--teal-d); }
+@media (max-width: 1040px) {
+  .course-row { grid-template-columns: 64px minmax(0, 1fr) minmax(200px, 240px); }
+  .course-art { display: none; }
+}
 @media (max-width: 860px) {
   .course-row { grid-template-columns: 56px minmax(0, 1fr); }
   .course-side { grid-column: 2; }
@@ -487,6 +510,8 @@ p.module-meta { display: block; font-size: 1rem; font-weight: 600; margin: 0 0 1
 /* Figures and diagrams */
 figure { margin: 24px 0; }
 .diagram, .fig > img, .fig > svg { display: block; width: 100%; height: auto; background: var(--paper); border: 1.5px solid var(--rule-2); padding: 12px; }
+.compare-col, .type-card:not(.dashed) { box-shadow: inset 0 0 0 1.5px var(--rule-2); }
+@media (min-width: 641px) { .diagram, .fig > img, .fig > svg { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); } }
 .diagram { margin: 24px 0; }
 .diagram img, .diagram svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
 figcaption { font-size: .92rem; color: var(--ink-2); margin-top: 10px; }
@@ -656,6 +681,7 @@ sup.cite a::after { content: ""; position: absolute; inset: -4px -2px; }
 
 /* ---------- Activity: scenarios ---------- */
 .check { max-width: 40em; margin: 28px 0 8px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.note, .check { max-width: 38.25rem; }
 .check > h3 { margin: 0 0 2px; }
 .check-intro { margin: 0 0 16px; color: var(--ink-2); font-size: .95rem; }
 .check .scenario h4 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
@@ -963,6 +989,10 @@ sup.cite a::after { content: ""; position: absolute; inset: -4px -2px; }
 .doc { max-width: 860px; }
 .doc > section + section { border-top: 1.5px solid var(--rule); margin-top: 32px; padding-top: 32px; }
 .doc h2 { font-size: clamp(1.5rem, 2.4vw, 1.85rem); }
+.doc h2 { display: flex; align-items: center; gap: 12px; }
+.doc h2::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--teal); }
+.doc > section:nth-of-type(3n+2) h2::before { border-radius: 3px; rotate: 45deg; background: var(--claret); }
+.doc > section:nth-of-type(3n) h2::before { border-radius: 3px; background: var(--m2); }
 .doc p, .doc ul, .doc ol { max-width: 36em; }
 .doc-list li { margin-bottom: 8px; }
 .doc li { margin-bottom: 6px; }
@@ -1243,7 +1273,6 @@ html.np-gliding { scroll-behavior: auto !important; }
 .amb-on .home-art g[clip-path] circle:nth-of-type(2) { animation-delay: .5s; } .amb-on .home-art g[clip-path] circle:nth-of-type(3) { animation-delay: 1s; }
 .amb-on .home-art g[clip-path] circle:nth-of-type(4) { animation-delay: 1.5s; } .amb-on .home-art g[clip-path] circle:nth-of-type(5) { animation-delay: 2s; }
 .amb-on .home-art path.home-pap[d^="M38 261"] { animation: amb-belt 2.2s linear 2; }
-.amb-on .m1-fly { animation: m1-bob 2.4s ease-in-out 2; }
 .module-art.amb-on > svg, .head-art.amb-on > svg, .lost-art.amb-on > svg { animation: amb-float 4.8s ease-in-out 1; }
 @keyframes amb-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes amb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
@@ -1261,6 +1290,9 @@ html.np-gliding { scroll-behavior: auto !important; }
   }
 }
 @keyframes hero-drift { to { translate: 0 90px; } }
+/* on the home page the drawing drifts less, so its live panel never slides over the next heading */
+@keyframes hero-drift-home { to { translate: 0 28px; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .hero .hero-art { animation-name: hero-drift-home; } } }
 @keyframes hero-lift { to { translate: 0 -40px; opacity: .15; } }
 
 /* ---------- Coach marks: a sticky note with a hand-drawn arrow ---------- */
@@ -1642,3 +1674,20 @@ body:has(.guide.in:not(.docked)) .site-footer { padding-bottom: 96px; }
   .site-header, .steps { position: static; }
   html { scroll-padding-top: 16px; }
 }
+
+
+/* ---------- Headline entrance (js/motion.js): the h1 arrives word by word from behind a mask,
+   then the lines under it follow. Every tx- class is added by the script, so without it,
+   or when reduced motion is asked for, nothing here applies and the text is simply there. ---------- */
+.tx-h.tx-h { animation: none; }
+.tx-m { display: inline-block; vertical-align: baseline; clip-path: inset(-.12em -.3em -.24em -.3em); }
+.tx-w { display: inline-block; will-change: transform; animation: tx-word 520ms var(--ease-out) var(--tx-d, 0ms) both; }
+.hero-copy > .tx-f, .tx-f { animation: tx-follow 420ms var(--ease-out) var(--tx-d, 0ms) backwards; }
+@keyframes tx-word { from { transform: translateY(1.3em) rotate(4deg); } to { transform: none; } }
+@keyframes tx-follow { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tx-w, .tx-f { animation: none !important; } }
+@media print { .tx-m { clip-path: none; } .tx-w, .tx-f { animation: none !important; } }
+
+/* ---------- Drawings rest: the looping parts of a picture play one loop when it comes into view, or while it is
+   pointed at (js/motion.js adds .art-go), then stop, so nothing keeps moving on its own (WCAG 2.2.2) ---------- */
+.module-art:not(.art-go) svg *, .head-art:not(.art-go) svg *, .lost-art:not(.art-go) svg *, .fig:not(.art-go) svg * { animation: none !important; }

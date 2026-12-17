@@ -17,9 +17,21 @@
 .m1-cap,.m1-tag{fill:var(--ink,#1a1817);font-size:23px;font-style:normal}
 .m1-cap{font-weight:600}
 .m1-tag{font-weight:700}
-.m1-fly{animation:m1-bob 2.4s ease-in-out 2}
+.m1-fly{animation:m1-bob 5.6s ease-in-out infinite}
+.m1-fly2{animation:m1-bob2 5.6s ease-in-out -1.9s infinite}
 @keyframes m1-bob{50%{transform:translate(3px,-5px)}}
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes m1-bob2{50%{transform:translate(-2px,-4px)}}
+.m1-ghost{animation:m1-fade 6s ease-in-out infinite}
+@keyframes m1-fade{0%,100%{opacity:1}50%{opacity:.4}}
+.m1-pt{transform-box:fill-box;transform-origin:center;animation:m1-ping 7s ease-in-out infinite}
+@keyframes m1-ping{0%,12%,100%{transform:scale(1)}6%{transform:scale(1.32)}}
+.m1-step{animation:m1-lift 7s ease-in-out infinite}
+.m1-step2{animation-delay:.9s}
+.m1-step3{animation-delay:1.8s}
+@keyframes m1-lift{0%,16%,100%{transform:translateY(0)}8%{transform:translateY(-5px)}}
+.m1-ok{transform-box:fill-box;transform-origin:center;animation:m1-pop 7s ease-in-out 2.5s infinite}
+@keyframes m1-pop{0%,14%,100%{transform:scale(1)}5%{transform:scale(1.22)}9%{transform:scale(.96)}}
+@media (prefers-reduced-motion: reduce) { .m1-art * { animation: none !important; } }
 </style>
 <defs>
 <g id="m1-bb"><circle class="m1-tl m1-o" r="13"/><ellipse class="m1-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="m1-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g>
@@ -31,16 +43,16 @@
 <g clip-path="url(#m1-scr)">
 <rect class="m1-tl3" x="228" y="32" width="302" height="188"/>
 <path class="m1-cl3" d="M330 32C334 112 400 156 530 164V32Z"/>
-<path class="m1-gh" d="M298 32L356 126L530 198M318 32L330 84L370 122L424 146L530 150"/>
-<g class="m1-tl"><circle cx="256" cy="196" r="7"/><circle cx="290" cy="164" r="7"/><circle cx="258" cy="118" r="7"/><circle cx="304" cy="202" r="7"/><circle cx="340" cy="182" r="7"/><circle cx="372" cy="204" r="7"/><circle cx="292" cy="80" r="7"/><circle cx="440" cy="198" r="7"/><circle cx="262" cy="60" r="7"/></g>
-<path class="m1-cl" d="M384 52l8 8-8 8-8-8zM432 84l8 8-8 8-8-8zM476 48l8 8-8 8-8-8zM506 112l8 8-8 8-8-8zM452 122l8 8-8 8-8-8zM410 104l8 8-8 8-8-8zM500 66l8 8-8 8-8-8z"/>
+<path class="m1-gh m1-ghost" d="M298 32L356 126L530 198M318 32L330 84L370 122L424 146L530 150"/>
+<g class="m1-tl"><circle class="m1-pt" style="animation-delay:0.00s" cx="256" cy="196" r="7"/><circle class="m1-pt" style="animation-delay:1.26s" cx="290" cy="164" r="7"/><circle class="m1-pt" style="animation-delay:2.52s" cx="258" cy="118" r="7"/><circle class="m1-pt" style="animation-delay:0.42s" cx="304" cy="202" r="7"/><circle class="m1-pt" style="animation-delay:1.68s" cx="340" cy="182" r="7"/><circle class="m1-pt" style="animation-delay:2.94s" cx="372" cy="204" r="7"/><circle class="m1-pt" style="animation-delay:0.84s" cx="292" cy="80" r="7"/><circle class="m1-pt" style="animation-delay:2.10s" cx="440" cy="198" r="7"/><circle class="m1-pt" style="animation-delay:3.36s" cx="262" cy="60" r="7"/></g>
+<g class="m1-cl"><path class="m1-pt" style="animation-delay:3.71s" d="M384 52l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:4.97s" d="M432 84l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:6.23s" d="M476 48l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:4.55s" d="M506 112l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:5.81s" d="M452 122l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:4.13s" d="M410 104l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:5.39s" d="M500 66l8 8-8 8-8-8z"/></g>
 <path class="m1-ln" d="M330 32C334 112 400 156 530 164"/>
 </g>
 <rect class="m1-o" fill="none" x="228" y="32" width="302" height="188" rx="6"/>
 <path d="M118 196C112 124 140 80 192 64" fill="none" stroke="#d6ecee" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
 <g class="m1-fly">
 <g transform="translate(-8 4) rotate(-12 140 132)"><rect class="m1-pap m1-o" x="108" y="104" width="64" height="56" rx="6"/><use href="#m1-sb" transform="translate(130 132)"/><rect class="m1-cl3" x="150" y="126" width="14" height="10" rx="3"/></g>
-<g transform="translate(-20 4) rotate(-22 186 74)"><rect class="m1-pap m1-o" x="154" y="46" width="64" height="56" rx="6"/><use href="#m1-bb" transform="translate(176 75)"/><rect class="m1-tl3" x="196" y="69" width="14" height="10" rx="3"/></g>
+<g class="m1-fly2"><g transform="translate(-20 4) rotate(-22 186 74)"><rect class="m1-pap m1-o" x="154" y="46" width="64" height="56" rx="6"/><use href="#m1-bb" transform="translate(176 75)"/><rect class="m1-tl3" x="196" y="69" width="14" height="10" rx="3"/></g></g>
 </g>
 <rect class="m1-or m1-o" x="18" y="362" width="524" height="30" rx="6"/>
 <rect class="m1-or2 m1-o" x="8" y="350" width="544" height="16" rx="6"/>
@@ -51,7 +63,7 @@
 <path class="m1-tl3 m1-o" d="M50 292H176a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H50L34 310Z"/>
 <circle class="m1-ink" cx="47" cy="310" r="3.5"/>
 <text class="m1-tag" x="120" y="318" text-anchor="middle">Blueberry</text>
-<g transform="rotate(-3 278 308)"><rect class="m1-pap m1-o" x="232" y="264" width="92" height="88" rx="6"/><g transform="translate(238 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0L52 52V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0L52 52" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="278" y="342" text-anchor="middle">rough</text></g>
-<g transform="rotate(2 388 308)"><rect class="m1-pap m1-o" x="342" y="264" width="92" height="88" rx="6"/><g transform="translate(348 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M28 0L34 20L30 32L50 42L80 44V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M28 0L34 20L30 32L50 42L80 44" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="388" y="342" text-anchor="middle">closer</text></g>
-<g transform="rotate(-2 498 308)"><rect class="m1-pap m1-o" x="452" y="264" width="92" height="88" rx="6"/><g transform="translate(458 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0C32 26 50 40 80 42V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0C32 26 50 40 80 42" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="498" y="342" text-anchor="middle">solid</text><circle class="m1-tl m1-o" cx="540" cy="268" r="13"/><path d="M534 268l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="m1-step m1-step1"><g transform="rotate(-3 278 308)"><rect class="m1-pap m1-o" x="232" y="264" width="92" height="88" rx="6"/><g transform="translate(238 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0L52 52V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0L52 52" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="278" y="342" text-anchor="middle">rough</text></g></g>
+<g class="m1-step m1-step2"><g transform="rotate(2 388 308)"><rect class="m1-pap m1-o" x="342" y="264" width="92" height="88" rx="6"/><g transform="translate(348 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M28 0L34 20L30 32L50 42L80 44V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M28 0L34 20L30 32L50 42L80 44" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="388" y="342" text-anchor="middle">closer</text></g></g>
+<g class="m1-step m1-step3"><g transform="rotate(-2 498 308)"><rect class="m1-pap m1-o" x="452" y="264" width="92" height="88" rx="6"/><g transform="translate(458 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0C32 26 50 40 80 42V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0C32 26 50 40 80 42" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="498" y="342" text-anchor="middle">solid</text><g class="m1-ok"><circle class="m1-tl m1-o" cx="540" cy="268" r="13"/><path d="M534 268l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
 </svg>

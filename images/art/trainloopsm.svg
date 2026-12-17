@@ -14,27 +14,52 @@
 .tls-s{font-size:16px;font-weight:400}
 .tls-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .tls-c{font-size:16px;fill:var(--ink-2,#574b47);dominant-baseline:auto}
+.tls-art{overflow:visible}
+.trainloopsm-step{transform-box:fill-box;transform-origin:center;animation:trainloopsm-grow 8s ease-in-out infinite}
+@keyframes trainloopsm-grow{0%,17%,100%{transform:scale(1)}4%,12%{transform:scale(1.015,1.07)}}
+
+.trainloopsm-go{animation:trainloopsm-r 8s ease-in-out infinite}
+.trainloopsm-go-d{animation-name:trainloopsm-d}
+.trainloopsm-go-l{animation-name:trainloopsm-l}
+.trainloopsm-go-u{animation-name:trainloopsm-u}
+@keyframes trainloopsm-r{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(5px,0)}}
+@keyframes trainloopsm-d{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,5px)}}
+@keyframes trainloopsm-l{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(-5px,0)}}
+@keyframes trainloopsm-u{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,-5px)}}
+
+.trainloopsm-flow{fill:none;stroke:var(--m1,#0d7680);stroke-width:5;stroke-linecap:round;stroke-dasharray:12 120;stroke-dashoffset:12;opacity:0;animation:trainloopsm-run 8s linear 6.9s infinite}
+@keyframes trainloopsm-run{0%{stroke-dashoffset:12;opacity:0}1.5%{opacity:1}13%{stroke-dashoffset:-100;opacity:1}14%,100%{stroke-dashoffset:-100;opacity:0}}
+
+.trainloopsm-t2{animation-delay:2s}
+.trainloopsm-t3{animation-delay:4s}
+.trainloopsm-t4{animation-delay:6s}
+.trainloopsm-a1{animation-delay:1.2s}
+.trainloopsm-a2{animation-delay:3.2s}
+.trainloopsm-a3{animation-delay:5.2s}
+.trainloopsm-a4{animation-delay:7.2s}
+@media (prefers-reduced-motion: reduce) { .tls-art * { animation: none !important; } }
 </style>
-<rect class="tls-box" x="48" y="2" width="310" height="66" rx="8"/>
+<rect class="tls-box trainloopsm-step" x="48" y="2" width="310" height="66" rx="8"/>
 <text class="tls-t" x="66" y="24">1. Guess</text>
 <text class="tls-s" x="66" y="48">make a prediction</text>
-<path class="tls-ln" d="M203 72V86"/>
-<path class="tls-hd" d="M203 94.5L210 81.5L203 85.5L196 81.5Z"/>
-<rect class="tls-box" x="48" y="98" width="310" height="66" rx="8"/>
+<g class="trainloopsm-go trainloopsm-go-d trainloopsm-a1"><path class="tls-ln" d="M203 72V86"/>
+<path class="tls-hd" d="M203 94.5L210 81.5L203 85.5L196 81.5Z"/></g>
+<rect class="tls-box trainloopsm-step trainloopsm-t2" x="48" y="98" width="310" height="66" rx="8"/>
 <text class="tls-t" x="66" y="120">2. Check</text>
 <text class="tls-s" x="66" y="144">against the right answer</text>
-<path class="tls-ln" d="M203 168V182"/>
-<path class="tls-hd" d="M203 190.5L210 177.5L203 181.5L196 177.5Z"/>
-<rect class="tls-box" x="48" y="194" width="310" height="66" rx="8"/>
+<g class="trainloopsm-go trainloopsm-go-d trainloopsm-a2"><path class="tls-ln" d="M203 168V182"/>
+<path class="tls-hd" d="M203 190.5L210 177.5L203 181.5L196 177.5Z"/></g>
+<rect class="tls-box trainloopsm-step trainloopsm-t3" x="48" y="194" width="310" height="66" rx="8"/>
 <text class="tls-t" x="66" y="216">3. Adjust</text>
 <text class="tls-s" x="66" y="240">to be less wrong</text>
-<path class="tls-ln" d="M203 264V278"/>
-<path class="tls-hd" d="M203 286.5L210 273.5L203 277.5L196 273.5Z"/>
-<rect class="tls-deep" x="46.75" y="292.75" width="312.5" height="68.5" rx="9.25"/>
-<rect class="tls-key" x="48" y="290" width="310" height="66" rx="8"/>
+<g class="trainloopsm-go trainloopsm-go-d trainloopsm-a3"><path class="tls-ln" d="M203 264V278"/>
+<path class="tls-hd" d="M203 286.5L210 273.5L203 277.5L196 273.5Z"/></g>
+<g class="trainloopsm-step trainloopsm-t4"><rect class="tls-deep" x="46.75" y="292.75" width="312.5" height="68.5" rx="9.25"/>
+<rect class="tls-key" x="48" y="290" width="310" height="66" rx="8"/></g>
 <text class="tls-w" x="66" y="312">4. Repeat</text>
 <text class="tls-w" x="66" y="336">millions of times</text>
 <path class="tls-ln" d="M44 323H25a9 9 0 0 1-9-9V44a9 9 0 0 1 9-9H36"/>
+<path class="trainloopsm-flow" pathLength="100" d="M44 323H25a9 9 0 0 1-9-9V44a9 9 0 0 1 9-9H36"/>
 <path class="tls-hd" d="M45.5 35L32.5 28L36.5 35L32.5 42Z"/>
 <text class="tls-c" x="2" y="390">The finished pattern is called a model.</text>
 </svg>

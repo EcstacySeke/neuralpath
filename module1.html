@@ -86,9 +86,21 @@
 .m1-cap,.m1-tag{fill:var(--ink,#1a1817);font-size:23px;font-style:normal}
 .m1-cap{font-weight:600}
 .m1-tag{font-weight:700}
-.m1-fly{animation:m1-bob 2.4s ease-in-out 2}
+.m1-fly{animation:m1-bob 5.6s ease-in-out infinite}
+.m1-fly2{animation:m1-bob2 5.6s ease-in-out -1.9s infinite}
 @keyframes m1-bob{50%{transform:translate(3px,-5px)}}
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes m1-bob2{50%{transform:translate(-2px,-4px)}}
+.m1-ghost{animation:m1-fade 6s ease-in-out infinite}
+@keyframes m1-fade{0%,100%{opacity:1}50%{opacity:.4}}
+.m1-pt{transform-box:fill-box;transform-origin:center;animation:m1-ping 7s ease-in-out infinite}
+@keyframes m1-ping{0%,12%,100%{transform:scale(1)}6%{transform:scale(1.32)}}
+.m1-step{animation:m1-lift 7s ease-in-out infinite}
+.m1-step2{animation-delay:.9s}
+.m1-step3{animation-delay:1.8s}
+@keyframes m1-lift{0%,16%,100%{transform:translateY(0)}8%{transform:translateY(-5px)}}
+.m1-ok{transform-box:fill-box;transform-origin:center;animation:m1-pop 7s ease-in-out 2.5s infinite}
+@keyframes m1-pop{0%,14%,100%{transform:scale(1)}5%{transform:scale(1.22)}9%{transform:scale(.96)}}
+@media (prefers-reduced-motion: reduce) { .m1-art * { animation: none !important; } }
 </style>
 <defs>
 <g id="m1-bb"><circle class="m1-tl m1-o" r="13"/><ellipse class="m1-tl2" cx="-6.5" cy="2" rx="2.2" ry="4" transform="rotate(20 -6.5 2)"/><path class="m1-ink" d="M0 -9.6L1.2 -6.6L4.4 -6.4L1.9 -4.4L2.7 -1.3L0 -3L-2.7 -1.3L-1.9 -4.4L-4.4 -6.4L-1.2 -6.6Z"/></g>
@@ -100,16 +112,16 @@
 <g clip-path="url(#m1-scr)">
 <rect class="m1-tl3" x="228" y="32" width="302" height="188"/>
 <path class="m1-cl3" d="M330 32C334 112 400 156 530 164V32Z"/>
-<path class="m1-gh" d="M298 32L356 126L530 198M318 32L330 84L370 122L424 146L530 150"/>
-<g class="m1-tl"><circle cx="256" cy="196" r="7"/><circle cx="290" cy="164" r="7"/><circle cx="258" cy="118" r="7"/><circle cx="304" cy="202" r="7"/><circle cx="340" cy="182" r="7"/><circle cx="372" cy="204" r="7"/><circle cx="292" cy="80" r="7"/><circle cx="440" cy="198" r="7"/><circle cx="262" cy="60" r="7"/></g>
-<path class="m1-cl" d="M384 52l8 8-8 8-8-8zM432 84l8 8-8 8-8-8zM476 48l8 8-8 8-8-8zM506 112l8 8-8 8-8-8zM452 122l8 8-8 8-8-8zM410 104l8 8-8 8-8-8zM500 66l8 8-8 8-8-8z"/>
+<path class="m1-gh m1-ghost" d="M298 32L356 126L530 198M318 32L330 84L370 122L424 146L530 150"/>
+<g class="m1-tl"><circle class="m1-pt" style="animation-delay:0.00s" cx="256" cy="196" r="7"/><circle class="m1-pt" style="animation-delay:1.26s" cx="290" cy="164" r="7"/><circle class="m1-pt" style="animation-delay:2.52s" cx="258" cy="118" r="7"/><circle class="m1-pt" style="animation-delay:0.42s" cx="304" cy="202" r="7"/><circle class="m1-pt" style="animation-delay:1.68s" cx="340" cy="182" r="7"/><circle class="m1-pt" style="animation-delay:2.94s" cx="372" cy="204" r="7"/><circle class="m1-pt" style="animation-delay:0.84s" cx="292" cy="80" r="7"/><circle class="m1-pt" style="animation-delay:2.10s" cx="440" cy="198" r="7"/><circle class="m1-pt" style="animation-delay:3.36s" cx="262" cy="60" r="7"/></g>
+<g class="m1-cl"><path class="m1-pt" style="animation-delay:3.71s" d="M384 52l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:4.97s" d="M432 84l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:6.23s" d="M476 48l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:4.55s" d="M506 112l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:5.81s" d="M452 122l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:4.13s" d="M410 104l8 8-8 8-8-8z"/><path class="m1-pt" style="animation-delay:5.39s" d="M500 66l8 8-8 8-8-8z"/></g>
 <path class="m1-ln" d="M330 32C334 112 400 156 530 164"/>
 </g>
 <rect class="m1-o" fill="none" x="228" y="32" width="302" height="188" rx="6"/>
 <path d="M118 196C112 124 140 80 192 64" fill="none" stroke="#d6ecee" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
 <g class="m1-fly">
 <g transform="translate(-8 4) rotate(-12 140 132)"><rect class="m1-pap m1-o" x="108" y="104" width="64" height="56" rx="6"/><use href="#m1-sb" transform="translate(130 132)"/><rect class="m1-cl3" x="150" y="126" width="14" height="10" rx="3"/></g>
-<g transform="translate(-20 4) rotate(-22 186 74)"><rect class="m1-pap m1-o" x="154" y="46" width="64" height="56" rx="6"/><use href="#m1-bb" transform="translate(176 75)"/><rect class="m1-tl3" x="196" y="69" width="14" height="10" rx="3"/></g>
+<g class="m1-fly2"><g transform="translate(-20 4) rotate(-22 186 74)"><rect class="m1-pap m1-o" x="154" y="46" width="64" height="56" rx="6"/><use href="#m1-bb" transform="translate(176 75)"/><rect class="m1-tl3" x="196" y="69" width="14" height="10" rx="3"/></g></g>
 </g>
 <rect class="m1-or m1-o" x="18" y="362" width="524" height="30" rx="6"/>
 <rect class="m1-or2 m1-o" x="8" y="350" width="544" height="16" rx="6"/>
@@ -120,9 +132,9 @@
 <path class="m1-tl3 m1-o" d="M50 292H176a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H50L34 310Z"/>
 <circle class="m1-ink" cx="47" cy="310" r="3.5"/>
 <text class="m1-tag" x="120" y="318" text-anchor="middle">Blueberry</text>
-<g transform="rotate(-3 278 308)"><rect class="m1-pap m1-o" x="232" y="264" width="92" height="88" rx="6"/><g transform="translate(238 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0L52 52V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0L52 52" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="278" y="342" text-anchor="middle">rough</text></g>
-<g transform="rotate(2 388 308)"><rect class="m1-pap m1-o" x="342" y="264" width="92" height="88" rx="6"/><g transform="translate(348 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M28 0L34 20L30 32L50 42L80 44V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M28 0L34 20L30 32L50 42L80 44" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="388" y="342" text-anchor="middle">closer</text></g>
-<g transform="rotate(-2 498 308)"><rect class="m1-pap m1-o" x="452" y="264" width="92" height="88" rx="6"/><g transform="translate(458 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0C32 26 50 40 80 42V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0C32 26 50 40 80 42" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="498" y="342" text-anchor="middle">solid</text><circle class="m1-tl m1-o" cx="540" cy="268" r="13"/><path d="M534 268l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="m1-step m1-step1"><g transform="rotate(-3 278 308)"><rect class="m1-pap m1-o" x="232" y="264" width="92" height="88" rx="6"/><g transform="translate(238 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0L52 52V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0L52 52" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="278" y="342" text-anchor="middle">rough</text></g></g>
+<g class="m1-step m1-step2"><g transform="rotate(2 388 308)"><rect class="m1-pap m1-o" x="342" y="264" width="92" height="88" rx="6"/><g transform="translate(348 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M28 0L34 20L30 32L50 42L80 44V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M28 0L34 20L30 32L50 42L80 44" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="388" y="342" text-anchor="middle">closer</text></g></g>
+<g class="m1-step m1-step3"><g transform="rotate(-2 498 308)"><rect class="m1-pap m1-o" x="452" y="264" width="92" height="88" rx="6"/><g transform="translate(458 270)"><rect class="m1-tl3" width="80" height="52"/><path class="m1-cl3" d="M30 0C32 26 50 40 80 42V0Z"/><circle class="m1-tl" cx="14" cy="38" r="4"/><circle class="m1-tl" cx="26" cy="22" r="4"/><path class="m1-cl" d="M62 9l5 5-5 5-5-5zM70 25l5 5-5 5-5-5z"/><path class="m1-ln" d="M30 0C32 26 50 40 80 42" style="stroke-width:2.5"/><rect class="m1-o" fill="none" width="80" height="52"/></g><text class="m1-cap" x="498" y="342" text-anchor="middle">solid</text><g class="m1-ok"><circle class="m1-tl m1-o" cx="540" cy="268" r="13"/><path d="M534 268l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
 </svg><!--ART:m1:end-->
         </figure>
       </div>
@@ -181,6 +193,20 @@
 .rm-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .rm-plus{font-size:20px;font-weight:700;fill:var(--ink-2,#574b47)}
 @media (max-width:600px){.rm-h,.rm-t{font-size:26px}.rm-s{font-size:25px}.rm-w{font-size:27px}.rm-plus{font-size:26px}}
+.rm-art{overflow:visible}
+.rulesml-flow{fill:none;stroke:var(--m1,#0d7680);stroke-width:5;stroke-linecap:round;stroke-dasharray:16 120;stroke-dashoffset:16;opacity:0;animation:rulesml-run 8s linear infinite}
+@keyframes rulesml-run{0%{stroke-dashoffset:16;opacity:0}1.5%{opacity:1}11%{stroke-dashoffset:-100;opacity:1}12%,100%{stroke-dashoffset:-100;opacity:0}}
+
+.rulesml-box{transform-box:fill-box;transform-origin:center;animation:rulesml-grow 8s ease-in-out infinite}
+@keyframes rulesml-grow{0%,15%,100%{transform:scale(1)}5%,9%{transform:scale(1.04,1.1)}}
+.rulesml-d1{animation-delay:.8s}
+.rulesml-d2{animation-delay:1.4s}
+.rulesml-d3{animation-delay:2.1s}
+.rulesml-d4{animation-delay:4s}
+.rulesml-d5{animation-delay:4.8s}
+.rulesml-d6{animation-delay:5.4s}
+.rulesml-d7{animation-delay:6.1s}
+@media (prefers-reduced-motion: reduce) { .rm-art * { animation: none !important; } }
 </style>
 <text class="rm-h" x="2" y="27">Regular program</text>
 <rect class="rm-box" x="2" y="40" width="168" height="42" rx="8"/>
@@ -189,12 +215,15 @@
 <text class="rm-t" x="86" y="127">Data</text>
 <text class="rm-plus" x="86" y="94">+</text>
 <path class="rm-ln" d="M172 61C198 61 198 94 216 94H230M172 127C198 127 198 94 216 94"/>
+<path class="rulesml-flow" pathLength="100" d="M172 61C198 61 198 94 216 94H230"/>
+<path class="rulesml-flow" pathLength="100" d="M172 127C198 127 198 94 216 94H230"/>
 <path class="rm-hd" d="M240 94L227 87L231 94L227 101Z"/>
-<rect class="rm-box" x="244" y="68" width="150" height="52" rx="8"/>
+<rect class="rm-box rulesml-box rulesml-d1" x="244" y="68" width="150" height="52" rx="8"/>
 <text class="rm-t" x="319" y="94">Computer</text>
 <path class="rm-ln" d="M398 94H443"/>
+<path class="rulesml-flow rulesml-d2" pathLength="100" d="M398 94H443"/>
 <path class="rm-hd" d="M453 94L440 87L444 94L440 101Z"/>
-<rect class="rm-box" x="456" y="68" width="182" height="52" rx="8"/>
+<rect class="rm-box rulesml-box rulesml-d3" x="456" y="68" width="182" height="52" rx="8"/>
 <text class="rm-t" x="547" y="94">Answers</text>
 <path class="rm-rule" d="M2 172H638"/>
 <text class="rm-h" x="2" y="203">Machine learning</text>
@@ -204,13 +233,16 @@
 <text class="rm-t" x="86" y="303">Answers</text>
 <text class="rm-plus" x="86" y="270">+</text>
 <path class="rm-ln" d="M172 237C198 237 198 270 216 270H230M172 303C198 303 198 270 216 270"/>
+<path class="rulesml-flow rulesml-d4" pathLength="100" d="M172 237C198 237 198 270 216 270H230"/>
+<path class="rulesml-flow rulesml-d4" pathLength="100" d="M172 303C198 303 198 270 216 270H230"/>
 <path class="rm-hd" d="M240 270L227 263L231 270L227 277Z"/>
-<rect class="rm-deep" x="242.75" y="246.75" width="152.5" height="54.5" rx="9.25"/>
-<rect class="rm-key" x="244" y="244" width="150" height="52" rx="8"/>
+<g class="rulesml-box rulesml-d5"><rect class="rm-deep" x="242.75" y="246.75" width="152.5" height="54.5" rx="9.25"/>
+<rect class="rm-key" x="244" y="244" width="150" height="52" rx="8"/></g>
 <text class="rm-w" x="319" y="270">Training</text>
 <path class="rm-ln" d="M398 270H443"/>
+<path class="rulesml-flow rulesml-d6" pathLength="100" d="M398 270H443"/>
 <path class="rm-hd" d="M453 270L440 263L444 270L440 277Z"/>
-<rect class="rm-box" x="456" y="232" width="182" height="76" rx="8"/>
+<rect class="rm-box rulesml-box rulesml-d7" x="456" y="232" width="182" height="76" rx="8"/>
 <text class="rm-t rm-tb" x="547" y="255">Rules,</text>
 <text class="rm-s" x="547" y="285">called a model</text>
 </svg><!--ART:rulesml:end-->
@@ -233,6 +265,20 @@
 .rms-tr{font-size:16px;font-weight:400}
 .rms-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .rms-plus{font-size:22px;font-weight:700;fill:var(--ink-2,#574b47)}
+.rms-art{overflow:visible}
+.rulesmlsm-flow{fill:none;stroke:var(--m1,#0d7680);stroke-width:5;stroke-linecap:round;stroke-dasharray:16 120;stroke-dashoffset:16;opacity:0;animation:rulesmlsm-run 8s linear infinite}
+@keyframes rulesmlsm-run{0%{stroke-dashoffset:16;opacity:0}1.5%{opacity:1}11%{stroke-dashoffset:-100;opacity:1}12%,100%{stroke-dashoffset:-100;opacity:0}}
+
+.rulesmlsm-box{transform-box:fill-box;transform-origin:center;animation:rulesmlsm-grow 8s ease-in-out infinite}
+@keyframes rulesmlsm-grow{0%,15%,100%{transform:scale(1)}5%,9%{transform:scale(1.02,1.08)}}
+.rulesmlsm-d1{animation-delay:.8s}
+.rulesmlsm-d2{animation-delay:1.4s}
+.rulesmlsm-d3{animation-delay:2.1s}
+.rulesmlsm-d4{animation-delay:4s}
+.rulesmlsm-d5{animation-delay:4.8s}
+.rulesmlsm-d6{animation-delay:5.4s}
+.rulesmlsm-d7{animation-delay:6.1s}
+@media (prefers-reduced-motion: reduce) { .rms-art * { animation: none !important; } }
 </style>
 <text class="rms-h" x="2" y="22">Regular program</text>
 <rect class="rms-box" x="2" y="36" width="150" height="44" rx="8"/>
@@ -241,12 +287,15 @@
 <text class="rms-t" x="283" y="58">Data</text>
 <text class="rms-plus" x="180" y="58">+</text>
 <path class="rms-ln" d="M77 82C77 102 180 96 180 114V118M283 82C283 102 180 96 180 114"/>
+<path class="rulesmlsm-flow" pathLength="100" d="M77 82C77 102 180 96 180 114V118"/>
+<path class="rulesmlsm-flow" pathLength="100" d="M283 82C283 102 180 96 180 114V118"/>
 <path class="rms-hd" d="M180 127.5L187 114.5L180 118.5L173 114.5Z"/>
-<rect class="rms-box" x="90" y="131" width="180" height="48" rx="8"/>
+<rect class="rms-box rulesmlsm-box rulesmlsm-d1" x="90" y="131" width="180" height="48" rx="8"/>
 <text class="rms-t" x="180" y="155">Computer</text>
 <path class="rms-ln" d="M180 184V203"/>
+<path class="rulesmlsm-flow rulesmlsm-d2" pathLength="100" d="M180 184V203"/>
 <path class="rms-hd" d="M180 212.5L187 199.5L180 203.5L173 199.5Z"/>
-<rect class="rms-box" x="40" y="216" width="280" height="48" rx="8"/>
+<rect class="rms-box rulesmlsm-box rulesmlsm-d3" x="40" y="216" width="280" height="48" rx="8"/>
 <text class="rms-t" x="180" y="240">Answers</text>
 <path class="rms-rule" d="M2 282H358"/>
 <text class="rms-h" x="2" y="316">Machine learning</text>
@@ -256,13 +305,16 @@
 <text class="rms-t" x="283" y="352">Answers</text>
 <text class="rms-plus" x="180" y="352">+</text>
 <path class="rms-ln" d="M77 376C77 396 180 390 180 408V412M283 376C283 396 180 390 180 408"/>
+<path class="rulesmlsm-flow rulesmlsm-d4" pathLength="100" d="M77 376C77 396 180 390 180 408V412"/>
+<path class="rulesmlsm-flow rulesmlsm-d4" pathLength="100" d="M283 376C283 396 180 390 180 408V412"/>
 <path class="rms-hd" d="M180 421.5L187 408.5L180 412.5L173 408.5Z"/>
-<rect class="rms-deep" x="88.75" y="427.75" width="182.5" height="50.5" rx="9.25"/>
-<rect class="rms-key" x="90" y="425" width="180" height="48" rx="8"/>
+<g class="rulesmlsm-box rulesmlsm-d5"><rect class="rms-deep" x="88.75" y="427.75" width="182.5" height="50.5" rx="9.25"/>
+<rect class="rms-key" x="90" y="425" width="180" height="48" rx="8"/></g>
 <text class="rms-w" x="180" y="449">Training</text>
 <path class="rms-ln" d="M180 482V497"/>
+<path class="rulesmlsm-flow rulesmlsm-d6" pathLength="100" d="M180 482V497"/>
 <path class="rms-hd" d="M180 506.5L187 493.5L180 497.5L173 493.5Z"/>
-<rect class="rms-box" x="40" y="510" width="280" height="48" rx="8"/>
+<rect class="rms-box rulesmlsm-box rulesmlsm-d7" x="40" y="510" width="280" height="48" rx="8"/>
 <text class="rms-t" x="180" y="534"><tspan class="rms-tb">Rules,</tspan> <tspan class="rms-tr">called a model</tspan></text>
 </svg><!--ART:rulesmlsm:end-->
             <figcaption><b>Figure 1.</b> A regular program turns rules and data into answers. Machine learning turns data and answers into rules, called a model. Source: NeuralPath.</figcaption>
@@ -367,25 +419,45 @@
 .tl-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .tl-c{font-size:15px;fill:var(--ink-2,#574b47);dominant-baseline:auto}
 @media (max-width:600px){.tl-t{font-size:26px}.tl-s,.tl-c{font-size:24px}.tl-w{font-size:26px}}
+.tl-art{overflow:visible}
+.trainloop-step{transform-box:fill-box;transform-origin:center;animation:trainloop-grow 8s ease-in-out infinite}
+@keyframes trainloop-grow{0%,17%,100%{transform:scale(1)}4%,12%{transform:scale(1.025,1.085)}}
+
+.trainloop-go{animation:trainloop-r 8s ease-in-out infinite}
+.trainloop-go-d{animation-name:trainloop-d}
+.trainloop-go-l{animation-name:trainloop-l}
+.trainloop-go-u{animation-name:trainloop-u}
+@keyframes trainloop-r{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(5px,0)}}
+@keyframes trainloop-d{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,5px)}}
+@keyframes trainloop-l{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(-5px,0)}}
+@keyframes trainloop-u{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,-5px)}}
+
+.trainloop-t2{animation-delay:2s}
+.trainloop-t3{animation-delay:4s}
+.trainloop-t4{animation-delay:6s}
+.trainloop-a1{animation-delay:1.2s}
+.trainloop-a2{animation-delay:3.2s}
+.trainloop-a3{animation-delay:5.2s}
+.trainloop-a4{animation-delay:7.2s}
+@media (prefers-reduced-motion: reduce) { .tl-art * { animation: none !important; } }
 </style>
-<rect class="tl-box" x="2" y="2" width="296" height="82" rx="8"/>
+<rect class="tl-box trainloop-step" x="2" y="2" width="296" height="82" rx="8"/>
 <text class="tl-t" x="22" y="30">1. Guess</text>
 <text class="tl-s" x="22" y="59">make a prediction</text>
-<rect class="tl-box" x="342" y="2" width="296" height="82" rx="8"/>
+<rect class="tl-box trainloop-step trainloop-t2" x="342" y="2" width="296" height="82" rx="8"/>
 <text class="tl-t" x="362" y="30">2. Check</text>
 <text class="tl-s" x="362" y="59">against the right answer</text>
-<rect class="tl-box" x="342" y="126" width="296" height="82" rx="8"/>
+<rect class="tl-box trainloop-step trainloop-t3" x="342" y="126" width="296" height="82" rx="8"/>
 <text class="tl-t" x="362" y="154">3. Adjust</text>
 <text class="tl-s" x="362" y="183">to be less wrong</text>
-<rect class="tl-deep" x="0.75" y="128.75" width="298.5" height="84.5" rx="9.25"/>
-<rect class="tl-key" x="2" y="126" width="296" height="82" rx="8"/>
+<g class="trainloop-step trainloop-t4"><rect class="tl-deep" x="0.75" y="128.75" width="298.5" height="84.5" rx="9.25"/>
+<rect class="tl-key" x="2" y="126" width="296" height="82" rx="8"/></g>
 <text class="tl-w" x="22" y="153">4. Repeat</text>
 <text class="tl-w" x="22" y="183">millions of times</text>
-<path class="tl-ln" d="M303 43H330M490 89V115M337 167H311M150 121V96"/>
-<path class="tl-hd" d="M339.5 43L326.5 36L330.5 43L326.5 50Z"/>
-<path class="tl-hd" d="M490 123.5L497 110.5L490 114.5L483 110.5Z"/>
-<path class="tl-hd" d="M302.5 167L315.5 174L311.5 167L315.5 160Z"/>
-<path class="tl-hd" d="M150 86.5L143 99.5L150 95.5L157 99.5Z"/>
+<g class="trainloop-go trainloop-a1"><path class="tl-ln" d="M303 43H330"/><path class="tl-hd" d="M339.5 43L326.5 36L330.5 43L326.5 50Z"/></g>
+<g class="trainloop-go trainloop-go-d trainloop-a2"><path class="tl-ln" d="M490 89V115"/><path class="tl-hd" d="M490 123.5L497 110.5L490 114.5L483 110.5Z"/></g>
+<g class="trainloop-go trainloop-go-l trainloop-a3"><path class="tl-ln" d="M337 167H311"/><path class="tl-hd" d="M302.5 167L315.5 174L311.5 167L315.5 160Z"/></g>
+<g class="trainloop-go trainloop-go-u trainloop-a4"><path class="tl-ln" d="M150 121V96"/><path class="tl-hd" d="M150 86.5L143 99.5L150 95.5L157 99.5Z"/></g>
 <text class="tl-c" x="2" y="246">The finished pattern is called a model.</text>
 </svg><!--ART:trainloop:end-->
             <!--ART:trainloopsm:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 402" role="img" aria-labelledby="tls-title tls-desc" class="tls-art art-sm">
@@ -404,27 +476,52 @@
 .tls-s{font-size:16px;font-weight:400}
 .tls-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .tls-c{font-size:16px;fill:var(--ink-2,#574b47);dominant-baseline:auto}
+.tls-art{overflow:visible}
+.trainloopsm-step{transform-box:fill-box;transform-origin:center;animation:trainloopsm-grow 8s ease-in-out infinite}
+@keyframes trainloopsm-grow{0%,17%,100%{transform:scale(1)}4%,12%{transform:scale(1.015,1.07)}}
+
+.trainloopsm-go{animation:trainloopsm-r 8s ease-in-out infinite}
+.trainloopsm-go-d{animation-name:trainloopsm-d}
+.trainloopsm-go-l{animation-name:trainloopsm-l}
+.trainloopsm-go-u{animation-name:trainloopsm-u}
+@keyframes trainloopsm-r{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(5px,0)}}
+@keyframes trainloopsm-d{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,5px)}}
+@keyframes trainloopsm-l{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(-5px,0)}}
+@keyframes trainloopsm-u{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,-5px)}}
+
+.trainloopsm-flow{fill:none;stroke:var(--m1,#0d7680);stroke-width:5;stroke-linecap:round;stroke-dasharray:12 120;stroke-dashoffset:12;opacity:0;animation:trainloopsm-run 8s linear 6.9s infinite}
+@keyframes trainloopsm-run{0%{stroke-dashoffset:12;opacity:0}1.5%{opacity:1}13%{stroke-dashoffset:-100;opacity:1}14%,100%{stroke-dashoffset:-100;opacity:0}}
+
+.trainloopsm-t2{animation-delay:2s}
+.trainloopsm-t3{animation-delay:4s}
+.trainloopsm-t4{animation-delay:6s}
+.trainloopsm-a1{animation-delay:1.2s}
+.trainloopsm-a2{animation-delay:3.2s}
+.trainloopsm-a3{animation-delay:5.2s}
+.trainloopsm-a4{animation-delay:7.2s}
+@media (prefers-reduced-motion: reduce) { .tls-art * { animation: none !important; } }
 </style>
-<rect class="tls-box" x="48" y="2" width="310" height="66" rx="8"/>
+<rect class="tls-box trainloopsm-step" x="48" y="2" width="310" height="66" rx="8"/>
 <text class="tls-t" x="66" y="24">1. Guess</text>
 <text class="tls-s" x="66" y="48">make a prediction</text>
-<path class="tls-ln" d="M203 72V86"/>
-<path class="tls-hd" d="M203 94.5L210 81.5L203 85.5L196 81.5Z"/>
-<rect class="tls-box" x="48" y="98" width="310" height="66" rx="8"/>
+<g class="trainloopsm-go trainloopsm-go-d trainloopsm-a1"><path class="tls-ln" d="M203 72V86"/>
+<path class="tls-hd" d="M203 94.5L210 81.5L203 85.5L196 81.5Z"/></g>
+<rect class="tls-box trainloopsm-step trainloopsm-t2" x="48" y="98" width="310" height="66" rx="8"/>
 <text class="tls-t" x="66" y="120">2. Check</text>
 <text class="tls-s" x="66" y="144">against the right answer</text>
-<path class="tls-ln" d="M203 168V182"/>
-<path class="tls-hd" d="M203 190.5L210 177.5L203 181.5L196 177.5Z"/>
-<rect class="tls-box" x="48" y="194" width="310" height="66" rx="8"/>
+<g class="trainloopsm-go trainloopsm-go-d trainloopsm-a2"><path class="tls-ln" d="M203 168V182"/>
+<path class="tls-hd" d="M203 190.5L210 177.5L203 181.5L196 177.5Z"/></g>
+<rect class="tls-box trainloopsm-step trainloopsm-t3" x="48" y="194" width="310" height="66" rx="8"/>
 <text class="tls-t" x="66" y="216">3. Adjust</text>
 <text class="tls-s" x="66" y="240">to be less wrong</text>
-<path class="tls-ln" d="M203 264V278"/>
-<path class="tls-hd" d="M203 286.5L210 273.5L203 277.5L196 273.5Z"/>
-<rect class="tls-deep" x="46.75" y="292.75" width="312.5" height="68.5" rx="9.25"/>
-<rect class="tls-key" x="48" y="290" width="310" height="66" rx="8"/>
+<g class="trainloopsm-go trainloopsm-go-d trainloopsm-a3"><path class="tls-ln" d="M203 264V278"/>
+<path class="tls-hd" d="M203 286.5L210 273.5L203 277.5L196 273.5Z"/></g>
+<g class="trainloopsm-step trainloopsm-t4"><rect class="tls-deep" x="46.75" y="292.75" width="312.5" height="68.5" rx="9.25"/>
+<rect class="tls-key" x="48" y="290" width="310" height="66" rx="8"/></g>
 <text class="tls-w" x="66" y="312">4. Repeat</text>
 <text class="tls-w" x="66" y="336">millions of times</text>
 <path class="tls-ln" d="M44 323H25a9 9 0 0 1-9-9V44a9 9 0 0 1 9-9H36"/>
+<path class="trainloopsm-flow" pathLength="100" d="M44 323H25a9 9 0 0 1-9-9V44a9 9 0 0 1 9-9H36"/>
 <path class="tls-hd" d="M45.5 35L32.5 28L36.5 35L32.5 42Z"/>
 <text class="tls-c" x="2" y="390">The finished pattern is called a model.</text>
 </svg><!--ART:trainloopsm:end-->
@@ -615,6 +712,7 @@
   <!--FOOTER:end-->
   <script src="js/sfx.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/checks.js"></script>
   <script src="js/trainer.js"></script>
   <script src="js/module1.js"></script>

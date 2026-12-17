@@ -15,24 +15,44 @@
 .tl-w{fill:var(--paper,#fff);font-size:19px;font-weight:700}
 .tl-c{font-size:15px;fill:var(--ink-2,#574b47);dominant-baseline:auto}
 @media (max-width:600px){.tl-t{font-size:26px}.tl-s,.tl-c{font-size:24px}.tl-w{font-size:26px}}
+.tl-art{overflow:visible}
+.trainloop-step{transform-box:fill-box;transform-origin:center;animation:trainloop-grow 8s ease-in-out infinite}
+@keyframes trainloop-grow{0%,17%,100%{transform:scale(1)}4%,12%{transform:scale(1.025,1.085)}}
+
+.trainloop-go{animation:trainloop-r 8s ease-in-out infinite}
+.trainloop-go-d{animation-name:trainloop-d}
+.trainloop-go-l{animation-name:trainloop-l}
+.trainloop-go-u{animation-name:trainloop-u}
+@keyframes trainloop-r{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(5px,0)}}
+@keyframes trainloop-d{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,5px)}}
+@keyframes trainloop-l{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(-5px,0)}}
+@keyframes trainloop-u{0%,11%,100%{transform:translate(0,0)}5%{transform:translate(0,-5px)}}
+
+.trainloop-t2{animation-delay:2s}
+.trainloop-t3{animation-delay:4s}
+.trainloop-t4{animation-delay:6s}
+.trainloop-a1{animation-delay:1.2s}
+.trainloop-a2{animation-delay:3.2s}
+.trainloop-a3{animation-delay:5.2s}
+.trainloop-a4{animation-delay:7.2s}
+@media (prefers-reduced-motion: reduce) { .tl-art * { animation: none !important; } }
 </style>
-<rect class="tl-box" x="2" y="2" width="296" height="82" rx="8"/>
+<rect class="tl-box trainloop-step" x="2" y="2" width="296" height="82" rx="8"/>
 <text class="tl-t" x="22" y="30">1. Guess</text>
 <text class="tl-s" x="22" y="59">make a prediction</text>
-<rect class="tl-box" x="342" y="2" width="296" height="82" rx="8"/>
+<rect class="tl-box trainloop-step trainloop-t2" x="342" y="2" width="296" height="82" rx="8"/>
 <text class="tl-t" x="362" y="30">2. Check</text>
 <text class="tl-s" x="362" y="59">against the right answer</text>
-<rect class="tl-box" x="342" y="126" width="296" height="82" rx="8"/>
+<rect class="tl-box trainloop-step trainloop-t3" x="342" y="126" width="296" height="82" rx="8"/>
 <text class="tl-t" x="362" y="154">3. Adjust</text>
 <text class="tl-s" x="362" y="183">to be less wrong</text>
-<rect class="tl-deep" x="0.75" y="128.75" width="298.5" height="84.5" rx="9.25"/>
-<rect class="tl-key" x="2" y="126" width="296" height="82" rx="8"/>
+<g class="trainloop-step trainloop-t4"><rect class="tl-deep" x="0.75" y="128.75" width="298.5" height="84.5" rx="9.25"/>
+<rect class="tl-key" x="2" y="126" width="296" height="82" rx="8"/></g>
 <text class="tl-w" x="22" y="153">4. Repeat</text>
 <text class="tl-w" x="22" y="183">millions of times</text>
-<path class="tl-ln" d="M303 43H330M490 89V115M337 167H311M150 121V96"/>
-<path class="tl-hd" d="M339.5 43L326.5 36L330.5 43L326.5 50Z"/>
-<path class="tl-hd" d="M490 123.5L497 110.5L490 114.5L483 110.5Z"/>
-<path class="tl-hd" d="M302.5 167L315.5 174L311.5 167L315.5 160Z"/>
-<path class="tl-hd" d="M150 86.5L143 99.5L150 95.5L157 99.5Z"/>
+<g class="trainloop-go trainloop-a1"><path class="tl-ln" d="M303 43H330"/><path class="tl-hd" d="M339.5 43L326.5 36L330.5 43L326.5 50Z"/></g>
+<g class="trainloop-go trainloop-go-d trainloop-a2"><path class="tl-ln" d="M490 89V115"/><path class="tl-hd" d="M490 123.5L497 110.5L490 114.5L483 110.5Z"/></g>
+<g class="trainloop-go trainloop-go-l trainloop-a3"><path class="tl-ln" d="M337 167H311"/><path class="tl-hd" d="M302.5 167L315.5 174L311.5 167L315.5 160Z"/></g>
+<g class="trainloop-go trainloop-go-u trainloop-a4"><path class="tl-ln" d="M150 121V96"/><path class="tl-hd" d="M150 86.5L143 99.5L150 95.5L157 99.5Z"/></g>
 <text class="tl-c" x="2" y="246">The finished pattern is called a model.</text>
 </svg>

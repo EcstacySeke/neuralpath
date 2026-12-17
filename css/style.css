@@ -1691,3 +1691,600 @@ body:has(.guide.in:not(.docked)) .site-footer { padding-bottom: 96px; }
 /* ---------- Drawings rest: the looping parts of a picture play one loop when it comes into view, or while it is
    pointed at (js/motion.js adds .art-go), then stop, so nothing keeps moving on its own (WCAG 2.2.2) ---------- */
 .module-art:not(.art-go) svg *, .head-art:not(.art-go) svg *, .lost-art:not(.art-go) svg *, .fig:not(.art-go) svg * { animation: none !important; }
+
+
+/* =====================================================================================================
+   POSTER MOCK (mockP) START
+   Home page only. One flat color fills the first screen, the word LEARN runs edge to edge behind the
+   fruit sorter, and fruit flies around it at three depths. Under it, the course is three poster panels.
+   Everything is scoped to pages that have .pp-word (the home page), so other pages are untouched.
+   ===================================================================================================== */
+body:has(.pp-word) {
+  --pp: #0a5f68;            /* the poster ground: the site's teal, one step deeper so the teal fruit shows on it */
+  --pp-deep: #084e56;       /* the disc behind the machine */
+  --pp-milk: #ffe3dc;       /* the old page pink, now the ink of the giant word */
+  --pp-pop: #f2a65a;        /* crate orange: the one button that matters */
+  --pp-pad: clamp(24px, 2.93vw, 64px);
+}
+
+/* ---------- Header: the poster color runs up behind it; light text (white on #0a5f68 is 7.4:1) ---------- */
+html:has(.pp-word) { scrollbar-gutter: auto; }
+body:has(.pp-word) .site-header { background: var(--pp); border-bottom-color: transparent; }
+body:has(.pp-word) .site-header .wrap { max-width: none; padding-inline: var(--pp-pad); }
+body:has(.pp-word) .logo, body:has(.pp-word) .logo:hover { color: #fff; font-weight: 700; }
+body:has(.pp-word) .site-nav a { color: #fff; }
+body:has(.pp-word) .site-nav a[aria-current="page"] { color: #fff; text-decoration-color: var(--pp-pop); }
+@media (hover: hover) and (pointer: fine) { body:has(.pp-word) .site-nav a:hover { color: #fff; } }
+/* the drop-down menu (narrow windows, large text) is a white sheet, so its links go back to ink */
+@media (max-width: 1190px) {
+  html:is(.is-new, .has-progress) body:has(.pp-word) .site-nav a, html:is(.is-new, .has-progress) body:has(.pp-word) .site-nav a[aria-current="page"] { color: var(--ink); }
+}
+html.nav-tight body:has(.pp-word) .site-nav a, html.nav-tight body:has(.pp-word) .site-nav a[aria-current="page"] { color: var(--ink); }
+body:has(.pp-word) .site-header :focus-visible { outline-color: #fff; }
+body:has(.pp-word) .scroll-meter i { background: var(--pp-pop); }
+/* once the page has scrolled, the header gets its ink rule back so it never melts into a panel below */
+@supports (animation-timeline: scroll()) {
+  body:has(.pp-word) .site-header { animation: pp-rule linear both; animation-timeline: scroll(root block); animation-range: 0 120px; }
+}
+@keyframes pp-rule { to { border-bottom-color: var(--ink); } }
+
+/* ---------- First screen ---------- */
+.hero:has(.pp-word) {
+  --art-w: min(48vw, calc((100svh - var(--header-h) - 196px) * 1.3333));
+  --col: min(100%, clamp(18rem, 21vw, 26rem));   /* the text column on the right */
+  display: grid; padding: 0; overflow: clip; background: var(--pp); color: #fff;
+  min-height: clamp(600px, calc(100svh - var(--header-h)), 1160px);
+}
+/* a slightly deeper disc sits behind everything, so the ground is two flat tones, not a gradient */
+.hero:has(.pp-word)::before {
+  content: ""; position: absolute; z-index: 0; left: 50%; top: 56%; width: calc(var(--art-w) * 1.12); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%; background: var(--pp-deep); pointer-events: none;
+}
+.pp-word {
+  position: absolute; z-index: 1; left: 0; right: 0; top: clamp(8px, 2.6vh, 40px); margin: 0; text-align: center; white-space: nowrap;
+  font-size: min(29.2vw, 58vh); font-weight: 800; line-height: .82; letter-spacing: -.05em; text-indent: -.05em;
+  color: var(--pp-milk); pointer-events: none; user-select: none;
+  animation: pp-word-in 900ms var(--ease-out) both;
+}
+@keyframes pp-word-in { from { translate: 0 8%; opacity: 0; } }
+
+.hero:has(.pp-word) > .wrap {
+  width: 100%; max-width: none; padding: 0 var(--pp-pad) 30px;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--art-w) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 clamp(16px, 2vw, 40px); align-items: end;
+}
+.hero:has(.pp-word) .hero-copy { display: contents; }
+.hero:has(.pp-word) .hero-copy > * { position: relative; z-index: 4; }
+.hero:has(.pp-word) h1 {
+  grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 14px; max-width: 11.5ch; color: #fff;
+  font-size: clamp(1.9rem, 2.75vw, 3.3rem); font-weight: 700; line-height: 1.02; letter-spacing: -.03em;
+}
+.hero:has(.pp-word) .facts { grid-column: 1; grid-row: 2; align-self: start; margin: 0; max-width: 34ch; color: #fff; font-size: clamp(.93rem, .98vw, 1.1rem); line-height: 1.45; min-height: 5.2em; }
+.hero:has(.pp-word) .dek { grid-column: 3; grid-row: 1; align-self: end; justify-self: end; width: var(--col); margin: 0 0 18px; color: #fff; font-size: clamp(1rem, 1.12vw, 1.25rem); line-height: 1.45; text-wrap: pretty; }
+.hero:has(.pp-word) .actions-row { grid-column: 3; grid-row: 2; align-self: start; justify-self: end; width: var(--col); flex-wrap: nowrap; gap: 10px; margin-bottom: 62px; }
+/* the right-hand column rides a little higher than the left, so the note under the button stays on the first screen */
+.hero:has(.pp-word) .dek, .hero:has(.pp-word) .actions-row { top: calc(-1 * max(0px, 13vh - 62px)); }
+.hero:has(.pp-word) .btn { --b: var(--pp-pop); --bd: var(--ink); --fg: var(--ink); font-weight: 700; padding-inline: 16px; white-space: nowrap; }
+.hero:has(.pp-word) .btn.secondary { --b: #fff; }
+.hero:has(.pp-word) .btn.secondary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--pp-milk); }
+.hero:has(.pp-word) :focus-visible { outline-color: #fff; }
+.hero:has(.pp-word) .coach-arrow path { stroke: #fff; }
+
+@media (max-width: 1340px) { .hero:has(.pp-word) .btn { padding-inline: 11px; font-size: .95rem; } .hero:has(.pp-word) .actions-row { gap: 8px; } }
+@media (max-width: 1240px) { .hero:has(.pp-word) .actions-row { flex-wrap: wrap; margin-bottom: 8px; } .hero:has(.pp-word) .dek, .hero:has(.pp-word) .actions-row { top: 0; } .hero:has(.pp-word) .coach { display: none; } }
+/* the machine: big, centered, standing on the letters */
+.hero:has(.pp-word) .hero-art { grid-column: 2; grid-row: 1 / -1; align-self: end; z-index: 2; width: 100%; max-width: none; margin: 0; padding-top: clamp(96px, 15vh, 190px); }
+.hero:has(.pp-word) .hero-art::before, .hero:has(.pp-word) .hero-art::after { content: none; }
+.hero:has(.pp-word) .hero-art > svg { overflow: visible; translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -8px); transition: translate 900ms var(--ease-out); }
+/* only the drawing leans toward the pointer; the figure (and the buttons in it) stays square to the page */
+.hero:has(.pp-word) .hero-art { transform: none; }
+
+/* the sorter's controls: one quiet line of pills under the machine */
+.hero:has(.pp-word) .hero-live { justify-content: center; gap: 8px 18px; margin-top: 12px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.hero:has(.pp-word) .hero-live-count { color: #fff; font-size: .88rem; }
+.hero:has(.pp-word) .hero-live-count strong { color: #fff; }
+.hero:has(.pp-word) .live-dot { background: var(--pp-pop); box-shadow: none; animation: none; }
+.hero:has(.pp-word) .hero-live-btns { gap: 6px; flex-wrap: nowrap; }
+.hero:has(.pp-word) .hero-live-btns .chip-btn { min-height: 32px; padding: 3px 13px; border-radius: 99px; border-color: #fff; background: transparent; color: #fff; font-size: .84rem; }
+.hero:has(.pp-word) .hero-live-btns .chip-btn:hover { background: #fff; color: var(--teal-d); }
+
+/* ---------- Flying fruit: three depths. Near fruit is big and soft, far fruit small and soft, the middle is crisp. ---------- */
+.pp-fly { position: absolute; inset: 0; pointer-events: none; }
+.pp-f {
+  position: absolute; z-index: 3; left: var(--x); top: var(--y); width: var(--s);
+  translate: calc(var(--px, 0) * var(--d, 20) * -1px) calc(var(--py, 0) * var(--d, 20) * -1px);
+  transition: translate 800ms var(--ease-out);
+}
+.pp-f svg { display: block; width: 100%; height: auto; overflow: visible; rotate: var(--r, 0deg); animation: pp-bob var(--t, 6s) ease-in-out var(--dl, 0s) infinite paused; }
+.hero:has(.home-run) .pp-f svg { animation-play-state: running; }   /* the Pause button stops the bobbing too */
+@keyframes pp-bob { 50% { transform: translateY(var(--a, -12px)) rotate(var(--w, 7deg)); } }
+.pp-near { --d: 64; filter: blur(5px); }
+.pp-mid { --d: 26; }
+.pp-far { --d: 9; z-index: 1; filter: blur(1.6px); }
+.pp-f1  { --x: -3.5%; --y: 30%; --s: 14.5vw; --r: -24deg; --t: 7.5s; --a: -18px; --w: 6deg; }
+.pp-f2  { --x: 90.5%; --y: 11%; --s: 12vw;   --r: 0deg;   --t: 8.2s; --a: -16px; --w: -10deg; --dl: -3s; }
+.pp-f3  { --x: 20.5%; --y: 31%; --s: 6.2vw;  --r: 22deg;  --t: 5.6s; --a: -12px; --w: -8deg; --dl: -1s; }
+.pp-f4  { --x: 70%;   --y: 21%; --s: 5.2vw;  --r: 0deg;   --t: 6.4s; --a: -14px; --w: 14deg; --dl: -2.2s; }
+.pp-f5  { --x: 83.5%; --y: 40%; --s: 4.2vw;  --r: -30deg; --t: 5.2s; --a: -10px; --w: 9deg; --dl: -4s; }
+.pp-f6  { --x: 12%;   --y: 50%; --s: 3.6vw;  --r: 0deg;   --t: 6.8s; --a: -11px; --w: -12deg; --dl: -.6s; }
+.pp-f7  { --x: 7%;    --y: 6%;  --s: 2.3vw;  --t: 7s; --a: -8px; }
+.pp-f8  { --x: 45.5%; --y: 2.5%; --s: 2.5vw; --r: 30deg; --t: 6.2s; --a: -7px; --dl: -2s; }
+.pp-f9  { --x: 60.5%; --y: 47%; --s: 2vw;    --t: 7.4s; --a: -8px; --dl: -5s; }
+.pp-f10 { --x: 25.5%; --y: 59%; --s: 2.2vw;  --r: -16deg; --t: 6.6s; --a: -7px; --dl: -3.4s; }
+.pp-f11 { --x: 64%;   --y: 33%; --s: 2.9vw;  --t: 5.9s; --a: -10px; --w: 16deg; --dl: -1.6s; }
+.pp-f12 { --x: 26.5%; --y: 14%; --s: 3vw;    --r: -12deg; --t: 6.1s; --a: -9px; --w: 10deg; --dl: -2.8s; }
+@media (prefers-reduced-motion: reduce) {
+  .pp-word { animation: none; }
+  .pp-f, .hero:has(.pp-word) .hero-art > svg { translate: none; transition: none; }
+  .pp-f svg { animation: none !important; }
+}
+
+/* Narrow windows: the poster stacks (word, machine, then the words) */
+@media (max-width: 999px) {
+  .hero:has(.pp-word) { --art-w: min(100%, 560px); }
+  .hero:has(.pp-word) > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: start; }
+  .hero:has(.pp-word) .hero-art { grid-column: 1; grid-row: 1; justify-self: center; width: var(--art-w); padding-top: 22vw; }
+  .hero:has(.pp-word) h1, .hero:has(.pp-word) .dek, .hero:has(.pp-word) .actions-row, .hero:has(.pp-word) .facts { grid-column: 1; grid-row: auto; justify-self: start; }
+  .hero:has(.pp-word) h1 { margin-top: 24px; font-size: 2.2rem; }
+  .hero:has(.pp-word) .actions-row { flex-wrap: wrap; margin-bottom: 70px; }
+  .hero:has(.pp-word) .dek, .hero:has(.pp-word) .actions-row { top: 0; }
+  .hero:has(.pp-word) .hero-live, .hero:has(.pp-word) .hero-live-btns { flex-wrap: wrap; }
+  .pp-near { display: none; }
+  .hero:has(.pp-word)::before { display: none; }
+  .hero:has(.pp-word) .coach { display: flex; }
+  body:has(.pp-word) .site-header .sound-toggle { background: var(--paper); border-color: var(--ink); }
+}
+
+/* ---------- The course: three poster panels, one per module ---------- */
+body:has(.pp-word) #course { padding: 0; }
+body:has(.pp-word) #course > .wrap { max-width: none; padding: 0; }
+body:has(.pp-word) #course .band-head { margin: 0; padding: clamp(28px, 2.6vw, 56px) var(--pp-pad) clamp(14px, 1.4vw, 26px); align-items: end; }
+body:has(.pp-word) #course .band-head h2 { font-size: clamp(3.2rem, 7.4vw, 8.6rem); font-weight: 800; line-height: .86; letter-spacing: -.05em; }
+body:has(.pp-word) #course .band-head p { max-width: 36ch; font-size: 1.08rem; color: var(--ink); padding-bottom: .4em; }
+body:has(.pp-word) #course + .band { padding-top: clamp(40px, 6vw, 80px); }
+body:has(.pp-word) .course { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+body:has(.pp-word) .course-row {
+  display: flex; flex-direction: column; gap: 0; align-items: stretch; isolation: isolate; overflow: hidden;
+  padding: clamp(24px, 2.4vw, 44px) clamp(22px, 2.4vw, 48px) clamp(26px, 2.6vw, 44px); border-top: 0; background: var(--c); color: #fff;
+}
+body:has(.pp-word) .course-row + .course-row { border-left: 3px solid var(--ink); }
+/* the numeral: huge, ghosted, cropped by the panel's corner */
+body:has(.pp-word) .course-row .course-num {
+  position: absolute; z-index: -1; bottom: -.1em; right: -.03em; display: block; width: auto; height: auto; border-radius: 0; background: none; transform: none;
+  font-size: clamp(15rem, 29vw, 36rem); font-weight: 800; line-height: .8; letter-spacing: -.06em; color: rgb(0 0 0 / .2);
+}
+body:has(.pp-word) .course-row .course-num span { display: inline; transform: none; }
+body:has(.pp-word) .course-art {
+  order: -1; align-self: flex-start; width: min(74%, 520px); margin: 4px 0 clamp(20px, 2vw, 34px); rotate: -2.5deg;
+  border: 3px solid var(--ink); border-radius: 6px; box-shadow: 9px 9px 0 var(--ink); background: var(--ct);
+}
+body:has(.pp-word) .course-row.m2 .course-art { rotate: 2deg; align-self: center; }
+body:has(.pp-word) .course-row.m3 .course-art { rotate: -1.5deg; align-self: flex-end; }
+@media (hover: hover) and (pointer: fine) {
+  body:has(.pp-word) .course-row:hover .course-art { translate: -3px -5px; rotate: 0deg; box-shadow: 13px 13px 0 var(--ink); }
+  body:has(.pp-word) .course-row:hover .course-num { translate: 0 0; }
+}
+body:has(.pp-word) .course-row h3 { margin: 0 0 10px; color: #fff; font-size: clamp(2rem, 3.1vw, 3.6rem); font-weight: 800; line-height: .95; letter-spacing: -.04em; }
+body:has(.pp-word) .course-row p { color: #fff; max-width: 40ch; margin-bottom: 14px; font-size: 1.02rem; line-height: 1.45; }
+body:has(.pp-word) .course-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border-top: 2px solid rgb(255 255 255 / .5); }
+body:has(.pp-word) .course-lessons li { padding: 7px 0 7px 20px; color: #fff; font-size: .92rem; line-height: 1.3; border-bottom: 2px solid rgb(255 255 255 / .5); }
+body:has(.pp-word) .course-lessons li::before { top: calc(7px + .5em); background: #fff; }
+body:has(.pp-word) .course-side { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+body:has(.pp-word) .course-side .status, body:has(.pp-word) .course-side .status.is-done { color: #fff; order: 2; }
+body:has(.pp-word) .course-side .progress { flex: 1 0 100%; --ct: rgb(255 255 255 / .3); --c: #fff; }
+body:has(.pp-word) .course-side .btn { --b: #fff; --bd: var(--ink); --fg: var(--ink); font-weight: 700; order: 1; }
+body:has(.pp-word) .course-side .up-next { order: 3; }
+body:has(.pp-word) .course-row :focus-visible { outline-color: #fff; }
+@media (max-width: 999px) {
+  body:has(.pp-word) .course { grid-template-columns: minmax(0, 1fr); }
+  body:has(.pp-word) .course-lessons { grid-template-columns: minmax(0, 1fr); }
+  body:has(.pp-word) .course-row + .course-row { border-left: 0; border-top: 3px solid var(--ink); }
+  body:has(.pp-word) .course-art { display: block; width: min(84%, 420px); }
+}
+@media print {
+  .pp-word, .pp-fly, .hero:has(.pp-word)::before { display: none; }
+  .hero:has(.pp-word), body:has(.pp-word) .course-row { background: none; color: var(--ink); }
+  .hero:has(.pp-word) h1, .hero:has(.pp-word) .dek, .hero:has(.pp-word) .facts, body:has(.pp-word) .course-row h3, body:has(.pp-word) .course-row p, body:has(.pp-word) .course-lessons li, body:has(.pp-word) .course-side .status { color: var(--ink); }
+}
+/* ===== POSTER MOCK (mockP) END ===== */
+
+
+/* ===== POSTER SITEWIDE (agX2) START ===== */
+/* Carries the home poster to every page: one teal header, full-color first bands with a giant decorative
+   word, heavy headings, ink rules and hard ink shadows. Everything here overrides rules above; nothing above
+   was edited. The header and the home sections use plain selectors. :has() is used only to pick each page's
+   band color and word, and a browser without it still gets a finished teal band. */
+:root {
+  --ps-teal: #0a5f68;       /* poster ground, same value as the home hero (white on it: 7.37:1) */
+  --ps-orange: #a85400;     /* module orange, one step deeper so normal-size white text passes (5.34:1) */
+  --ps-milk: #ffe3dc;       /* the page pink, used as the ink of giant words */
+  --ps-pop: #f2a65a;        /* crate orange: marks and main buttons (ink on it: 8.74:1) */
+  --ps-pad: clamp(24px, 2.93vw, 64px);
+  --ps-big: clamp(2.6rem, 6.4vw, 7.6rem);
+}
+
+/* The strip kept free for the scrollbar is painted ink instead of page pink, so color bands never end in a pink sliver */
+html { background: var(--ink); }
+
+/* ---------- A. Header: the same teal bar on every page ---------- */
+.site-header { background: var(--ps-teal); border-bottom-color: var(--ink); }
+.site-header .wrap { max-width: none; padding-inline: var(--ps-pad); }
+@media (max-width: 380px) { .site-header .wrap { padding-inline: 12px; } }
+.logo, .logo:hover { color: #fff; font-weight: 700; }
+.site-nav a { color: #fff; }
+.site-nav a[aria-current="page"] { color: #fff; text-decoration-color: var(--ps-pop); }
+@media (hover: hover) and (pointer: fine) { .site-nav a:hover { color: #fff; } }
+/* The drop-down menu (narrow windows, or large text) is a white sheet, so its links go back to ink.
+   Without JavaScript there is no drop-down: the links stay in the bar and stay white. */
+@media (max-width: 1190px) {
+  .is-new .site-nav a, .has-progress .site-nav a,
+  .is-new .site-nav a[aria-current="page"], .has-progress .site-nav a[aria-current="page"] { color: var(--ink); }
+}
+.nav-tight .site-nav a, .nav-tight .site-nav a[aria-current="page"] { color: var(--ink); }
+/* no JavaScript: the current page keeps its underline in the bar at every width (no pink pill under white text) */
+html:not(.is-new):not(.has-progress) .site-nav a[aria-current="page"] { background: none; color: #fff; text-decoration: underline; text-decoration-color: var(--ps-pop); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.site-header :focus-visible { outline-color: #fff; }
+/* the two icon buttons stay white chips at every size, so their icons never sit ink-on-teal */
+.site-header .sound-toggle { background: var(--paper); border-color: var(--ink); }
+.site-header .sound-toggle:hover { background: var(--tint); }
+.site-header .music-toggle[aria-pressed="true"] { background: var(--teal-t); }
+.scroll-meter i { background: var(--ps-pop); }
+
+/* ---------- Shared: footer starts with a straight edge, like every other band ---------- */
+.site-footer::before { content: none; }
+.footer-brand { font-weight: 800; }
+.site-footer .wrap { max-width: none; padding-inline: var(--ps-pad); }
+
+/* ---------- B. Home, below the course panels ---------- */
+/* B1. XP and levels: an ink band, pink headline, two pink sheets with claret shadows */
+main > .band.band[aria-labelledby="earn-h"] { background: var(--ink); color: #fff; padding-bottom: clamp(48px, 5.4vw, 96px); }
+main > .band.band[aria-labelledby="badges-h"] { background: var(--bg); padding: clamp(40px, 4.6vw, 84px) 0 clamp(52px, 5.6vw, 100px); }
+main > .band.band[aria-labelledby="badges-h"]::before { content: none; }
+main > .band[aria-labelledby="earn-h"] > .wrap, main > .band[aria-labelledby="badges-h"] > .wrap { max-width: none; padding-inline: var(--ps-pad); }
+main > .band[aria-labelledby="earn-h"] .band-head, main > .band[aria-labelledby="badges-h"] .band-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: end; gap: 14px clamp(24px, 4vw, 72px); margin-bottom: clamp(26px, 3vw, 52px);
+}
+main > .band[aria-labelledby="earn-h"] .band-head h2, main > .band[aria-labelledby="badges-h"] .band-head h2 {
+  font-size: var(--ps-big); font-weight: 800; line-height: .9; letter-spacing: -.05em; text-wrap: balance;
+}
+main > .band[aria-labelledby="earn-h"] .band-head p, main > .band[aria-labelledby="badges-h"] .band-head p { max-width: 36ch; font-size: 1.08rem; padding-bottom: .5em; color: var(--ink); }
+main > .band[aria-labelledby="earn-h"] .band-head h2 { color: var(--ps-milk); }
+main > .band[aria-labelledby="earn-h"] .band-head p { color: #fff; }
+main > .band[aria-labelledby="earn-h"] .earn { gap: clamp(26px, 3vw, 52px); padding-right: 9px; }
+main > .band[aria-labelledby="earn-h"] .earn > .sheet {
+  padding: clamp(20px, 2.4vw, 40px); border: 0; border-radius: 6px; background: var(--ps-milk); color: var(--ink); box-shadow: 9px 9px 0 var(--claret);
+}
+main > .band[aria-labelledby="earn-h"] .earn > .sheet + .sheet { box-shadow: 9px 9px 0 var(--ps-pop); }
+main > .band[aria-labelledby="earn-h"] .earn h3 { font-size: clamp(1.4rem, 2vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: .7em; }
+main > .band[aria-labelledby="earn-h"] .bars .bar { height: 26px; border-radius: 0; border: 2px solid var(--ink); background: var(--paper); }
+main > .band[aria-labelledby="earn-h"] .bars .bar i { border-radius: 0; }
+main > .band[aria-labelledby="earn-h"] .bars .fig { font-weight: 800; font-size: 1.12rem; }
+
+/* B2. Badges: pink ground, the patches laid out on one white print */
+main > .band[aria-labelledby="badges-h"] .band-head h2 .count {
+  display: inline-block; vertical-align: middle; margin: 0 0 .5em 14px; padding: 4px 12px; rotate: -3deg;
+  background: var(--ps-pop); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1rem; font-weight: 700; font-style: italic; line-height: 1.3; letter-spacing: 0;
+}
+main > .band[aria-labelledby="badges-h"] .badge-shelf {
+  margin-right: 9px; padding: clamp(18px, 2.4vw, 40px) clamp(12px, 1.6vw, 28px); background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; box-shadow: 9px 9px 0 var(--ink);
+}
+main > .band[aria-labelledby="badges-h"] .badge .name { font-weight: 800; font-size: 1.08rem; letter-spacing: -.01em; }
+
+/* B3. The closing pair: two color panels, edge to edge, that run straight into the footer.
+   (-80px takes back main's 40px bottom padding and the footer's 40px top margin.) */
+main > .band.band[aria-label="More to explore"] { padding: 0; margin-bottom: -80px; background: var(--ink); border-top: 3px solid var(--ink); }
+main > .band[aria-label="More to explore"] > .wrap { max-width: none; padding: 0; gap: 0; }
+main > .band[aria-label="More to explore"] .sheet {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
+  padding: clamp(30px, 3.6vw, 68px) var(--ps-pad) clamp(34px, 4vw, 72px); border-top: 0; background: var(--ps-teal); color: #fff;
+}
+main > .band[aria-label="More to explore"] .sheet + .sheet { background: var(--claret); border-left: 3px solid var(--ink); }
+main > .band[aria-label="More to explore"] .sheet.rv { scale: 1; translate: none; }
+main > .band[aria-label="More to explore"] .sheet::after {
+  content: "Aa"; content: "Aa" / ""; position: absolute; z-index: -1; right: -.02em; bottom: -.16em; font-size: clamp(11rem, 23vw, 28rem); font-weight: 800; line-height: .8; letter-spacing: -.06em;
+  color: rgb(0 0 0 / .2); pointer-events: none;
+}
+main > .band[aria-label="More to explore"] .sheet + .sheet::after { content: "?"; content: "?" / ""; right: .04em; bottom: -.1em; }
+main > .band[aria-label="More to explore"] .sheet h2 { margin: 0 0 .32em; color: #fff; font-size: clamp(2.1rem, 4.5vw, 5.4rem); font-weight: 800; line-height: .92; letter-spacing: -.045em; max-width: 11ch; }
+main > .band[aria-label="More to explore"] .sheet p { color: #fff; max-width: 46ch; font-size: 1.05rem; line-height: 1.5; margin-bottom: 22px; }
+main > .band[aria-label="More to explore"] .sheet p a, main > .band[aria-label="More to explore"] .sheet p a:hover { color: #fff; }
+main > .band[aria-label="More to explore"] .sheet .btn { margin-top: auto; --b: #fff; --bd: var(--ink); --fg: var(--ink); font-weight: 700; }
+main > .band[aria-label="More to explore"] .sheet .btn:not(:disabled):hover { background: var(--ps-milk); }
+main > .band[aria-label="More to explore"] :focus-visible { outline-color: #fff; }
+
+@media (max-width: 900px) {
+  main > .band[aria-labelledby="earn-h"] .band-head, main > .band[aria-labelledby="badges-h"] .band-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  main > .band[aria-label="More to explore"] .sheet + .sheet { border-left: 0; border-top: 3px solid var(--ink); }
+}
+
+/* ---------- C. Page tops ---------- */
+/* C1. Dashboard, glossary, about: a color band, a giant word, the drawing as a tilted print */
+.page-head {
+  --ph: var(--ps-teal); --ph-word: ""; --ph-size: 22vw;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; min-height: clamp(200px, 30vh, 320px); padding: clamp(36px, 4.4vw, 80px) 0 clamp(30px, 3.2vw, 56px);
+  background: var(--ph); color: #fff; border-bottom: 3px solid var(--ink); overflow: clip; margin-bottom: clamp(28px, 3vw, 44px);
+}
+main:has(.dash) .page-head { --ph: var(--claret); --ph-word: "XP"; --ph-size: 33vw; }
+main:has(.glossary-sheet) .page-head { --ph: var(--ps-teal); --ph-word: "A\2013Z"; --ph-size: 25vw; }
+main:has(.doc) .page-head { --ph: var(--ps-orange); --ph-word: "ABOUT"; --ph-size: 14vw; }
+.page-head::after { content: none; }
+/* small windows: the word is a dark ghost in the corner, so text may cross it safely */
+.page-head::before {
+  content: var(--ph-word); content: var(--ph-word) / ""; display: block; position: absolute; z-index: -1; right: -.03em; top: auto; bottom: -.12em; width: auto; aspect-ratio: auto; border-radius: 0; background: none; transform: none;
+  font-size: max(var(--ph-size), 9rem); font-weight: 800; line-height: .8; letter-spacing: -.05em; white-space: nowrap; color: rgb(0 0 0 / .2); pointer-events: none; user-select: none;
+}
+.page-head .wrap { position: relative; width: 100%; max-width: none; padding-inline: var(--ps-pad); }
+.page-head h1 { margin-bottom: .22em; padding-right: 0; color: #fff; font-size: clamp(2.6rem, 6vw, 6.6rem); font-weight: 800; line-height: .92; letter-spacing: -.045em; }
+.page-head .lead { color: #fff; font-size: clamp(1.08rem, 1.3vw, 1.3rem); line-height: 1.45; }
+.page-head .muted { color: #fff; }
+.page-head a:not(.btn) { color: #fff; }
+.page-head .btn { --b: var(--ps-pop); --bd: var(--ink); --fg: var(--ink); font-weight: 700; }
+.page-head .btn.secondary { --b: #fff; }
+.page-head :focus-visible { outline-color: #fff; }
+.page-head .search input:focus-visible { box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px #fff; }
+.page-head .search input { color: var(--ink); }
+.page-head .filter-row button:not([aria-pressed="true"]) { color: var(--ink); }
+.page-head .filter-row button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ps-pop); }
+.page-head .wrap > .head-art {
+  right: calc(var(--ps-pad) + 5vw); bottom: 2px; width: clamp(230px, 24vw, 420px); padding: clamp(8px, 1vw, 16px); rotate: 3deg;
+  background: var(--ps-milk); border: 3px solid var(--ink); border-radius: 6px; box-shadow: 9px 9px 0 var(--ink);
+}
+@media (min-width: 861px) {
+  .page-head { min-height: clamp(300px, 46vh, 540px); }
+  .page-head:has(.head-art) { overflow: clip; }
+  .page-head:has(.head-art)::before { display: block; }
+}
+@media (min-width: 1100px) {
+  /* wide windows: the word turns pink and takes the right half; the text keeps to the left half */
+  .page-head::before { right: calc(var(--ps-pad) * .6); bottom: auto; top: clamp(14px, 2.2vw, 40px); font-size: var(--ph-size); color: var(--ps-milk); }
+  .page-head .wrap > * { max-width: min(62ch, 47%); }
+  .page-head .wrap > .head-art { max-width: none; }
+}
+
+/* C2. Module pages: the module color, its number as a giant numeral, the drawing standing in front */
+.module-hero { padding: clamp(30px, 3.4vw, 60px) 0 clamp(30px, 3.4vw, 60px); margin-bottom: clamp(28px, 3vw, 44px); border-bottom: 3px solid var(--ink); overflow: clip; }
+body[data-module="m2"] .module-hero { background: var(--ps-orange); }
+.module-hero::after { content: none; }
+.module-hero::before {
+  content: "1"; content: "1" / ""; position: absolute; z-index: -1; right: -.03em; bottom: -.1em;
+  font-size: clamp(15rem, 44vw, 46rem); font-weight: 800; line-height: .8; letter-spacing: -.06em; color: rgb(0 0 0 / .2); pointer-events: none; user-select: none;
+}
+body[data-module="m2"] .module-hero::before { content: "2"; content: "2" / ""; }
+body[data-module="m3"] .module-hero::before { content: "3"; content: "3" / ""; }
+.module-hero-inner { max-width: none; padding-inline: var(--ps-pad); }
+.module-hero h1 { font-size: clamp(2.6rem, 5.3vw, 6rem); font-weight: 800; line-height: .92; letter-spacing: -.045em; margin-bottom: .24em; }
+.module-hero .dek { font-size: clamp(1.1rem, 1.3vw, 1.3rem); }
+.module-hero .hero-progress .progress { border: 2px solid var(--ink); height: 16px; }
+@media (min-width: 1100px) {
+  .module-hero-inner { grid-template-columns: minmax(0, 38%) minmax(0, min(40vw, 680px)); justify-content: space-between; gap: 0; min-height: clamp(360px, 52vh, 620px); }
+  .module-hero::before { right: auto; left: calc(var(--ps-pad) + (100% - 2 * var(--ps-pad)) * .38 + 10px); bottom: -.1em; font-size: min(41vw, 44rem); color: var(--ps-milk); }
+}
+
+/* C3. 404: the home teal, a giant 404 behind the crates */
+.lost { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; min-height: clamp(440px, calc(100svh - var(--header-h) - 120px), 920px); background: var(--ps-teal); color: #fff; border-bottom: 3px solid var(--ink); }
+.lost::before {
+  content: "404"; content: "404" / ""; position: absolute; z-index: -1; right: -.03em; bottom: -.1em;
+  font-size: clamp(11rem, 26vw, 34rem); font-weight: 800; line-height: .8; letter-spacing: -.05em; white-space: nowrap; color: rgb(0 0 0 / .2); pointer-events: none; user-select: none;
+}
+.lost-grid { width: 100%; max-width: none; padding-inline: var(--ps-pad); padding-block: clamp(32px, 4vw, 64px); align-items: end; }
+.lost h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 6.6rem); font-weight: 800; line-height: .92; letter-spacing: -.045em; }
+.lost-text .lead { color: #fff; }
+.lost-text a:not(.btn), .lost-text a:not(.btn):hover { color: #fff; }
+.lost .btn { --b: var(--ps-pop); --bd: var(--ink); --fg: var(--ink); font-weight: 700; }
+.lost .btn.secondary { --b: #fff; }
+.lost :focus-visible { outline-color: #fff; }
+@media (min-width: 1100px) {
+  .lost-grid { grid-template-columns: minmax(0, 42%) minmax(0, 50%); justify-content: space-between; gap: 0; }
+  .lost::before { bottom: auto; top: clamp(14px, 2.4vw, 44px); right: calc(var(--ps-pad) * .6); font-size: min(27vw, 46vh); color: var(--ps-milk); }
+}
+
+/* ---------- D. Body pages: same headings, rules and shadows as the poster ---------- */
+.lesson h2, .dash h2, .doc h2, .refs h2 { font-weight: 800; letter-spacing: -.035em; }
+.lesson h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1; }
+.lesson h3, .doc h3, .dash h3 { font-weight: 700; }
+.steps-title { font-weight: 800; letter-spacing: -.02em; }
+.takeaways { box-shadow: 5px 5px 0 var(--ink); }
+.note { border: 2px solid var(--ink); }
+.kpi-v { font-weight: 800; letter-spacing: -.04em; }
+.kpi + .kpi { border-left: 2px solid var(--ink); }
+.g-letter { font-size: 2.8rem; font-weight: 800; letter-spacing: -.04em; }
+.g-group { border-top: 2px solid var(--ink); }
+.letter-index a { border: 2px solid var(--ink); }
+.doc > section + section { border-top: 2px solid var(--ink); }
+@media (max-width: 700px) { .g-letter { font-size: 2.1rem; } }
+
+/* ---------- Print: color bands go back to black on white, giant words are left out ---------- */
+@media print {
+  html { background: none; }
+  .module-layout { display: block; }   /* the steps rail is hidden in print, so the lesson takes the full width */
+  .page-head::before, .module-hero::before, .lost::before, main > .band[aria-label="More to explore"] .sheet::after { content: none !important; display: none !important; }
+  .page-head, .module-hero, body[data-module="m2"] .module-hero, .lost,
+  main > .band.band[aria-labelledby="earn-h"], main > .band.band[aria-labelledby="badges-h"], main > .band.band[aria-label="More to explore"],
+  main > .band[aria-label="More to explore"] .sheet, main > .band[aria-label="More to explore"] .sheet + .sheet,
+  main > .band[aria-labelledby="earn-h"] .earn > .sheet, main > .band[aria-labelledby="earn-h"] .earn > .sheet + .sheet { background: none; color: #000; border-color: #000; box-shadow: none; min-height: 0; rotate: none; }
+  main > .band.band[aria-label="More to explore"] { margin-bottom: 0; }
+  .page-head h1, .page-head .lead, .page-head .muted, .page-head a:not(.btn), .module-hero h1, .module-hero .dek, .module-hero .module-meta, .module-hero .crumbs, .module-hero .crumbs a,
+  .lost h1, .lost-text .lead, .lost-text a:not(.btn),
+  main > .band[aria-labelledby="earn-h"] .band-head h2, main > .band[aria-labelledby="earn-h"] .band-head p,
+  main > .band[aria-label="More to explore"] .sheet h2, main > .band[aria-label="More to explore"] .sheet p, main > .band[aria-label="More to explore"] .sheet p a { color: #000; }
+  .page-head .wrap > .head-art, main > .band[aria-labelledby="badges-h"] .badge-shelf, .takeaways { box-shadow: none; rotate: none; }
+}
+/* ===== POSTER SITEWIDE (agX2) END ===== */
+
+/* ===== PLAY + 3D (agY2) START ===== */
+/* Pictures you can play with, and 3D tilt. Works with js/play.js, which writes four numbers onto an element
+   while the mouse is over it and adds the class pl-on:
+     --pl-x, --pl-y  where the pointer is, from -1 (left / top) to 1 (right / bottom), already eased
+     --pl-k          0 at rest, 1 while the pointer is there
+     --pl-m          how far the pointer is from the middle (0 to 1)
+   Every rule here is new (names start with pl-); nothing above this block is changed. */
+
+/* ---------- The helper line under a playable picture (made by play.js) ---------- */
+.pl-cap { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; min-height: 2.9em; color: #fff; font-size: .98rem; font-weight: 600; line-height: 1.45; text-align: left; }
+.pl-cap-text { flex: 1 1 auto; min-width: 0; }
+.pl-reset { flex: none; min-height: 32px; padding: 3px 14px; border: 2px solid #fff; border-radius: 99px; background: transparent; color: #fff; font: inherit; font-size: .86rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.pl-reset:hover { background: #fff; color: var(--ink); }
+.pl-reset[hidden] { display: none; }
+
+/* ---------- Module 3: the balance scale. Each pan is a button; play.js moves the beam and the pans. ---------- */
+.module-art.pl-live .m3-side, .module-art.pl-live .m2-key { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.module-art.pl-live .m3-side:hover .m3-hit { fill: rgb(255 255 255 / .16); }
+/* our own focus ring, drawn on the invisible hit area so it follows the pan */
+.module-art.pl-live .m3-side:focus .m3-hit { stroke: #fff; stroke-width: 3.5; filter: drop-shadow(0 0 1.5px #1a1817); }
+.module-art.pl-live .m3-side:focus:not(:focus-visible) .m3-hit { stroke: none; filter: none; }
+/* a new fruit drops into the pan */
+.pl-drop { transform: translateY(-70px); opacity: 0; transition: transform 380ms var(--ease-pop), opacity 120ms linear; }
+.pl-drop.pl-in { transform: none; opacity: 1; }
+
+/* ---------- Module 2: the CRISP blocks. pl-play = someone has started playing; pl-up = this block is on. ---------- */
+.module-art .m2-key { transition: transform 320ms var(--ease-pop); }
+.module-art .m2-key .m2-b { transition: opacity 200ms linear; }
+.module-art.pl-live .m2-key:hover { transform: translateY(-3px); }
+.module-art.pl-play .m2-key { transform: translateY(3px); }
+.module-art.pl-play .m2-key .m2-b { opacity: .42; }
+.module-art.pl-play .m2-key:hover .m2-b { opacity: .7; }
+.module-art.pl-play .m2-key.pl-up { transform: translateY(-7px); }
+.module-art.pl-play .m2-key.pl-up .m2-b { opacity: 1; }
+.module-art.pl-live .m2-key:focus .m2-hit { stroke: #990f3d; stroke-width: 3.5; }
+.module-art.pl-live .m2-key:focus:not(:focus-visible) .m2-hit { stroke: none; }
+/* all five on: the blocks hop one after another */
+.module-art.pl-cheer .m2-key.pl-up { transform: translateY(-17px); }
+.module-art.pl-cheer .m2-key2 { transition-delay: 45ms; } .module-art.pl-cheer .m2-key3 { transition-delay: 90ms; }
+.module-art.pl-cheer .m2-key4 { transition-delay: 135ms; } .module-art.pl-cheer .m2-key5 { transition-delay: 180ms; }
+/* the reply: dotted and vague underneath, solid lines fill in over it (play.js sets how far) */
+.pl-ghost { display: none; }
+.module-art.pl-play .pl-ghost:not(.pl-full) { display: inline; opacity: .34; stroke-dasharray: .1 16; }
+.module-art .m2-ln { transition: stroke-dashoffset 450ms var(--ease-out); }
+.module-art.pl-play .m2-ln { stroke-dasharray: 100 100; }
+.module-art.pl-play .m2-ln.pl-empty { visibility: hidden; }
+/* the check mark hides while the prompt is unfinished and pops back when all five blocks are on */
+.module-art .m2-done { transform-box: fill-box; transform-origin: center; transition: transform 420ms var(--ease-pop); }
+.module-art.pl-play .m2-done { transform: scale(0); }
+.module-art.pl-play.pl-all .m2-done { transform: scale(1); transition-delay: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-drop, .module-art .m2-key, .module-art .m2-key .m2-b, .module-art .m2-ln, .module-art .m2-done { transition: none !important; }
+}
+
+/* ---------- 3D tilt: only with a real mouse, and never when less motion is asked for ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Home poster. Three layers: the giant word is far away (it slides WITH the pointer and turns a little),
+     the machine is in the middle (it turns in 3D), and the flying fruit is near (js/poster.js already slides
+     it against the pointer). The rotate property is used for the machine because its entrance animation
+     holds on to transform. Only the drawing turns: the buttons under it stay flat and easy to press. */
+  .hero.pl-on .hero-art { perspective: 1100px; }
+  .hero.pl-on .hero-art > svg { rotate: calc(var(--pl-y, 0) * -1) var(--pl-x, 0) 0 calc(var(--pl-m, 0) * 8deg); }
+  .hero.pl-on .pp-word {
+    transform: perspective(1400px) rotateX(calc(var(--pl-y, 0) * -2.5deg)) rotateY(calc(var(--pl-x, 0) * 3.5deg));
+    translate: calc(var(--pl-x, 0) * 16px) calc(var(--pl-y, 0) * 9px);
+  }
+  .hero.pl-on::before { translate: calc(-50% + var(--pl-x, 0) * 7px) calc(-50% + var(--pl-y, 0) * 4px); }
+
+  /* Course panels: the print turns toward the pointer and lifts off the panel, its hard shadow slides the
+     other way, a glossy stripe crosses it, and a soft light on the panel follows the pointer. */
+  body:has(.pp-word) .course-row.pl-on .course-art {
+    position: relative;
+    transform: perspective(900px) rotateX(calc(var(--pl-y, 0) * -7deg)) rotateY(calc(var(--pl-x, 0) * 9deg)) translateZ(calc(var(--pl-k, 0) * 34px));
+    box-shadow: calc(9px + var(--pl-k, 0) * 5px - var(--pl-x, 0) * 9px) calc(9px + var(--pl-k, 0) * 5px - var(--pl-y, 0) * 7px) 0 var(--ink);
+    transition: translate var(--dur-2) var(--ease-out), rotate var(--dur-2) var(--ease-out);
+  }
+  body:has(.pp-word) .course-row.pl-on .course-art::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--pl-k, 0);
+    --pl-p: calc(50% + var(--pl-x, 0) * 70%);
+    background: linear-gradient(112deg, transparent calc(var(--pl-p) - 17%), rgb(255 255 255 / .3) calc(var(--pl-p) - 17%), rgb(255 255 255 / .3) calc(var(--pl-p) - 5%), transparent calc(var(--pl-p) - 5%), transparent var(--pl-p), rgb(255 255 255 / .2) var(--pl-p), rgb(255 255 255 / .2) calc(var(--pl-p) + 4%), transparent calc(var(--pl-p) + 4%));
+  }
+  body:has(.pp-word) .course-row.pl-on::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--pl-k, 0);
+    background: radial-gradient(circle at calc(50% + var(--pl-x, 0) * 50%) calc(50% + var(--pl-y, 0) * 50%), rgb(255 255 255 / .16), transparent 46%);
+  }
+  body:has(.pp-word) .course-row.pl-on .course-num { translate: calc(var(--pl-x, 0) * -12px) calc(var(--pl-y, 0) * -8px); transition: none; }
+  /* Whole-panel link fix (can be removed on its own): the panel's button stretches its ::after over the whole
+     panel so the panel is one big link. The button's hover lift (a transform) made the button the box that
+     ::after measures from, so the link shrank back to the button and hover flickered. No transform here. */
+  .course-side .btn:not(:disabled):not([aria-disabled="true"]):hover { transform: none; }
+  /* Keyboard users get the same lift when the panel's button has focus */
+  body:has(.pp-word) .course-row:has(:focus-visible):not(.pl-on) .course-art {
+    rotate: 0deg; transform: perspective(900px) rotateX(5deg) rotateY(-7deg) translateZ(30px); box-shadow: 16px 15px 0 var(--ink);
+    transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out), rotate var(--dur-3) var(--ease-out);
+  }
+
+  /* Module pages: the big drawing turns in 3D and throws a hard shadow that slides the other way.
+     The old flat lean on the whole figure is switched off so the helper line under it stays sharp. */
+  .pl-3d .module-hero .module-art { transform: none; }
+  .module-hero .module-art.pl-on > svg {
+    transform: perspective(1000px) rotateX(calc(var(--pl-y, 0) * -6deg)) rotateY(calc(var(--pl-x, 0) * 8deg)) translateZ(calc(var(--pl-k, 0) * 18px));
+    filter: drop-shadow(calc(var(--pl-x, 0) * -13px) calc(var(--pl-k, 0) * 7px - var(--pl-y, 0) * 9px) 0 rgb(0 0 0 / .24));
+  }
+
+  /* Badges: a coin that turns under the pointer, with a spot of light. Locked badges turn less. */
+  .badge { --pl-amp: 1; --pl-r: 0deg; }
+  .badge.locked { --pl-amp: .55; }
+  .badge.earned { --pl-r: -4deg; } .badge.earned:nth-child(even) { --pl-r: 3deg; }
+  .badge.pl-on svg, .badge.pl-on::after {
+    transform: perspective(420px) rotateX(calc(var(--pl-y, 0) * var(--pl-amp) * -26deg)) rotateY(calc(var(--pl-x, 0) * var(--pl-amp) * 30deg)) rotate(var(--pl-r)) scale(calc(1 + var(--pl-k, 0) * var(--pl-amp) * .07));
+  }
+  .badge.pl-on::after {
+    content: ""; position: absolute; top: 8px; left: calc(50% - 46px); width: 92px; height: 92px; border-radius: 50%; pointer-events: none;
+    opacity: calc(var(--pl-k, 0) * (.35 + var(--pl-amp) * .65));
+    background: radial-gradient(circle at calc(50% + var(--pl-x, 0) * 60%) calc(50% + var(--pl-y, 0) * 60%), rgb(255 255 255 / .85), rgb(255 255 255 / .28) 22%, transparent 50%);
+  }
+}
+/* ===== PLAY + 3D (agY2) END ===== */
+
+/* the picture captions sit on an ink strip so they stay readable over the giant numeral */
+.pl-cap { position: relative; z-index: 2; align-items: center; padding: 10px 14px; border-radius: 10px; background: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 rgba(0, 0, 0, .35); }
+
+/* the page-top text lifts as it scrolls away but no longer fades, so it never sits half-faded on screen */
+@keyframes hero-lift { to { translate: 0 -40px; } }
+
+/* ===== JUDGE FIXES START ===== */
+/* lessons: every box spans the column and uses one of two treatments (ink outline, plus a hard shadow when it is a summary) */
+.goals, .note, .callout, .takeaways, .check { max-width: none; }
+.goals { border: 2px solid var(--ink); }
+.compare-col, .type-card:not(.dashed) { border: 2px solid var(--ink); box-shadow: none; }
+.type-card:not(.dashed) { border-top: 6px solid var(--accent); }
+/* dashboard: each section is a white print with an ink border and hard shadow, like the home page's badge shelf */
+.dash > .card { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: clamp(18px, 2.4vw, 30px); }
+.dash > .card:nth-child(3n+1) { box-shadow: 6px 6px 0 var(--claret); }
+.dash > .card:nth-child(3n+2) { box-shadow: 6px 6px 0 var(--teal); }
+/* About: a smaller print so the giant word stays readable */
+@media (min-width: 861px) { main:has(.doc) .page-head .wrap > .head-art { width: clamp(190px, 17vw, 300px); right: max(20px, 3vw); } }
+/* the scale: no hover wash; the pan lifts a little instead */
+.module-art.pl-live .m3-side:hover .m3-hit { fill: none; }
+.module-art.pl-live .m3-side:hover .m3-panl, .module-art.pl-live .m3-side:hover .m3-panr { translate: 0 -3px; }
+.m3-panl, .m3-panr { transition: translate 200ms var(--ease-out); }
+/* the level meter in the header never collapses */
+.xp-pill .xp-meter { min-width: 28px; }
+@media print { .dash > .card { box-shadow: none; } }
+/* ===== JUDGE FIXES END ===== */
+
+/* ===== ACCESSIBILITY FIXES START ===== */
+/* stickers on the course panels use ink text on orange (8.7:1) */
+.course-side .up-next { color: var(--ink); }
+/* the pointer glow on course panels is faint enough to keep white text above 4.5:1 */
+body:has(.pp-word) .course-row.pl-on::after { opacity: .18; }
+/* module 2's colour is the deeper orange wherever white text sits on it */
+body:has(.pp-word) .course-row.m2 { --c: #a85400; }
+/* the scale's keyboard focus ring is two-tone so it shows on every colour behind it */
+.module-art.pl-live .m3-side:focus-visible .m3-hit { stroke: #fff; stroke-width: 3.5; filter: drop-shadow(2px 0 0 #1a1817) drop-shadow(-2px 0 0 #1a1817) drop-shadow(0 2px 0 #1a1817) drop-shadow(0 -2px 0 #1a1817); }
+/* zoomed in, the Start here sticker never sits on the line under it */
+@media (max-width: 760px) { .hero:has(.pp-word) .coach { display: none; } }
+/* ===== ACCESSIBILITY FIXES END ===== */
+
+/* ===== BUG FIXES START ===== */
+/* Hero buttons wrap instead of running off the edge when the first label is long ("Continue: Module 1, Lesson 2") */
+.hero:has(.pp-word) .actions-row { flex-wrap: wrap; }
+@media (min-width: 1241px) { .hero:has(.pp-word) .actions-row { justify-self: start; width: max-content; max-width: calc(var(--col) + 44px); } }
+/* The whole course panel is one link (.btn::after). Any transform on the button would shrink that link to the
+   button itself, so the button never transforms here: press feedback is the shadow only. */
+.course-side .btn, .course-side .btn:hover, .course-side .btn:active, .course-side .btn.is-pressed { transform: none !important; translate: none !important; }
+/* The "Start here" sticker needs room on the right */
+@media (max-width: 1299px) { .hero:has(.pp-word) .coach { display: none; } }
+@media print {
+  .pl-cap, .pl-reset { display: none !important; }
+  .hero:has(.pp-word) .hero-live { display: none !important; }
+  .hero:has(.pp-word) .hero-art { padding-top: 0 !important; }
+}
+/* ===== BUG FIXES END ===== */

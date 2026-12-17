@@ -36,15 +36,21 @@
   }
   function blink() { svg.classList.add("home-blink"); setTimeout(function () { svg.classList.remove("home-blink"); }, 130); }
 
-  if (reduce) return; // still picture only
-
-  svg.classList.add("home-live", "home-run");
+  /* With reduced motion the picture stays still until the visitor presses Play or a Drop button:
+     motion they start themselves is fine, motion that starts on its own is not. */
+  var live = false;
+  function goLive() {
+    if (live) return; live = true;
+    svg.classList.add("home-live");
+    if (reduce) return;
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    setInterval(function () { if (running) blink(); }, 3400);
+  }
   if (controls) controls.hidden = false;
-  window.addEventListener("pointermove", onPointer, { passive: true });
-  var blinkTimer = setInterval(function () { if (running) blink(); }, 3400);
+  if (!reduce) { goLive(); svg.classList.add("home-run"); }
 
   /* ---------- fruit ---------- */
-  var active = [], running = true, last = 0, nextAuto = 600, bag = [];
+  var sinceClick = 0, active = [], running = !reduce, last = 0, nextAuto = 600, bag = [];
   function nextKind() { if (!bag.length) bag = Math.random() < 0.5 ? ["b", "s", "s", "b"] : ["s", "b", "b", "s"]; return bag.pop(); }
   function spawn(kind, byUser) {
     if (active.length >= 7) return false;
@@ -98,8 +104,12 @@
   function frame(now) {
     if (!running) { last = 0; return; }
     var dt = last ? Math.min(50, now - last) : 16; last = now;
-    nextAuto -= dt;
-    if (nextAuto <= 0) { spawn(); nextAuto = 2300 + Math.random() * 500; }
+    // fruit drops on its own only while playing, and the show rests by itself after 30 seconds without a click
+    if (!paused) {
+      nextAuto -= dt; sinceClick += dt;
+      if (sinceClick > 30000) { paused = true; syncPause(); }
+      else if (nextAuto <= 0) { spawn(); nextAuto = 2300 + Math.random() * 500; }
+    } else if (!active.length) { running = false; svg.classList.remove("home-run"); last = 0; return; }
     for (var i = active.length - 1; i >= 0; i--) {
       step(active[i], dt);
       if (active[i].done) { var f = active[i]; if (f.node.parentNode) f.node.parentNode.removeChild(f.node); if (f.q.parentNode) f.q.parentNode.removeChild(f.q); active.splice(i, 1); }
@@ -118,15 +128,16 @@
   document.addEventListener("visibilitychange", function () { setRunning(onScreen && !document.hidden && !paused); });
 
   /* ---------- controls ---------- */
-  var paused = false;
-  function drop(kind) { if (paused) { paused = false; syncPause(); } setRunning(true); spawn(kind, true); nextAuto = Math.max(nextAuto, 1500); }
+  var paused = reduce;
+  function drop(kind) { goLive(); sinceClick = 0; if (paused && !reduce) { paused = false; syncPause(); } setRunning(true); spawn(kind, true); nextAuto = Math.max(nextAuto, 1500); }
   var hop = svg.querySelector(".home-hop");
   if (hop) hop.addEventListener("click", function () { drop(); });
   var pauseBtn = document.querySelector("[data-hero-pause]");
-  function syncPause() { if (pauseBtn) { pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false"); pauseBtn.textContent = paused ? "Play" : "Pause"; } }
+  function syncPause() { if (pauseBtn) { pauseBtn.textContent = paused ? "Play" : "Pause"; } }
+  syncPause();
   if (controls) controls.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-drop")) drop(b.getAttribute("data-drop"));
-    else if (b === pauseBtn) { paused = !paused; syncPause(); setRunning(!paused && onScreen && !document.hidden); }
+    else if (b === pauseBtn) { goLive(); sinceClick = 0; paused = !paused; syncPause(); setRunning(!paused && onScreen && !document.hidden); }
   });
 })();

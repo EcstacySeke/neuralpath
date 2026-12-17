@@ -54,7 +54,8 @@
     document.querySelectorAll(".g-group").forEach(function (g) {
       var any = g.querySelector(".term:not([hidden])");
       g.hidden = !any;
-      var link = document.querySelector('.letter-index a[href="#' + g.querySelector(".g-letter").id + '"]');
+      var gid = "#" + g.querySelector(".g-letter").id;
+      var link = document.querySelector('.letter-index a[href="' + gid + '"], .letter-index a[data-href="' + gid + '"]');
       if (link) {
         // A letter with no matching terms is not a link while it is off
         link.classList.toggle("off", !any);

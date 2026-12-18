@@ -65,7 +65,11 @@
   // If the browser blocks saved data, progress falls back to this tab's session storage (kept until the
   // tab closes, across pages and reloads), and only if that is blocked too, to memory (this page only)
   let memo = null;
+  // Dashboard "finished example": while it is on, pages read this sample instead of the saved progress,
+  // and nothing is written, so the visitor's own progress is untouched.
+  let preview = null;
   function readRaw() {
+    if (preview !== null) return preview;
     if (memo !== null) return memo;
     try { return localStorage.getItem(KEY); }
     catch (e) { try { return sessionStorage.getItem(KEY); } catch (e2) { return null; } }
@@ -74,6 +78,7 @@
     try { return clean(JSON.parse(readRaw())); } catch (e) { return blank(); }
   }
   function save(p) {
+    if (preview !== null) return;
     const s = JSON.stringify(p);
     try { localStorage.setItem(KEY, s); memo = null; return; } catch (e) { /* blocked or full */ }
     let tab = false, warned = memo !== null;
@@ -103,6 +108,7 @@
     return visitSeen;
   }
   function saveSeen(p, xp, badges) {
+    if (preview !== null) return;
     const segs = {};
     IDS.forEach(function (m) {
       const s = p[m];
@@ -378,6 +384,8 @@
     document.addEventListener("keydown", onKey);
     document.addEventListener("focusin", dodge);
     t.querySelector(".toast-close").addEventListener("click", close);
+    // The one-time sound note clears itself, so it never sits over the page for long
+    if (key === "sound") setTimeout(function () { if (t.isConnected) close(); }, 9000);
     // A new toast never lands on the control that has focus (with a keyboard, or the button just tapped):
     // if it would, the stack moves to the other edge of the screen until it is empty again.
     if (!stack.querySelector(".toast:not(.out)")) stack.classList.remove("flip");
@@ -769,7 +777,7 @@
     if (seen) {
       setAll("[data-xp-delta]", function (el) {
         const d = xp - (seen.xp || 0);
-        el.hidden = !(seen.at && d > 0);
+        el.hidden = !(seen.at && d > 0) || preview !== null;
         el.innerHTML = '<span aria-hidden="true" data-count>+' + d + ' XP since your last visit</span><span class="sr-only">+' + d + " XP since your last visit</span>";
       });
       setAll("[data-xp-delta]", function (el) {
@@ -1325,6 +1333,41 @@
         });
       }, { rootMargin: "-35% 0px -60% 0px" });
       Object.keys(byId).forEach(function (id) { const el = document.getElementById(id); if (el) io.observe(el); });
+    }
+
+    // In-page links that would travel more than three screens jump instead of gliding
+    document.addEventListener("click", function (e) {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a || a.getAttribute("href").length < 2) return;
+      let t = null;
+      try { t = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (err) { t = null; }
+      if (!t) return;
+      if (Math.abs(t.getBoundingClientRect().top) > window.innerHeight * 3) {
+        const r = document.documentElement;
+        r.classList.add("np-gliding");
+        setTimeout(function () { r.classList.remove("np-gliding"); }, 300);
+      }
+    }, true);
+
+    // Dashboard: show what a finished course looks like, without saving anything
+    const demoBtn = document.querySelector("[data-demo]");
+    if (demoBtn) {
+      const bar = demoBtn.closest("[data-demo-bar]"), text = bar && bar.querySelector("[data-demo-text]");
+      const own = text ? text.textContent : "";
+      const sample = function () {
+        const m = function (id, q) { return { lessons: [id + "-l1", id + "-l2", id + "-l3"], demo: true, quiz: q, tried: true }; };
+        return JSON.stringify({ earned: {}, m1: m("m1", 5), m2: m("m2", 5), m3: m("m3", 5) });
+      };
+      demoBtn.addEventListener("click", function () {
+        const on = preview === null;
+        preview = on ? sample() : null;
+        document.body.classList.toggle("demo-on", on);
+        demoBtn.textContent = on ? "Back to my progress" : "See a finished example";
+        demoBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (text) text.textContent = on ? "This is an example of a finished course. It is not your progress, and nothing here is saved." : own;
+        shownBadges = null;
+        render();
+      });
     }
 
     // Reset with a confirm dialog (falls back to confirm() in old browsers)

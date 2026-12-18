@@ -182,7 +182,7 @@
     a.innerHTML = "<span>Scroll down to start</span>" +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     a.addEventListener("click", function (e) { e.preventDefault(); goTo(target); });
-    body.appendChild(a);
+    (document.getElementById("main") || body).appendChild(a);   // inside the main landmark, for screen readers
     requestAnimationFrame(function () { a.classList.add("in"); });
     const hide = function () {
       if (window.scrollY > 40) {

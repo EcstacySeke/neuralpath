@@ -61,6 +61,7 @@
           <h1>AI Fundamentals</h1>
           <p class="dek">What AI is, how machines learn from examples, and why chatbots can sound sure and still be wrong.</p>
           <p class="module-meta">Module 1 of 3, about 20 minutes. Pass the quiz to earn the Model Trainer badge.</p>
+          <p class="hero-jump"><span>Short on time?</span> <a href="#demo">Try the fruit sorter</a> <a href="#quiz">Take the quiz</a></p>
           <div class="hero-progress">
             <div class="progress" role="progressbar" aria-label="Module 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-progress="m1"><span data-module-bar="m1"></span></div>
             <span data-module-status="m1">Not started</span>
@@ -167,11 +168,11 @@
           </header>
 
           <h3>What counts as AI?</h3>
-          <p><strong>Artificial intelligence (AI)</strong> is technology that lets computers do tasks that usually need human thinking: recognizing faces, understanding speech, translating languages, making predictions, or writing text.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1a">1</a></sup></p>
-          <div class="note" role="note"><b>Where the name comes from:</b> Computer scientist John McCarthy coined the term “artificial intelligence” in 1955. It appeared in a proposal for a summer research workshop at Dartmouth College.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1b">1</a>, <a href="#m1-ref-2" id="m1-cite-2a">2</a></sup></div>
+          <p><strong>Artificial intelligence (AI)</strong> is technology that lets computers do tasks that usually need human thinking: recognizing faces, understanding speech, translating languages, making predictions, or writing text.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1a" aria-label="Source 1">1</a></sup></p>
+          <div class="note" role="note"><b>Where the name comes from:</b> Computer scientist John McCarthy coined the term “artificial intelligence” in 1955. It appeared in a proposal for a summer research workshop at Dartmouth College.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1b" aria-label="Source 1">1</a>, <a href="#m1-ref-2" id="m1-cite-2a" aria-label="Source 2">2</a></sup></div>
 
           <h3>Where the rules come from</h3>
-          <p>Today, the big difference between most AI and a regular program is <em>where the rules come from</em>. In a regular program, a person writes every rule. (Some early AI worked that way too, using huge sets of hand-written rules. Most AI you meet now learns instead.) In <strong>machine learning</strong>, one of the most important ways AI is built today, the computer finds its own rules by studying lots of examples.<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3a">3</a></sup> A step-by-step list of rules like the one a person writes is called an <strong>algorithm</strong>.</p>
+          <p>Today, the big difference between most AI and a regular program is <em>where the rules come from</em>. In a regular program, a person writes every rule. (Some early AI worked that way too, using huge sets of hand-written rules. Most AI you meet now learns instead.) In <strong>machine learning</strong>, one of the most important ways AI is built today, the computer finds its own rules by studying lots of examples.<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3a" aria-label="Source 3">3</a></sup> A step-by-step list of rules like the one a person writes is called an <strong>algorithm</strong>.</p>
           <figure class="fig">
             <!--ART:rulesml:start--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="rm-title rm-desc" class="rm-art art-lg">
 <title id="rm-title">Regular programming versus machine learning</title>
@@ -340,12 +341,12 @@
               <div class="type-cards">
               <div class="type-card">
                 <h4>Narrow AI</h4>
-              <p>Built to do one specific job well.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1c">1</a></sup> Most of the AI you use every day is narrow AI.</p>
+              <p>Built to do one specific job well.<sup class="cite"><a href="#m1-ref-1" id="m1-cite-1c" aria-label="Source 1">1</a></sup> Most of the AI you use every day is narrow AI.</p>
               <span class="eg">Spam filters, face unlock</span>
               </div>
               <div class="type-card dashed">
                 <h4>General AI (AGI)</h4>
-              <p>An AI that could learn and do any task a human can. Experts disagree about how close we are, and some argue today’s chatbots already count.<sup class="cite"><a href="#m1-ref-4" id="m1-cite-4a">4</a></sup></p>
+              <p>An AI that could learn and do any task a human can. Experts disagree about how close we are, and some argue today’s chatbots already count.<sup class="cite"><a href="#m1-ref-4" id="m1-cite-4a" aria-label="Source 4">4</a></sup></p>
               <span class="eg">Still being debated</span>
               </div>
               </div>
@@ -396,7 +397,7 @@
           </header>
 
           <h3>It starts with data</h3>
-          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Many AI systems learn from <strong>labeled data</strong>, where each example comes with the right answer, like a photo tagged “dog.”<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3b">3</a></sup> The details the AI pays attention to are called <strong>features</strong>, such as a fruit’s size or sweetness.</p>
+          <p>AI learns from <strong>data</strong>: examples of the thing you want it to understand. Many AI systems learn from <strong>labeled data</strong>, where each example comes with the right answer, like a photo tagged “dog.”<sup class="cite"><a href="#m1-ref-3" id="m1-cite-3b" aria-label="Source 3">3</a></sup> The details the AI pays attention to are called <strong>features</strong>, such as a fruit’s size or sweetness.</p>
           <p>Chatbots are different. They learn by predicting the next word in huge amounts of text, as you’ll see in <a href="#m1-l3">Lesson 3</a>.</p>
           <div class="note" role="note"><b>Example:</b> In a spam filter, each email is one example. Its label is “spam” or “not spam.” Its features might include who sent it and which words it uses.</div>
 
@@ -530,11 +531,11 @@
           <p><strong>Training</strong> means running that loop over and over. Each time, the AI makes a guess, checks it against the right answer, and adjusts to be a little less wrong. The result is a <strong>model</strong>: the set of patterns the AI uses to make predictions on new examples it has never seen.</p>
 
           <h3>A simpler method: nearest neighbors</h3>
-          <p>An even simpler method is <strong>nearest neighbors</strong>. It skips the guess-and-adjust loop and just remembers its examples.<sup class="cite"><a href="#m1-ref-5" id="m1-cite-5a">5</a></sup> To classify something new, it finds the most similar examples it has already seen and goes with the majority. You’ll train one yourself in the <a href="#demo">activity below</a>.</p>
+          <p>An even simpler method is <strong>nearest neighbors</strong>. It skips the guess-and-adjust loop and just remembers its examples.<sup class="cite"><a href="#m1-ref-5" id="m1-cite-5a" aria-label="Source 5">5</a></sup> To classify something new, it finds the most similar examples it has already seen and goes with the majority. You’ll train one yourself in the <a href="#demo">activity below</a>.</p>
 
           <h3>Scaling up: neural networks</h3>
-          <p>Bigger AI systems, like the ones that recognize speech or write text, use <strong>neural networks</strong>: layers of connected math “neurons” that adjust millions or billions of connection strengths during training.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6a">6</a></sup> The idea is the same, just at a much larger scale.</p>
-          <div class="note" role="note"><b>Did you know?</b> Neural networks are an old idea. Warren McCulloch and Walter Pitts described the first math model of a network of neurons in 1943.<sup class="cite"><a href="#m1-ref-7" id="m1-cite-7a">7</a></sup> Neural networks became far more useful once fast graphics chips, first built for video games, made it practical to train much bigger networks.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6b">6</a></sup></div>
+          <p>Bigger AI systems, like the ones that recognize speech or write text, use <strong>neural networks</strong>: layers of connected math “neurons” that adjust millions or billions of connection strengths during training.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6a" aria-label="Source 6">6</a></sup> The idea is the same, just at a much larger scale.</p>
+          <div class="note" role="note"><b>Did you know?</b> Neural networks are an old idea. Warren McCulloch and Walter Pitts described the first math model of a network of neurons in 1943.<sup class="cite"><a href="#m1-ref-7" id="m1-cite-7a" aria-label="Source 7">7</a></sup> Neural networks became far more useful once fast graphics chips, first built for video games, made it practical to train much bigger networks.<sup class="cite"><a href="#m1-ref-6" id="m1-cite-6b" aria-label="Source 6">6</a></sup></div>
 
           <h3>Garbage in, garbage out</h3>
           <p>A model can only be as good as the examples it learns from. If the training data is wrong, messy, or missing important examples, the model learns the wrong patterns. In <a href="module3.html">Module 3</a>, you’ll see how this can make AI unfair.</p>
@@ -564,12 +565,12 @@
           <p>After training, a model is <strong>tested</strong> on examples it has never seen. That shows whether it learned the real pattern or just memorized answers.</p>
           <ul>
             <li><strong>Accuracy</strong> is the percent of test examples it gets right. If a model labels 45 out of 50 test photos correctly, its accuracy is 90%.</li>
-            <li><strong>Overfitting</strong> is when a model memorizes its training data so closely that it does badly on new data, like memorizing a practice test instead of learning the material.<sup class="cite"><a href="#m1-ref-8" id="m1-cite-8a">8</a></sup></li>
+            <li><strong>Overfitting</strong> is when a model memorizes its training data so closely that it does badly on new data, like memorizing a practice test instead of learning the material.<sup class="cite"><a href="#m1-ref-8" id="m1-cite-8a" aria-label="Source 8">8</a></sup></li>
           </ul>
 
           <h3>How a chatbot writes an answer</h3>
-          <p>Chatbots run on <strong>large language models (LLMs)</strong>. An LLM was trained on a huge amount of text to <strong>predict the next word</strong> (technically, the next small chunk of text called a <em>token</em>).<sup class="cite"><a href="#m1-ref-9" id="m1-cite-9a">9</a></sup> It writes an answer one token at a time, each time picking a likely next piece based on everything before it.</p>
-          <div class="note" role="note"><b>Token:</b> a small chunk of text that a language model reads and writes. A token can be a whole word, part of a word, or even a single character.<sup class="cite"><a href="#m1-ref-9" id="m1-cite-9b">9</a></sup></div>
+          <p>Chatbots run on <strong>large language models (LLMs)</strong>. An LLM was trained on a huge amount of text to <strong>predict the next word</strong> (technically, the next small chunk of text called a <em>token</em>).<sup class="cite"><a href="#m1-ref-9" id="m1-cite-9a" aria-label="Source 9">9</a></sup> It writes an answer one token at a time, each time picking a likely next piece based on everything before it.</p>
+          <div class="note" role="note"><b>Token:</b> a small chunk of text that a language model reads and writes. A token can be a whole word, part of a word, or even a single character.<sup class="cite"><a href="#m1-ref-9" id="m1-cite-9b" aria-label="Source 9">9</a></sup></div>
           <figure class="fig">
             <div class="token-demo" role="group" aria-label="Next-word prediction: after “The capital of France is”, the model rates Paris 92 percent likely, Lyon 3 percent, and “a” 2 percent. Pick one to see what happens.">
               <span class="tok-said"><span class="tok">The</span><span class="tok">capital</span><span class="tok">of</span><span class="tok">France</span><span class="tok">is</span></span>
@@ -581,8 +582,8 @@
 
           <h3>Why chatbots can sound right and still be wrong</h3>
           <p>Because chatbots predict likely text, they are great at fluent writing. But they can also produce answers that <em>sound</em> right and are wrong. They don’t look facts up unless a tool connects them to a search.</p>
-          <p>These confident mistakes are called <strong>hallucinations</strong>. One reason they happen: the way models are trained and tested often rewards a lucky guess more than an honest “I don’t know.”<sup class="cite"><a href="#m1-ref-10" id="m1-cite-10a">10</a></sup> You’ll practice catching them in <a href="module3.html">Module 3</a>.</p>
-          <div class="note" role="note"><b>A second round of training:</b> After learning to predict text, many chatbots are trained again with help from people. People rate or rank the model’s answers, and the model is adjusted to give more of the answers people preferred. This is called <strong>reinforcement learning from human feedback (RLHF)</strong>. It makes answers more helpful, but it doesn’t make them always true.<sup class="cite"><a href="#m1-ref-11" id="m1-cite-11a">11</a></sup></div>
+          <p>These confident mistakes are called <strong>hallucinations</strong>. One reason they happen: the way models are trained and tested often rewards a lucky guess more than an honest “I don’t know.”<sup class="cite"><a href="#m1-ref-10" id="m1-cite-10a" aria-label="Source 10">10</a></sup> You’ll practice catching them in <a href="module3.html">Module 3</a>.</p>
+          <div class="note" role="note"><b>A second round of training:</b> After learning to predict text, many chatbots are trained again with help from people. People rate or rank the model’s answers, and the model is adjusted to give more of the answers people preferred. This is called <strong>reinforcement learning from human feedback (RLHF)</strong>. It makes answers more helpful, but it doesn’t make them always true.<sup class="cite"><a href="#m1-ref-11" id="m1-cite-11a" aria-label="Source 11">11</a></sup></div>
 
           <div class="takeaways"><h3>Key takeaways</h3><ul>
             <li>Testing on new examples shows whether a model learned the real pattern or just memorized its training data, which is called overfitting.</li>
@@ -663,8 +664,8 @@
             <li id="m1-ref-5">IBM. (n.d.). <em>What is the k-nearest neighbors (KNN) algorithm?</em> IBM Think. Retrieved December 11, 2026, from <a href="https://www.ibm.com/think/topics/knn">https://www.ibm.com/think/topics/knn</a> <a class="backref" href="#m1-cite-5a">Back to text<span class="sr-only"> for source 5</span></a></li>
             <li id="m1-ref-6">Hardesty, L. (2017, April 14). Explained: Neural networks. <em>MIT News</em>. <a href="https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414">https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414</a> <a class="backref" href="#m1-cite-6a">Back to text<span class="sr-only"> for source 6</span></a></li>
             <li id="m1-ref-7">McCulloch, W. S., &amp; Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. <em>The Bulletin of Mathematical Biophysics, 5</em>(4), 115&ndash;133. <a href="https://doi.org/10.1007/BF02478259">https://doi.org/10.1007/BF02478259</a> <a class="backref" href="#m1-cite-7a">Back to text<span class="sr-only"> for source 7</span></a></li>
-            <li id="m1-ref-8">Google for Developers. (n.d.). Overfitting. In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/overfitting/overfitting">https://developers.google.com/machine-learning/crash-course/overfitting/overfitting</a> <a class="backref" href="#m1-cite-8a">Back to text<span class="sr-only"> for source 8</span></a></li>
-            <li id="m1-ref-9">Google for Developers. (n.d.). LLMs: What’s a large language model? In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">https://developers.google.com/machine-learning/crash-course/llm/transformers</a> <a class="backref" href="#m1-cite-9a">Back to text<span class="sr-only"> for source 9</span></a></li>
+            <li id="m1-ref-8">Google for Developers. (n.d.-b). Overfitting. In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/overfitting/overfitting">https://developers.google.com/machine-learning/crash-course/overfitting/overfitting</a> <a class="backref" href="#m1-cite-8a">Back to text<span class="sr-only"> for source 8</span></a></li>
+            <li id="m1-ref-9">Google for Developers. (n.d.-a). LLMs: What’s a large language model? In <em>Machine learning crash course</em>. Retrieved December 11, 2026, from <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">https://developers.google.com/machine-learning/crash-course/llm/transformers</a> <a class="backref" href="#m1-cite-9a">Back to text<span class="sr-only"> for source 9</span></a></li>
             <li id="m1-ref-10">OpenAI. (2025, September 5). <em>Why language models hallucinate</em>. <a href="https://openai.com/index/why-language-models-hallucinate/">https://openai.com/index/why-language-models-hallucinate/</a> <a class="backref" href="#m1-cite-10a">Back to text<span class="sr-only"> for source 10</span></a></li>
             <li id="m1-ref-11">Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., &amp; Lowe, R. (2022). <em>Training language models to follow instructions with human feedback</em> (arXiv:2203.02155). arXiv. <a href="https://doi.org/10.48550/arXiv.2203.02155">https://doi.org/10.48550/arXiv.2203.02155</a> <a class="backref" href="#m1-cite-11a">Back to text<span class="sr-only"> for source 11</span></a></li>
           </ol>
@@ -699,7 +700,7 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, references, and credits</a></li>
+            <li><a href="about.html">About &amp; references</a></li>
           </ul>
         </nav>
       </div>

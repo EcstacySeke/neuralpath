@@ -349,7 +349,7 @@
       });
       const pct = Math.round(right / points.length * 100);
       accuracy = pct;
-      acc.textContent = "Accuracy check: " + pct + "%. The AI hid each example and guessed it from the rest. " +
+      acc.textContent = "Accuracy check: " + pct + "%. We hid each example and had the AI guess it from the rest. " +
         (pct === 100 ? "Perfect: it got every one right." : pct >= 85 ? "Great: it got almost all of them right."
           : pct >= 60 ? "OK: a few got mixed up."
           : "That’s low: some fruits sit in the other fruit’s area, so the AI mixes them up. Tap or click those fruits to remove them, then retrain.");

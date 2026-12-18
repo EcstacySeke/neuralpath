@@ -143,8 +143,8 @@
           <ol class="doc-list">
             <li><strong>List of sources.</strong> See <a href="#sources">References</a> below, in APA 7th edition.</li>
             <li><strong>Permission for copyrighted material.</strong> None needed. We used no copyrighted text, images, or sound from anyone else. The one outside asset, the Libre Franklin font, is free to use under the SIL Open Font License (see <a href="#credits">Credits</a>).</li>
-            <li><strong>Student Copyright Checklist.</strong> Signed by our chapter advisor. <a href="docs/student-copyright-checklist.pdf">Student Copyright Checklist (PDF)</a>.</li>
-            <li><strong>Resources and AI Reflection.</strong> <a href="docs/resources-and-ai-reflection.pdf">Resources and AI Reflection (PDF)</a>, filled in on the official TSA form. The same answers, in more detail, are in our <a href="#ai-use">AI use statement</a> below.</li>
+            <li><strong>Student Copyright Checklist.</strong> Signed by our chapter advisor. <a href="docs/student-copyright-checklist.pdf" target="_blank" rel="noopener">Student Copyright Checklist (PDF)</a>.</li>
+            <li><strong>Resources and AI Reflection.</strong> Filled in on the official TSA form. The same answers, in more detail, are in our <a href="#ai-use">AI use statement</a> below. <a href="docs/resources-and-ai-reflection.pdf" target="_blank" rel="noopener">Resources and AI Reflection (PDF)</a>.</li>
           </ol>
           <p class="small muted">Frameworks used: none. The site is plain HTML, CSS, and JavaScript, so there are no web frameworks to list.</p>
         </section>
@@ -169,6 +169,7 @@
             <li>Sound effects and the optional background music are synthesized live with the Web Audio API, so there are no audio files. The speaker button at the top of every page mutes everything, music included, and the music-note button turns the music on or off. The music is off until you turn it on.</li>
             <li>A small guide shows the next step: a &ldquo;Next step&rdquo; card with a progress ring, notes with arrows that point to each activity, and a three-step checklist in the Module 1 demo. The notes go away once you use the activity.</li>
             <li>The Prompt Builder scores prompts with simple word rules that run in your browser. It does not send your text to any AI.</li>
+            <li>Tools: Git and GitHub for version control, a small Python build script for the shared header and footer, and Node.js with Playwright, axe-core, and Lighthouse for automated tests in Chrome, Firefox, and WebKit.</li>
             <li>Hosted on GitHub Pages, with a strict Content Security Policy.</li>
           </ul>
         </section>
@@ -198,19 +199,21 @@
 
         <section id="ai-use" aria-labelledby="ai-use-h">
           <h2 id="ai-use-h">AI use statement</h2>
-          <p>The 2027 &amp; 2028 Webmaster guidelines say that generative AI &ldquo;is permitted for this event&rdquo; and point to the General Rules section on using GenAI in competitive events, which asks entrants to document how they used it. We used Claude, an AI assistant made by Anthropic (2026), through Claude Code, Anthropic’s coding tool (n.d.), for most of the building work. Our full answers are in the <a href="docs/resources-and-ai-reflection.pdf">Resources and AI Reflection (PDF)</a>.</p>
-          <h3>What Claude did</h3>
-          <ul>
-            <li>Wrote the HTML, CSS, and JavaScript, and the first drafts of the lesson text, quiz questions, and glossary.</li>
-            <li>Drew the SVG illustrations and badges, and wrote the code that makes the sound effects, the background music, and the step-by-step guide.</li>
-            <li>Ran automated tests (links, keyboard use, contrast, phone layouts) and reviewed the site as a TSA judge, a high school student, an art director, and a copy editor would.</li>
-          </ul>
+          <p>The 2027 &amp; 2028 Webmaster guidelines say that generative AI &ldquo;is permitted for this event&rdquo; and point to the General Rules section on using GenAI in competitive events, which asks entrants to document how they used it. We used Claude, an AI assistant made by Anthropic (2026), through Claude Code, Anthropic’s coding tool (n.d.-a), for most of the building work. Our full answers are in the <a href="docs/resources-and-ai-reflection.pdf">Resources and AI Reflection (PDF)</a>.</p>
           <h3>What our team did</h3>
           <ul>
             <li>Chose the event, the audience, and the learn-by-doing plan: three modules, each with a hands-on activity, a quiz, and a badge.</li>
-            <li>Set the rules the site had to follow: no login, no site builder, works on a phone, and every lesson fact linked to a source.</li>
-            <li>Directed the design. We turned down two looks that read as machine-made, and asked for illustrations, motion, and sound.</li>
-            <li>Published the site on GitHub Pages and tested it on our own devices.</li>
+            <li>Set the rules the site had to follow: no login, no site builder, sounds made in the browser, and every lesson fact linked to a source.</li>
+            <li>Directed the design. We turned down two looks that read as machine-made, compared our site with other entries, asked for mockups, and picked the poster style, the motion, and the playable drawings.</li>
+            <li>Judged every draft. We sent work back when animations did not move, when backgrounds looked flat, and when a page did not show what to do next.</li>
+            <li>Edited some of the colors and front-end design ourselves, and tested each workflow on the live site (saving progress, the activities, the certificate) to report what broke.</li>
+            <li>Ran the project: the official forms, our advisor’s signature, the GitHub Pages hosting, the submission, and checks of the live site on our own devices.</li>
+          </ul>
+          <h3>What Claude did</h3>
+          <ul>
+            <li>Wrote most of the HTML, CSS, and JavaScript, and the first drafts of the lesson text, quiz questions, and glossary.</li>
+            <li>Drew the SVG illustrations and badges, and wrote the code that makes the sound effects, the background music, and the step-by-step guide.</li>
+            <li>Ran automated tests (links, keyboard use, contrast, phone layouts) and reviewed the site as a TSA judge, a high school student, an art director, and a copy editor would.</li>
           </ul>
           <h3>What AI got wrong, and how we caught it</h3>
           <ul>
@@ -228,7 +231,7 @@
         <h3>Lesson content</h3>
         <ul class="sources">
           <li>Agüera y Arcas, B., &amp; Norvig, P. (2023, October 10). Artificial general intelligence is already here. <em>Noema Magazine</em>. <a href="https://noemamag.com/artificial-general-intelligence-is-already-here">https://noemamag.com/artificial-general-intelligence-is-already-here</a></li>
-          <li>Anthropic. (n.d.). <em>Consumer terms of service</em>. Retrieved December 11, 2026, from <a href="https://www.anthropic.com/legal/consumer-terms">https://www.anthropic.com/legal/consumer-terms</a></li>
+          <li>Anthropic. (n.d.-b). <em>Consumer terms of service</em>. Retrieved December 11, 2026, from <a href="https://www.anthropic.com/legal/consumer-terms">https://www.anthropic.com/legal/consumer-terms</a></li>
           <li>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences, 122</em>(26), Article e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a></li>
           <li>Brown, S. (2021, April 21). <em>Machine learning, explained</em>. MIT Sloan School of Management. <a href="https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained">https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained</a></li>
           <li>Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research, 81</em>, 77&ndash;91. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a></li>
@@ -259,14 +262,14 @@
         </ul>
         <h3>AI assistance</h3>
         <ul class="sources">
-          <li>Anthropic. (n.d.). <em>Claude Code</em> [Computer software]. Retrieved December 14, 2026, from <a href="https://claude.com/claude-code">https://claude.com/claude-code</a></li>
+          <li>Anthropic. (n.d.-a). <em>Claude Code</em> [Computer software]. Retrieved December 14, 2026, from <a href="https://claude.com/claude-code">https://claude.com/claude-code</a></li>
           <li>Anthropic. (2026). <em>Claude</em> [Large language model]. <a href="https://claude.ai">https://claude.ai</a></li>
         </ul>
         <h3>Design and accessibility</h3>
         <ul class="sources">
-          <li>Anthropic. (n.d.). <em>frontend-design</em> [Agent skill]. GitHub. <a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></li>
+          <li>Anthropic. (n.d.-c). <em>frontend-design</em> [Agent skill]. GitHub. <a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></li>
           <li>Bringhurst, R. (2004). <em>The elements of typographic style</em> (3rd ed.). Hartley &amp; Marks.</li>
-          <li>The Libre Franklin Project Authors. (2020). <em>Libre Franklin</em> [Typeface]. SIL Open Font License 1.1. <a href="https://github.com/googlefonts/Libre-Franklin">https://github.com/googlefonts/Libre-Franklin</a></li>
+          <li>The Libre Franklin Project Authors. (2020). <em>Libre Franklin</em> [Typeface]. GitHub. <a href="https://github.com/googlefonts/Libre-Franklin">https://github.com/googlefonts/Libre-Franklin</a></li>
           <li>Vercel. (n.d.). <em>Web interface guidelines</em>. GitHub. <a href="https://github.com/vercel-labs/web-interface-guidelines">https://github.com/vercel-labs/web-interface-guidelines</a></li>
           <li>World Wide Web Consortium. (2023). <em>Web content accessibility guidelines (WCAG) 2.2</em>. <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a></li>
         </ul>
@@ -275,7 +278,7 @@
         <section id="credits" aria-labelledby="credits-h">
         <h2 id="credits-h">Credits and copyright</h2>
         <ul>
-          <li>All text, code, illustrations, and badges on this site were created for this project by our team with help from an AI assistant (see the AI use statement). Nothing was copied from other websites.</li>
+          <li>All text, code, illustrations, and badges on this site were created for this project by an AI assistant working under our team’s direction (see the AI use statement). Nothing was copied from other websites.</li>
           <li>Font: Libre Franklin by the Libre Franklin Project Authors (originally designed by Pablo Impallari), used under the SIL Open Font License 1.1. The font files and license are included with the site (fonts/OFL.txt).</li>
           <li>Sounds and music: synthesized in the browser by our own code. No recordings or sound libraries are used.</li>
           <li>Product names in Module 2 are trademarks of their owners and are mentioned only as examples, not endorsements.</li>
@@ -307,7 +310,7 @@
           <ul>
             <li><a href="progress.html">Dashboard</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="about.html">About, references, and credits</a></li>
+            <li><a href="about.html">About &amp; references</a></li>
           </ul>
         </nav>
       </div>

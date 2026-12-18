@@ -231,7 +231,7 @@
           lines.push(left === 1 ? "1 mistake is still hidden:" : left + " mistakes are still hidden:");
           lines[0] += " look for " + kinds.join(" and ") + ".";
         }
-        if (falseFlags) lines.push("You also flagged " + falseFlags + " " + plural(falseFlags, "item that is", "items that are") + " actually true (marked below).");
+        if (falseFlags) lines.push("You also flagged " + falseFlags + " " + plural(falseFlags, "item that is", "items that are") + " actually true (marked above).");
         lines.push("Check the sentences against the sources below, then try again. The full answers appear after your second check.");
       } else {
         if (found < fakes) lines.push("Read the notes marked “Missed” to see how to catch " + plural(fakes - found, "it", "them") + " next time.");

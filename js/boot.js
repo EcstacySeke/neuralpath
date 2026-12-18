@@ -12,4 +12,11 @@
     });
   } catch (e) { any = false; }
   document.documentElement.classList.add(any ? "has-progress" : "is-new");
+  // The page headline waits, hidden, for its entrance (motion.js), so it never shows and then vanishes.
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("tx-pre");
+      setTimeout(function () { document.documentElement.classList.remove("tx-pre"); }, 1200);
+    }
+  } catch (e) { /* the headline is simply shown */ }
 })();

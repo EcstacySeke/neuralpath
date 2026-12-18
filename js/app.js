@@ -1299,7 +1299,18 @@
     if (stepLinks.length && "IntersectionObserver" in window) {
       const byId = {};
       stepLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+      // "On this page" list: the item you clicked stays highlighted while the page scrolls to it
+      let tocLock = 0;
+      stepLinks.forEach(function (a) {
+        if (!a.closest(".doc-toc")) return;
+        a.addEventListener("click", function () {
+          tocLock = Date.now() + 1500;
+          stepLinks.forEach(function (x) { x.removeAttribute("aria-current"); });
+          a.setAttribute("aria-current", "true");
+        });
+      });
       const io = new IntersectionObserver(function (entries) {
+        if (Date.now() < tocLock) return;
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
           stepLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
@@ -1568,8 +1579,7 @@
   // off screen are hidden (so nothing on the first screen ever blinks), and nothing is hidden at all if this
   // script does not run, the browser lacks IntersectionObserver, or the visitor asked for less motion.
   // Groups (.rv-kids) bring their items in one after another.
-  const REVEAL_ONE = ".band-head, .earn > .sheet, .grid-2 > .sheet, .lesson-head, .fig, .module-content .note, .compare, .type-group, " +
-    ".quick-check, .takeaways, .check, #demo, .quiz, .dash > .card, .g-group, .doc > section, .cert-section, .tool-card";
+  const REVEAL_ONE = ".band-head, .earn > .sheet, .grid-2 > .sheet, .lesson-head";
   const REVEAL_KIDS = ".course, .badge-shelf, .crisp, .techniques, .kpis, .meters";
   function reveals() {
     if (REDUCED || !("IntersectionObserver" in window)) return;

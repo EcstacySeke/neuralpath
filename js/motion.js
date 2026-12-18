@@ -87,6 +87,7 @@
   }
 
   try { run(); } catch (e) { /* the heading is simply shown as written */ }
+  document.documentElement.classList.remove("tx-pre");
 })();
 
 /* Drawings: the looping parts of each picture play one loop when it scrolls into view, then rest.

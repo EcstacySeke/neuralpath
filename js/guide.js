@@ -350,7 +350,7 @@
     if (start && start.parentNode) {
       const fresh = root.classList.contains("is-new");
       const row = start.parentNode;
-      const c = coach(row, fresh ? "Start here! About 20 minutes" : "Pick up where you left off", { place: "under", doneOn: false, cls: "coach-hero" });
+      const c = coach(row, fresh ? "Start here! About 20 minutes" : (/certificate/i.test(start.textContent) ? "You finished the course!" : "Pick up where you left off"), { place: "under", doneOn: false, cls: "coach-hero" });
       if (c) row.classList.add("coach-row");
     }
     // Lesson checks, the Module 1 sorter, Spot the hallucination: until they are passed
@@ -687,10 +687,10 @@
         }
         const nx = NP.next();
         if (nx) return { key: "next", k: "Module done!", t: "Next: Module " + nx.n + ", " + NP.modules[nx.m].title, s: "Next: Module " + nx.n, href: NP.modules[nx.m].url + "#" + nx.hash, n: 5 };
-        return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#cert-h", n: 5 };
+        return { key: "all", k: "Course done!", t: "Get your certificate", href: "progress.html#cert-h", n: 5 };
       }
       const nx = NP.next(), pct = NP.overall();
-      if (!nx) return { key: "all", k: "Course done!", t: "Print your certificate", href: "progress.html#cert-h", pct: 100 };
+      if (!nx) return { key: "all", k: "Course done!", t: "Get your certificate", href: "progress.html#cert-h", pct: 100 };
       const fresh = root.classList.contains("is-new");
       return { key: "c-" + nx.m + nx.hash, k: fresh ? "Your first step" : "Pick up where you left off",
                t: "Module " + nx.n + ": " + (nx.label === "Quiz" ? "the quiz" : nx.label === "Activity" ? "the activity" : nx.label),

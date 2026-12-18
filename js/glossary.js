@@ -43,7 +43,7 @@
   }
 
   function filter() {
-    var q = input.value.trim().toLowerCase();
+    var q = input.value.trim().replace(/\s+/g, " ").toLowerCase();
     var shown = 0, fuzzy = false;
     var inMod = function (w) { return mod === "all" || w.el.getAttribute("data-m") === mod; };
     var hits = words.filter(function (w) { return inMod(w) && (!q || w.text.indexOf(q) > -1); });

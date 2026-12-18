@@ -722,7 +722,7 @@ sup.cite a::after { content: ""; position: absolute; inset: -4px -2px; }
 .quiz label .mark svg { width: 20px; height: 20px; display: block; }
 .quiz label.is-answer .mark { color: var(--teal-d); }
 .quiz label.picked-wrong .mark { color: var(--bad); }
-.quiz label:has(input:checked) { border-color: var(--ink); background: var(--accent-t); }
+.quiz label:has(input:checked) { border-color: var(--ink); background: var(--bg); }
 .quiz input[type="radio"] { accent-color: var(--ink); width: 18px; height: 18px; flex-shrink: 0; margin: 0; }
 .quiz label .mark { margin-left: auto; font-weight: 600; }
 /* Kept as separate rules: a browser without :has() drops a whole rule that uses it, and the colors must still show */
@@ -810,7 +810,7 @@ sup.cite a::after { content: ""; position: absolute; inset: -4px -2px; }
 .celebrate p { margin: 0 0 8px; color: var(--ink-2); }
 .celebrate .xp-gain { color: var(--claret); font-weight: 600; font-size: 1.15rem; }
 /* Short screens: a smaller badge and patches, so the whole message usually fits without scrolling */
-@media (max-height: 700px) {
+@media (max-height: 800px) {
   .celebrate { padding: 20px 18px 18px; max-height: calc(100dvh - 24px); }
   .celebrate .burst { width: 104px; height: 104px; margin-bottom: 6px; }
   .celebrate .burst svg { width: 92px; height: 92px; }
@@ -1097,7 +1097,7 @@ main:has(.doc) .page-head { --s1: var(--m2); --s2: var(--teal); }
 .module-hero .dek, .module-hero .module-meta, .module-hero .crumbs, .module-hero .hero-progress span[data-module-status] { color: #fff; }
 .module-hero .crumbs a { color: #fff; }
 .module-hero :focus-visible { outline-color: #fff; }
-.module-hero .hero-progress .progress { --c: var(--ink); --ct: var(--paper); }
+.module-hero .hero-progress .progress { --c: var(--ps-pop); --ct: var(--paper); }
 .module-layout { margin-top: 0; }
 
 /* Edges: one boundary curve where the white band and the footer begin */
@@ -1136,7 +1136,7 @@ main:has(.doc) .page-head { --s1: var(--m2); --s2: var(--teal); }
 @keyframes settle { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
-@keyframes stamp { 0% { transform: scale(1.25) rotate(-8deg); opacity: 0; } 60% { transform: scale(.97) rotate(1deg); opacity: 1; } 100% { transform: none; } }
+@keyframes stamp { 0% { transform: scale(1.25) rotate(-8deg); opacity: 0; } 60% { transform: scale(.97) rotate(1deg); opacity: 1; } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-2px); } }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @keyframes ring { from { stroke-dashoffset: var(--c); } }
@@ -2288,3 +2288,156 @@ body:has(.pp-word) .course-row.m2 { --c: #a85400; }
   .hero:has(.pp-word) .hero-art { padding-top: 0 !important; }
 }
 /* ===== BUG FIXES END ===== */
+
+/* ===== AUDIT FIXES START ===== */
+/* Home hero buttons stay on ONE row, so the paragraph above never climbs into the giant word.
+   A returning visitor gets the single "Continue ..." button; the course is one scroll (or the nav) away. */
+@media (min-width: 1241px) {
+  .hero:has(.pp-word) .actions-row { flex-wrap: nowrap; max-width: none; }
+}
+@media (min-width: 1241px) and (max-width: 2099px) {
+  html.has-progress .hero:has(.pp-word) .actions-row .btn.secondary { display: none; }
+}
+@media (min-width: 1241px) and (max-width: 1440px) { .hero:has(.pp-word) .btn { padding-inline: 11px; font-size: .95rem; } .hero:has(.pp-word) .actions-row { gap: 8px; } }
+@media (min-width: 1700px) {
+  html.is-new .hero:has(.pp-word) .actions-row .btn { font-size: 1.12rem; min-height: 56px; padding-inline: 20px; }
+}
+/* The giant word shrinks on short windows (a laptop with browser toolbars), so it always ends above the copy */
+.pp-word { font-size: min(29.2vw, 58vh, calc((max(600px, 100svh - var(--header-h)) - 368px) / .767)); }
+@media (min-width: 1241px) { .hero:has(.pp-word) .dek { justify-self: start; } }
+/* The sorter controls keep their space from the first paint, so the drawing does not jump when they appear */
+html:is(.is-new, .has-progress) .hero:has(.pp-word) .hero-live[hidden] { display: flex !important; visibility: hidden; }
+/* Page headline: hidden until its entrance starts, so it never shows, vanishes and comes back (boot.js adds tx-pre) */
+.tx-pre :is(.hero, .module-hero, .page-head, .lost) h1:not(.tx-h),
+.tx-pre :is(.hero, .module-hero, .page-head, .lost) h1:not(.tx-h) ~ :is(p, div, ul):not(.tx-f):not([aria-hidden="true"]) { visibility: hidden; }
+/* Floating fruit: blur the drawing itself so it is cached while it bobs */
+.pp-near, .pp-far { filter: none; }
+.pp-near svg { filter: blur(5px); }
+.pp-far svg { filter: blur(1.6px); }
+/* "See the course" lands with the three panels and their buttons on one laptop screen */
+body:has(.pp-word) #course { scroll-margin-top: -22px; }
+@media (min-width: 1100px) and (max-height: 820px) {
+  body:has(.pp-word) #course .band-head { padding-top: 16px; padding-bottom: 10px; }
+  body:has(.pp-word) #course .band-head h2 { font-size: clamp(3.2rem, 6vw, 5.2rem); }
+  body:has(.pp-word) .course-art { width: min(60%, 520px); margin-bottom: 14px; }
+  body:has(.pp-word) .course-row { padding-top: 20px; padding-bottom: 22px; }
+  body:has(.pp-word) .course-side { padding-top: 14px; }
+}
+@media (min-width: 1000px) { body:has(.pp-word) .course-row p { min-height: 4.35em; } }
+
+/* Playable pictures: the caption keeps a two-line height, so pressing never moves the page */
+.pl-cap { min-height: 72px; box-sizing: border-box; }
+@media (max-width: 1024px) { .pl-cap { min-height: 95px; } }
+.module-art.pl-live svg { -webkit-user-select: none; user-select: none; }
+.module-art.pl-play .m2-key:not(.pl-up):hover { transform: translateY(3px); }
+.pl-reset { min-height: 40px; }
+
+/* Pop-ups on lesson pages: the sound tip wraps under its text, and the docked guide steps aside on short windows */
+body:has(.steps) .toast[data-key="sound"] { flex-wrap: wrap; }
+body:has(.steps) .toast[data-key="sound"] > div { flex: 1 1 100%; }
+@media (min-width: 901px) and (max-height: 800px) {
+  body:has(.toast-stack .toast:not(.out)) .steps .guide.docked { visibility: hidden; }
+}
+.toast-close { min-width: 40px; min-height: 40px; }
+
+/* Collapsed menu: a focus ring you can see on the white sheet */
+html .site-header .site-nav.open a:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+
+/* Buttons and answers */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.secondary):not(.light):not(.mark-done):not(:disabled):not([aria-disabled="true"]):hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 6px 0 var(--bd); }
+  .site-header .chip-btn:hover, .site-header .xp-pill:hover { background: var(--bg-2); }
+  .scenario .opts button:hover, .quiz label:hover { box-shadow: 3px 3px 0 var(--ink); }
+  .quiz fieldset:disabled label:hover { box-shadow: none; }
+}
+.predict-pick button, .scenario .opts button, .quiz label { border-color: var(--field-line); }
+.quiz label:has(input:checked) { border-color: var(--ink); }
+.quiz fieldset:disabled label { cursor: default; }
+.quiz input[type="radio"], .pb-task input { cursor: inherit; }
+.quiz fieldset input { scroll-margin-top: 150px; }
+.meters a.meter-name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
+
+/* Lessons keep the poster look below the page top */
+.tool-card { background: var(--paper); border: 2px solid var(--ink); border-top: 6px solid var(--accent); border-radius: 0; }
+.tool-card.wide { border: 2px dashed var(--ink); border-top: 6px dashed var(--accent); background: transparent; }
+.compare-box, .zone { border: 2px solid var(--ink); border-radius: 0; }
+.compare-box.weak { box-shadow: none; }
+.pb-chip { border: 2px solid var(--ink); color: var(--ink); }
+.lesson-head { display: flex; flex-direction: column; align-items: flex-start; }
+.lesson-head > * { align-self: stretch; }
+.lesson-head .lesson-meta { order: -1; align-self: flex-start; margin: 0 0 14px; padding: 4px 12px; background: var(--accent-t); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.check .scenario { background: var(--paper); border: 2px solid var(--ink); }
+.lesson#quiz { box-shadow: 6px 6px 0 var(--ink); }
+.lesson > ol > li::marker { font-weight: 800; color: var(--accent); }
+.note { border-left: 10px solid var(--accent); }
+sup.cite a { background: var(--accent-t); color: var(--ink); }
+sup.cite a:hover { background: var(--ink); color: #fff; }
+.steps .dot { border-color: var(--ink); }
+
+/* About: the two scored documents stand out, and sub-heads separate the long sections */
+.doc > #documents { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--claret); padding: clamp(18px, 2.4vw, 30px); }
+.doc > #documents + section { border-top: 0; }
+.doc-list a[href$=".pdf"] { display: inline-block; margin: 4px 0; padding: 6px 14px; border: 2px solid var(--ink); border-radius: var(--r-ctl); background: var(--note); color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+.doc h3 { margin-top: 28px; padding-top: 14px; border-top: 1.5px solid var(--rule-2); }
+
+/* Dashboard */
+@media (min-width: 861px) { main:has(.dash) .page-head .wrap > .head-art { width: clamp(200px, 17vw, 300px); right: var(--ps-pad); } }
+.track-labels { margin-bottom: 0; }
+.dash:has(.cert-section:not(.locked)) .level-card { background: var(--claret-t); }
+.cert-section:not(.locked) .cert-title { display: inline-block; margin-top: 8px; padding: 6px 18px; background: var(--claret); color: #fff; border: 2px solid var(--ink); border-radius: 99px; box-shadow: 3px 3px 0 var(--ink); rotate: -2deg; }
+.cert-section:not(.locked) .cert-patches svg { width: 72px; height: 72px; }
+.details-card table.simple td.num { font-weight: 800; }
+.details-card table.simple thead th { border-bottom: 2px solid var(--ink); }
+.dash .card > p, .backup > p { max-width: 68ch; }
+
+/* Glossary and 404 */
+.term dd { max-width: 54ch; }
+.no-results, #gCount { overflow-wrap: anywhere; }
+main:has(.lost) { padding-bottom: 0; }
+main:has(.lost) + .site-footer { margin-top: 0; }
+.module-hero .m1-art .m1-ln[d^="M262 0"] { display: none; }
+
+/* Italic is only shipped up to 600 */
+.coach-note, .up-next, #badges-h .count { font-weight: 600; }
+
+@media print {
+  body.print-cert .cert-section { padding: 0; background: none; border: 0; box-shadow: none !important; }
+  .dash > .card { box-shadow: none !important; }
+  .cert-section:not(.locked) .cert-title { rotate: none; box-shadow: none; }
+  .tool-card, .note, .lesson-head .lesson-meta, .check .scenario, .lesson#quiz, .doc > #documents { box-shadow: none; }
+}
+@media print and (orientation: landscape) { body.print-cert .cert-inner { min-height: 6.4in; padding: 28px 48px; } }
+/* ===== AUDIT FIXES END ===== */
+
+/* ===== CRITIC FIXES START ===== */
+/* module 2 and 3 pictures: hold the caption's space before the script adds it, so the page does not jump */
+html:is(.is-new, .has-progress) body:is([data-module="m2"], [data-module="m3"]) .module-hero .module-art:not(.pl-live)::after { content: ""; display: block; height: 84px; }
+@media (max-width: 1024px) { html:is(.is-new, .has-progress) body:is([data-module="m2"], [data-module="m3"]) .module-hero .module-art:not(.pl-live)::after { height: 107px; } }
+@media print { .module-hero .module-art::after { content: none !important; } }
+/* the whole course tile is the link: a filter on the button would shrink that click area */
+.course-side .btn:hover { filter: none !important; }
+/* home course tiles: each lesson line is its own link */
+.course-lessons a { position: relative; z-index: 1; color: inherit; text-decoration: none; }
+.course-lessons a:hover, .course-lessons a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* inner pages on wide screens: the page title starts on the same left edge as the content below it */
+@media (min-width: 1400px) { .page-head .wrap { padding-inline: max(var(--ps-pad), calc((100% - var(--max)) / 2 + 40px)); } }
+/* notes and callouts keep a readable line length */
+.module-content .note, .module-content .callout { max-width: 46em; }
+/* About: references in two columns on wide screens, and a numeral beside each section */
+@media (min-width: 1500px) {
+  .doc { max-width: 1010px; }
+  .doc .sources { max-width: none; columns: 2; column-gap: 44px; }
+  .doc .sources li { break-inside: avoid; }
+}
+/* footer: one stripe in the three module colours */
+.site-footer { border-top: 8px solid; border-image: linear-gradient(90deg, var(--m1) 0 33.33%, var(--m2) 33.33% 66.66%, var(--m3) 66.66%) 1; }
+/* dashboard score table */
+table.simple thead th { background: var(--ink); color: #fff; border-bottom: 0; }
+table.simple tbody tr:nth-child(1) td:first-child { box-shadow: inset 6px 0 0 var(--m1); }
+table.simple tbody tr:nth-child(2) td:first-child { box-shadow: inset 6px 0 0 var(--m2); }
+table.simple tbody tr:nth-child(3) td:first-child { box-shadow: inset 6px 0 0 var(--m3); }
+table.simple tbody td:first-child { padding-left: 18px; }
+/* glossary: the sticker steps aside while you type */
+.coach-search { transition: opacity .15s; }
+.search:focus-within .coach-search, .search:has(input:not(:placeholder-shown)) .coach-search { opacity: 0; pointer-events: none; }
+/* ===== CRITIC FIXES END ===== */

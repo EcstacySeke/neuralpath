@@ -15,7 +15,7 @@
       o: ["Check whether trusted news sources confirm it first.", "Share it, but add a note that it might be fake.", "Trust it if a verified account posted it."],
       a: 0, n: ["", "A note doesn’t stop a fake from spreading once you share it.", "Verified accounts get fooled by deepfakes too."], why: "It could be a deepfake, and deepfakes look real. Check the source before you believe or share." },
     { s: "The syllabus says “no AI writing” on this essay. A friend says it’s fine to use AI “just to fix the wording.”",
-      o: ["Use it. Fixing wording isn’t really AI writing.", "Use a grammar tool instead, since it isn’t a chatbot.", "Ask your teacher whether wording help counts first."],
+      o: ["Use it. Fixing wording isn’t really AI writing.", "Use a grammar tool instead, since it isn’t a chatbot.", "First ask your teacher whether wording help counts."],
       a: 2, n: ["The rule says no AI writing, and wording help might count.", "Many grammar tools use AI too, and some rewrite whole paragraphs.", ""], why: "“No AI writing” could include wording help, so ask first. Grammar tools use AI too, and some rewrite whole paragraphs." },
     { s: "A classmate made a fake AI image of another student as a “joke” and asks you to share it in the group chat.",
       o: ["Share it only with friends who will get the joke.", "Don’t share it. Tell a trusted adult if it could hurt them.", "Reply that it isn’t funny, but leave it in the chat."],
@@ -30,6 +30,13 @@
     dots.innerHTML = scenarios.map(function (_, i) { return '<i class="' + (right.has(i) ? "on" : "") + '"></i>'; }).join("");
     score.textContent = right.size + " of " + scenarios.length + " situations handled responsibly";
     score.className = "feedback";
+    let wasDone = false;
+    try { wasDone = !!NP.progress().m3.demo; } catch (e) {}
+    if (wasDone && right.size < scenarios.length) {
+      score.className = "feedback good";
+      score.textContent = "Activity complete. Replay any situation to practice.";
+      return;
+    }
     if (right.size === scenarios.length) {
       score.className = "feedback good";
       score.textContent += ". Activity complete.";
@@ -86,7 +93,7 @@
       answer: 1, lesson: 1, hint: "Lesson 1 listed ways that catch uneven results before they hurt anyone.", why: "Diverse data, testing for each group, and human oversight all help reduce bias. Testing each group shows whether the system works worse for some people." },
     { q: "A face-unlock system learned from photos where 85% of the people were from Group A and 15% were from Group B. What is most likely?",
       options: ["It works about equally well for both groups", "It works better for Group B, since that data is newer", "It works better for Group A, the group it saw most", "It refuses to unlock for anyone in Group B"],
-      answer: 2, lesson: 1, hint: "A model learns most about the examples it sees most.", why: "When one group fills most of the training data, the system usually works best for that group and makes more mistakes for the others, like in the Gender Shades study." },
+      answer: 2, lesson: 1, hint: "A model learns most about the examples it sees most.", why: "When one group fills most of the training data, the system usually works best for that group and makes more mistakes for the others, as in the Gender Shades study." },
     { q: "What happened to the lawyers in the real case from Lesson 2?",
       options: ["They won the case because the chatbot was right", "They were praised for using AI to work faster", "Nothing, because nobody checked the cases", "They were fined for citing cases a chatbot made up"],
       answer: 3, lesson: 2, hint: "The court checked the cases the lawyers cited.", why: "The lawyers cited court cases that a chatbot made up, and a judge fined them. Trusting a hallucination without checking it can cause real harm." },

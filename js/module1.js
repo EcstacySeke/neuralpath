@@ -15,7 +15,7 @@
   if (tokBox && tokOut) {
     const said = tokBox.querySelector(".tok-said");
     const NOTES = [
-      "The model picks “Paris”, the most likely token. Then it predicts the next token again, one piece at a time, until the answer is done.",
+      "The model picks “Paris,” the most likely token. A real chatbot then predicts the next token the same way, one piece at a time, until the answer is done. Try the other two tokens to see what changes.",
       "“Lyon” is possible but unlikely. Chatbots usually pick a likely token, but not always the top one, so the same question can get different answers. A less likely pick is one way mistakes slip in.",
       "“a” still fits, because the sentence could go on: “a city on the Seine.” The model only needs a likely next piece of text, not a fact it looked up."
     ];
@@ -61,7 +61,7 @@
         why.hidden = false;
         why.textContent = ok ? "Correct. " + it.why : "Not quite. " + it.no;
         if (ok) correct.add(i); else correct.delete(i);
-        score.textContent = (ok ? "Correct: " : "Not quite: ") + it.t + ". " + correct.size + " of " + items.length + " correct" + (correct.size === items.length ? ". Nice work." : "");
+        score.textContent = correct.size + " of " + items.length + " correct" + (correct.size === items.length ? ". Nice work." : ". Get all " + items.length + " right to finish this check.");
         score.className = "feedback" + (correct.size === items.length ? " good" : "");
         const box2 = document.getElementById("sorter-box");
         if (box2) {
